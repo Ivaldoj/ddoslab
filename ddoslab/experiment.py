@@ -10,13 +10,14 @@ import uuid
 from datetime import datetime
 
 from .capacity import ServiceCapacity
-from .config import Scenario, Settings
+from .config import Condition, MitigationAlgorithm, Scenario, Settings
 from .metrics import MetricsStore
 from .rate_limit import RateLimiterRegistry
 
 logger = logging.getLogger(__name__)
 
 PROBE_CLIENT_ID = "sonda-legitima"
+MODES = ("manual", "comparativo")
 
 
 class ExperimentError(Exception):
@@ -189,27 +190,63 @@ class ExperimentManager:
         self._finalized = True
         self._comparison: dict[bool, dict[str, object]] = {}
         self._last_summary: dict[str, object] | None = None
+        self._algorithm: MitigationAlgorithm | None = None
+        self._condition: Condition | None = None
+        self._mode = "manual"
+        self._run_done = threading.Event()
+        self._run_done.set()
 
     def role_for(self, client_id: str) -> str:
         """Resolve o papel pelo cadastro do experimento, não por dado do painel."""
         with self._lock:
             return self._roles.get(client_id, "legitimo")
 
-    def start(self, scenario_key: str, protection_enabled: bool) -> dict[str, object]:
+    def start(
+        self,
+        scenario_key: str,
+        protection_enabled: bool,
+        algorithm_key: str | None = None,
+        mode: str = "manual",
+        condition_key: str | None = None,
+    ) -> dict[str, object]:
         scenario = self.settings.scenario(scenario_key)
         if scenario is None:
             raise ExperimentError("Cenário inválido. Selecione uma opção permitida.")
         if not isinstance(protection_enabled, bool):
             raise ExperimentError("O estado da proteção deve ser verdadeiro ou falso.")
+        if mode not in MODES:
+            raise ExperimentError("Modo de execução inválido.")
+
+        algorithm: MitigationAlgorithm | None = None
+        if protection_enabled:
+            algorithm = self.settings.algorithm(algorithm_key or "token_bucket")
+            if algorithm is None:
+                raise ExperimentError(
+                    "Algoritmo inválido. Selecione uma mitigação permitida."
+                )
+            expected_condition_key = condition_key or algorithm.key
+            condition = self.settings.condition(expected_condition_key)
+            if condition is None or condition.algorithm_key != algorithm.key:
+                raise ExperimentError("Condição comparativa inválida.")
+        else:
+            condition = self.settings.condition(condition_key or "sem_protecao")
+            if condition is None or condition.algorithm_key is not None:
+                raise ExperimentError("Condição comparativa inválida.")
 
         with self._lock:
             if self._state == "executando":
                 raise ExperimentError("Já existe um experimento em execução.")
             self.metrics.reset()
-            self.limiter.configure(protection_enabled)
+            self.limiter.configure(
+                protection_enabled,
+                algorithm.key if algorithm else "token_bucket",
+            )
             self._state = "executando"
             self._scenario = scenario
             self._protection = protection_enabled
+            self._algorithm = algorithm
+            self._condition = condition
+            self._mode = mode
             self._run_id = uuid.uuid4().hex[:8]
             self._started_at = _now_iso()
             self._ended_at = None
@@ -218,6 +255,7 @@ class ExperimentManager:
             self._finish_reason = None
             self._finalized = False
             self._last_summary = None
+            self._run_done = threading.Event()
             self._stop_event = threading.Event()
             self._roles = {
                 f"virtual-{index:02d}": "virtual"
@@ -253,10 +291,11 @@ class ExperimentManager:
                 thread.start()
             self._monitor.start()
             logger.info(
-                "Experimento %s iniciado: cenário=%s, proteção=%s",
+                "Experimento %s iniciado: cenário=%s, condição=%s, modo=%s",
                 self._run_id,
                 scenario.key,
-                protection_enabled,
+                condition.key if condition else "sem_protecao",
+                mode,
             )
         return self.status()
 
@@ -278,6 +317,19 @@ class ExperimentManager:
         event.set()
         self._finish("manual")
         return self.status()
+
+    def is_running(self) -> bool:
+        with self._lock:
+            return self._state == "executando"
+
+    def wait_until_done(self, timeout: float) -> bool:
+        with self._lock:
+            event = self._run_done
+        return event.wait(timeout)
+
+    def summary(self) -> dict[str, object] | None:
+        with self._lock:
+            return self._last_summary
 
     def _finish(self, reason: str) -> None:
         with self._finish_lock:
@@ -306,21 +358,35 @@ class ExperimentManager:
                 if started_monotonic is not None
                 else 0.0
             )
-            summary = self._build_summary(measured, reason)
-            with self._lock:
-                self._duration_measured_s = round(measured, 1)
-                self._ended_at = _now_iso()
-                self._state = "finalizado"
-                self._last_summary = summary
-                self._comparison[self._protection] = summary
-                run_id = self._run_id
-            logger.info(
-                "Experimento %s finalizado: motivo=%s, sucesso=%s, rejeitado=%s",
-                run_id,
-                reason,
-                summary["total"]["sucesso"],
-                summary["total"]["rejeitado"],
-            )
+            try:
+                summary = self._build_summary(measured, reason)
+                with self._lock:
+                    self._duration_measured_s = round(measured, 1)
+                    self._ended_at = _now_iso()
+                    self._state = "finalizado"
+                    self._last_summary = summary
+                    if self._mode == "manual":
+                        self._comparison[self._protection] = summary
+                    run_id = self._run_id
+                logger.info(
+                    "Experimento %s finalizado: condição=%s, motivo=%s, "
+                    "sucesso=%s, rejeitado=%s",
+                    run_id,
+                    summary["condicao"]["chave"],
+                    reason,
+                    summary["total"]["sucesso"],
+                    summary["total"]["rejeitado"],
+                )
+            except Exception:
+                logger.exception("Falha ao consolidar o experimento.")
+                with self._lock:
+                    self._duration_measured_s = round(measured, 1)
+                    self._ended_at = _now_iso()
+                    self._state = "finalizado"
+                    self._finish_reason = "erro"
+            finally:
+                with self._lock:
+                    self._run_done.set()
 
     def _build_summary(self, duration_s: float, reason: str) -> dict[str, object]:
         snapshot = self.metrics.snapshot()
@@ -330,7 +396,14 @@ class ExperimentManager:
         virtual = snapshot["por_papel"]["virtual"]
         return {
             "id_execucao": self._run_id,
+            "modo": self._mode,
             "cenario": self._scenario.as_dict() if self._scenario else None,
+            "condicao": (
+                self._condition.as_dict() if self._condition else None
+            ),
+            "algoritmo": (
+                self._algorithm.as_dict() if self._algorithm else None
+            ),
             "protecao_ativa": self._protection,
             "motivo_encerramento": reason,
             "iniciado_em": self._started_at,
@@ -351,6 +424,9 @@ class ExperimentManager:
             self._state = "ocioso"
             self._scenario = None
             self._protection = False
+            self._algorithm = None
+            self._condition = None
+            self._mode = "manual"
             self._roles = {}
             self._threads = []
             self._monitor = None
@@ -363,6 +439,8 @@ class ExperimentManager:
             self._comparison = {}
             self._last_summary = None
             self._stop_event = threading.Event()
+            self._run_done = threading.Event()
+            self._run_done.set()
             self._finalized = True
         self.metrics.reset()
         self.limiter.reset(enabled=False)
@@ -387,8 +465,15 @@ class ExperimentManager:
                     remaining = max(0.0, self._scenario.duration_s - elapsed)
             return {
                 "estado": self._state,
+                "modo": self._mode,
                 "id_execucao": self._run_id,
                 "cenario": self._scenario.as_dict() if self._scenario else None,
+                "condicao": (
+                    self._condition.as_dict() if self._condition else None
+                ),
+                "algoritmo": (
+                    self._algorithm.as_dict() if self._algorithm else None
+                ),
                 "protecao_ativa": self._protection,
                 "iniciado_em": self._started_at,
                 "finalizado_em": self._ended_at,
@@ -399,6 +484,9 @@ class ExperimentManager:
                 "protecao_configurada": {
                     "requisicoes_por_segundo": self.limiter.rate_per_second,
                     "rajada": self.limiter.burst,
+                    "janela_s": self.limiter.window_seconds,
+                    "limite_por_janela": self.limiter.window_limit,
+                    "algoritmo": self.limiter.algorithm,
                 },
                 "ultimo_resumo": self._last_summary,
             }

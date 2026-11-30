@@ -15,11 +15,12 @@
   <header class="topo">
     <div class="wrap topo-grade">
       <div>
-        <p class="sobretitulo">UFPB · Segurança da Computação · Entrega parcial</p>
-        <h1>DDoS<span>Lab</span></h1>
+        <p class="sobretitulo">UFPB · Segurança da Computação · Entrega final</p>
+        <h1>DDoSLab</h1>
         <p class="descricao-topo">
           Laboratório local para observar, medir e comparar a indisponibilidade
-          de um serviço HTTP sob carga controlada.
+          de um serviço HTTP sob carga controlada, comparando três algoritmos de
+          limitação de taxa.
         </p>
       </div>
       <div class="topo-lateral">
@@ -89,12 +90,26 @@
             <span class="trilho" aria-hidden="true"></span>
             <span class="texto-interruptor">
               <strong>Proteção por cliente</strong>
-              <small>
-                Limitador real de {{ limites.limite_por_cliente_s|string|replace('.', ',') }} req/s por cliente,
-                com rajada de {{ limites.rajada_por_cliente }}.
+              <small id="resumo-protecao">
+                Limitador de {{ limites.limite_por_cliente_s|string|replace('.', ',') }} req/s por cliente,
+                com capacidade para {{ limites.rajada_por_cliente }} requisições.
               </small>
             </span>
           </label>
+
+          <div class="seletor-algoritmo" id="campo-algoritmo">
+            <label for="algoritmo">Algoritmo da execução manual</label>
+            <select id="algoritmo" name="algoritmo" disabled>
+              {% for algoritmo in algoritmos %}
+              <option value="{{ algoritmo.chave }}" {% if loop.first %}selected{% endif %}>
+                {{ algoritmo.rotulo }}
+              </option>
+              {% endfor %}
+            </select>
+            <p id="descricao-algoritmo" class="descricao-algoritmo">
+              {{ algoritmos[0].descricao }}
+            </p>
+          </div>
 
           <div class="acoes">
             <button type="submit" id="btn-iniciar" class="botao botao-primario">
@@ -129,7 +144,7 @@
           <span class="selo selo-azul">Navegador</span>
         </header>
         <p class="texto-apoio">
-          Este botão faz uma requisição HTTP real ao serviço limitado. O tempo
+          Faz uma requisição HTTP ao serviço limitado. O tempo
           exibido é medido pelo navegador, do envio até a resposta.
         </p>
         <button type="button" id="btn-legitimo" class="botao botao-largo botao-azul">
@@ -146,15 +161,76 @@
       </article>
     </section>
 
+    <section class="cartao cartao-auto-controle" aria-labelledby="titulo-auto-controle">
+      <div class="cabecalho-cartao">
+        <div>
+          <p class="sobretitulo">Passo 3</p>
+          <h2 id="titulo-auto-controle">Comparação automatizada entre mitigações</h2>
+        </div>
+        <span id="auto-badge" class="selo selo-neutro">Ocioso</span>
+      </div>
+
+      <div class="grade-auto-controle">
+        <div>
+          <p class="texto-apoio">
+            Executa a linha de base e os três algoritmos no cenário selecionado
+            acima. Cada condição é repetida e a ordem das condições é balanceada
+            por rotação entre as repetições.
+          </p>
+          <ul class="protocolo-resumo">
+            <li>Mesmo cenário, duração, concorrência e volume para todas as condições.</li>
+            <li>Taxa nominal equivalente: {{ limites.limite_por_cliente_s|string|replace('.', ',') }} req/s por cliente.</li>
+            <li>Janela de {{ limites.janela_s|string|replace('.', ',') }} s, limite de {{ limites.limite_por_janela }} por janela e capacidade {{ limites.rajada_por_cliente }}.</li>
+            <li>Medição pela sonda legítima, com métricas coletadas no servidor.</li>
+          </ul>
+          <p class="nota nota-alerta">
+            O protocolo é descritivo, não uma garantia de superioridade. Leia a
+            variabilidade e as limitações antes de concluir qual algoritmo se
+            adequa a um contexto. Iniciar uma nova comparação reinicia as
+            métricas correntes e a comparação manual anterior.
+          </p>
+        </div>
+
+        <div class="controle-auto">
+          <label for="repeticoes">Repetições por condição</label>
+          <select id="repeticoes" name="repeticoes">
+            {% for quantidade in limites.repeticoes_permitidas %}
+            <option value="{{ quantidade }}" {% if quantidade == limites.repeticoes_padrao %}selected{% endif %}>
+              {{ quantidade }} repetições
+            </option>
+            {% endfor %}
+          </select>
+          <p id="estimativa-auto" class="estimativa-auto">—</p>
+          <div class="acoes">
+            <button type="button" id="btn-comparar" class="botao botao-azul">
+              Iniciar comparação
+            </button>
+            <button type="button" id="btn-parar-comparacao" class="botao botao-secundario" disabled>
+              Parar comparação
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="progresso progresso-auto" aria-live="polite">
+        <div class="linha-progresso">
+          <span id="texto-comparacao">Aguardando início.</span>
+          <strong id="tempo-comparacao">0 de 0 execuções</strong>
+        </div>
+        <progress id="barra-comparacao" max="100" value="0" aria-label="Progresso da comparação automatizada">0%</progress>
+      </div>
+      <p id="mensagem-comparacao" class="mensagem" role="alert" hidden></p>
+    </section>
+
     <section aria-labelledby="titulo-resultados">
       <div class="cabecalho-secao">
         <div>
-          <p class="sobretitulo">Resultados experimentais</p>
           <h2 id="titulo-resultados">Métricas medidas</h2>
         </div>
         <p class="texto-secao">
-          Contadores reais do servidor e das requisições observadas. Nenhum valor
-          abaixo é estimado pelo painel.
+          Contadores do servidor e das requisições observadas. Os valores
+          abaixo refletem a execução atual ou a última execução individual; o
+          agregado das repetições aparece na seção comparativa.
         </p>
       </div>
 
@@ -242,7 +318,7 @@
         <header class="cabecalho-cartao">
           <div>
             <h2>Por cliente</h2>
-            <p class="texto-apoio">Agregado real por identidade de laboratório.</p>
+            <p class="texto-apoio">Agregado por identidade de laboratório.</p>
           </div>
         </header>
         <div class="tabela-rolagem">
@@ -270,7 +346,6 @@
       <aside class="cartao cartao-simulacao">
         <header class="cabecalho-cartao">
           <div>
-            <p class="sobretitulo">Configuração, não resultado</p>
             <h2>Distribuição simulada</h2>
           </div>
         </header>
@@ -290,21 +365,158 @@
       </aside>
     </section>
 
+    <section class="cartao cartao-auto-resultados" aria-labelledby="titulo-auto-resultados">
+      <div class="cabecalho-secao interno">
+        <div>
+          <h2 id="titulo-auto-resultados">Linha de base e mitigações</h2>
+        </div>
+        <p id="auto-resumo-protocolo" class="texto-secao">
+          Nenhuma comparação automatizada concluída.
+        </p>
+      </div>
+
+      <p id="auto-resultados-vazio" class="estado-vazio">
+        Ainda não há resultados automatizados. Use o Passo 3 para executar a
+        linha de base e os três algoritmos com repetições.
+      </p>
+
+      <div id="auto-resultados" hidden>
+        <p id="auto-alerta" class="resultado-delta alerta" hidden></p>
+
+        <div id="cards-agregados" class="grade-agregados" aria-label="Resumo por condição"></div>
+
+        <div class="bloco-grafico-auto">
+          <header class="cabecalho-cartao">
+            <div>
+              <h3>Taxa de sucesso da sonda legítima por condição</h3>
+              <p class="texto-apoio">
+                Barra: média das repetições. Linha vertical: mínimo e máximo
+                observados.
+              </p>
+            </div>
+          </header>
+          <div class="legenda">
+            <span><i class="cor-barra cor-neutro"></i> Sem proteção</span>
+            <span><i class="cor-barra cor-teal"></i> Balde de fichas</span>
+            <span><i class="cor-barra cor-ambar"></i> Janela fixa</span>
+            <span><i class="cor-barra cor-azul"></i> Janela deslizante</span>
+          </div>
+          <div class="area-grafico area-grafico-comparacao">
+            <canvas id="grafico-comparacao" role="img" aria-label="Gráfico de barras da taxa média de sucesso legítimo por condição, com faixa mínima e máxima"></canvas>
+          </div>
+          <p class="rodape-grafico">
+            Medições agregadas; barras de erro representam a amplitude
+            entre repetições, não um intervalo de confiança.
+          </p>
+        </div>
+
+        <h3 class="titulo-tabela">Agregado por condição</h3>
+        <p class="nota">
+          Sucessos totais incluem toda a carga aceita. Uma mitigação pode reduzir
+          esse total ao recusar tráfego com 429 e, ainda assim, melhorar a
+          experiência legítima. Compare principalmente a taxa de sucesso
+          legítimo, as falhas 503 e a variabilidade.
+        </p>
+        <div class="tabela-rolagem tabela-agregados">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Condição</th>
+                <th scope="col" class="numero">n</th>
+                <th scope="col" class="numero">Sucesso legítimo</th>
+                <th scope="col" class="numero">Variação</th>
+                <th scope="col" class="numero">Desvio (p.p.)</th>
+                <th scope="col" class="numero">Sucessos</th>
+                <th scope="col" class="numero">429</th>
+                <th scope="col" class="numero">503</th>
+                <th scope="col" class="numero">p50 leg.</th>
+                <th scope="col" class="numero">p95 leg.</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-agregados-corpo">
+              <tr>
+                <td colspan="10" class="vazio-tabela">Sem dados.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="titulo-tabela">Execuções individuais</h3>
+        <div class="tabela-rolagem tabela-individuais">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" class="numero">#</th>
+                <th scope="col" class="numero">Rep.</th>
+                <th scope="col">Condição</th>
+                <th scope="col" class="numero">Sucesso legítimo</th>
+                <th scope="col" class="numero">Sucessos</th>
+                <th scope="col" class="numero">429</th>
+                <th scope="col" class="numero">503</th>
+                <th scope="col" class="numero">p50</th>
+                <th scope="col" class="numero">p95</th>
+                <th scope="col" class="numero">Duração</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-individuais-corpo">
+              <tr>
+                <td colspan="10" class="vazio-tabela">Sem dados.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="cartao bloco-algoritmos" aria-labelledby="titulo-algoritmos">
+      <div class="cabecalho-secao interno">
+        <div>
+          <h2 id="titulo-algoritmos">Algoritmos comparados</h2>
+        </div>
+        <p class="texto-secao">
+          As três mitigações usam a mesma taxa nominal e a mesma capacidade
+          máxima, mas tratam janelas e rajadas de formas diferentes.
+        </p>
+      </div>
+      <div class="grade-algoritmos">
+        {% for algoritmo in algoritmos %}
+        <article class="algoritmo-card algoritmo-{{ algoritmo.cor }}">
+          <h3>{{ algoritmo.rotulo }}</h3>
+          <p>{{ algoritmo.descricao }}</p>
+          <dl class="detalhes-algoritmo">
+            <div>
+              <dt>Vantagem</dt>
+              <dd>{{ algoritmo.vantagem }}</dd>
+            </div>
+            <div>
+              <dt>Limitação</dt>
+              <dd>{{ algoritmo.limitacao }}</dd>
+            </div>
+            <div>
+              <dt>Aplicação</dt>
+              <dd>{{ algoritmo.aplicabilidade }}</dd>
+            </div>
+          </dl>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
     <section class="cartao cartao-comparacao" aria-labelledby="titulo-comparacao">
       <div class="cabecalho-secao interno">
         <div>
-          <p class="sobretitulo">Experiência do usuário legítimo</p>
-          <h2 id="titulo-comparacao">Comparação: com e sem proteção</h2>
+          <h2 id="titulo-comparacao">Comparação manual: com e sem proteção</h2>
         </div>
         <p class="texto-secao">
-          Os cartões usam a execução mais recente de cada configuração. Para uma
-          comparação válida, execute o mesmo cenário nas duas condições.
+          Os cartões usam a execução manual mais recente de cada configuração.
+          Comparações automatizadas não entram nestes cartões. Para uma
+          comparação válida, use o mesmo cenário nas duas condições.
         </p>
       </div>
 
       <p id="comparacao-vazia" class="estado-vazio">
-        Ainda não há duas execuções concluídas. Rode um cenário sem proteção e
-        depois o mesmo cenário com proteção.
+        Ainda não há duas execuções manuais concluídas. Rode um cenário sem
+        proteção e depois o mesmo cenário com uma mitigação.
       </p>
 
       <div id="comparacao-cartoes" class="grade-comparacao" hidden>
@@ -320,6 +532,7 @@
             <div><dt>Falhas da sonda</dt><dd id="comp-sem-falhas">—</dd></div>
             <div><dt>Rejeições da sonda</dt><dd id="comp-sem-rejeicoes">—</dd></div>
             <div><dt>Cenário</dt><dd id="comp-sem-cenario">—</dd></div>
+            <div><dt>Mitigação</dt><dd id="comp-sem-algoritmo">—</dd></div>
           </dl>
         </article>
 
@@ -335,6 +548,7 @@
             <div><dt>Falhas da sonda</dt><dd id="comp-com-falhas">—</dd></div>
             <div><dt>Rejeições da sonda</dt><dd id="comp-com-rejeicoes">—</dd></div>
             <div><dt>Cenário</dt><dd id="comp-com-cenario">—</dd></div>
+            <div><dt>Mitigação</dt><dd id="comp-com-algoritmo">—</dd></div>
           </dl>
         </article>
       </div>
@@ -344,7 +558,6 @@
     <section class="cartao definicoes" aria-labelledby="titulo-definicoes">
       <div class="cabecalho-secao interno">
         <div>
-          <p class="sobretitulo">Transparência metodológica</p>
           <h2 id="titulo-definicoes">Como interpretar os números</h2>
         </div>
       </div>
@@ -363,7 +576,7 @@
         </div>
         <div>
           <h3>Latência</h3>
-          <p>Tempo real do handler no servidor para respostas 200; p95 é o percentil 95 da amostra.</p>
+          <p>Tempo do handler no servidor para respostas 200; p95 é o percentil 95 da amostra.</p>
         </div>
         <div>
           <h3>Distribuição simulada</h3>
@@ -372,6 +585,18 @@
         <div>
           <h3>Processamento sintético</h3>
           <p>A pausa de {{ limites.processamento_simulado_ms }} ms representa trabalho limitado; não é uma medição de hardware.</p>
+        </div>
+        <div>
+          <h3>Variação</h3>
+          <p>Diferença entre o menor e o maior valor observado nas repetições de uma mesma condição.</p>
+        </div>
+        <div>
+          <h3>Desvio padrão</h3>
+          <p>Dispersão amostral das repetições. Não é intervalo de confiança nem garantia de estabilidade.</p>
+        </div>
+        <div>
+          <h3>Ordem balanceada</h3>
+          <p>A ordem das condições rotaciona entre repetições para reduzir o efeito de aquecimento e de ordem.</p>
         </div>
       </div>
     </section>

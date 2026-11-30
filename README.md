@@ -2,7 +2,7 @@
 
 **Laboratório educacional de indisponibilidade HTTP e mitigação por limite de taxa**
 
-Projeto final (entrega parcial) da disciplina **Segurança da Computação** da
+Projeto final da disciplina **Segurança da Computação** da
 **Universidade Federal da Paraíba (UFPB)**.
 
 **Equipe**
@@ -12,28 +12,28 @@ Projeto final (entrega parcial) da disciplina **Segurança da Computação** da
 
 ## Prévia do painel
 
-![Painel do DDoSLab após uma comparação com e sem proteção](captura-painel.png)
+![Painel do DDoSLab com a identidade visual final](captura-painel.png)
 
 ---
 
-## 1. Objetivo
+## 1. Objetivo e escopo
 
-O DDoSLab é um laboratório local que permite observar, de forma controlada, como
-uma carga concorrente pode degradar a disponibilidade de um serviço HTTP. O
-projeto combina:
+O DDoSLab é um laboratório local para observar, medir e comparar a
+disponibilidade de um serviço HTTP sob carga controlada. A versão final inclui:
 
-- um servidor HTTP funcional com capacidade de processamento intencionalmente
+- servidor HTTP funcional com capacidade de processamento intencionalmente
   limitada;
-- uma interface que representa um usuário legítimo acessando o serviço;
-- clientes virtuais que geram requisições reais em loopback;
-- um limitador de taxa real, por cliente, que pode ser ligado ou desligado;
-- um painel com métricas medidas em tempo real;
-- uma comparação entre a experiência legítima com e sem proteção.
+- interface de usuário legítimo com medição real pelo navegador;
+- clientes virtuais que enviam requisições HTTP reais em loopback;
+- três algoritmos reais de limitação de taxa por cliente;
+- execução manual e protocolo comparativo automatizado com repetições;
+- métricas medidas de sucesso, rejeição, falha de disponibilidade e latência;
+- agregação por condição, dispersão entre repetições e dados individuais;
+- documentação metodológica e resultados experimentais.
 
-O foco é **demonstrar e medir**, não simular números. Todas as latências e
-contagens exibidas são coletadas durante as requisições. O que é sintético
-(quantidade de clientes virtuais, taxa configurada, pausa de processamento) é
-identificado como configuração do experimento, nunca como resultado.
+O foco é **demonstrar e medir**, não simular resultados. As configurações do
+gerador de carga — quantidade de clientes, taxa, duração, volume planejado e
+processamento sintético — são exibidas separadamente das métricas coletadas.
 
 > **Escopo ético e de segurança:** o laboratório escuta apenas em
 > `127.0.0.1` e sempre envia tráfego para o próprio servidor local. Não existe
@@ -43,23 +43,29 @@ identificado como configuração do experimento, nunca como resultado.
 
 ---
 
-## 2. O que foi entregue nesta parcial
+## 2. O que foi entregue
 
-- Servidor Flask funcional em Python.
-- Serviço HTTP com limite de concorrência e processamento sintético.
-- Painel web em pt-BR com visualização em tempo real.
-- Três cenários fixos de carga, todos dentro de limites globais.
-- Clientes virtuais reais, executados como threads locais.
-- Sonda legítima automática a cada segundo.
-- Simulador de usuário legítimo no navegador (botão de acesso real).
-- Limitador de taxa por cliente com algoritmo de balde de fichas.
-- Métricas de sucesso, rejeição, falha de disponibilidade e latência p50/p95.
-- Gráficos de latência e de resultados por segundo em canvas.
-- Comparação automática da última execução com proteção contra a última sem
-  proteção.
-- Controles de iniciar, parar e reiniciar.
+- Servidor Flask local com quatro vagas de processamento e pausa sintética de
+  180 ms.
+- Três cenários fixos de carga: moderada, elevada e pico controlado.
+- Limitador real por cliente com três algoritmos:
+  - balde de fichas;
+  - janela fixa;
+  - janela deslizante por registro de instantes.
+- Seleção do algoritmo antes da execução manual.
+- Protocolo comparativo automatizado com linha de base, três mitigações e
+  repetições balanceadas por rotação.
+- Comparação de sucesso legítimo, sucessos totais, 429, 503, p50, p95,
+  variabilidade e medições individuais.
+- Gráficos em canvas, tabela agregada e tabela de execuções individuais.
+- Controles de iniciar, parar e reiniciar, tanto para execução manual quanto
+  para o protocolo automatizado.
 - Testes automatizados, incluindo integração com servidor HTTP real.
-- Esta documentação.
+- Resultados experimentais reais em [RESULTS.md](RESULTS.md) e dados brutos em
+  [resultados_comparacao.json](resultados_comparacao.json).
+
+A execução de referência foi feita em 30/11/2026 e está documentada em
+`RESULTS.md`. Os números variam entre máquinas e execuções.
 
 ---
 
@@ -99,8 +105,8 @@ Abra o painel em:
 http://127.0.0.1:5000
 ```
 
-O terminal deve ser mantido aberto durante a apresentação. Para encerrar o
-servidor, use `Ctrl+C`.
+Mantenha o terminal aberto durante a apresentação. Para encerrar o servidor,
+use `Ctrl+C`.
 
 ### Testes
 
@@ -108,52 +114,63 @@ servidor, use `Ctrl+C`.
 python -m pytest
 ```
 
-A suíte cobre o limitador, as métricas, a capacidade, as rotas e um experimento
-completo com servidor HTTP real em uma porta livre do loopback.
+A suíte tem 43 testes e cobre os três algoritmos, a agregação estatística, a
+ordem balanceada, as rotas, a capacidade e dois fluxos de integração com
+servidor HTTP real em porta livre do loopback.
 
 ---
 
 ## 4. Roteiro de demonstração
 
+### 4.1 Execução manual
+
 1. Abra o painel em `http://127.0.0.1:5000`.
-2. Selecione **Carga elevada**.
-3. Deixe **Proteção por cliente** desligada e clique em **Iniciar experimento**.
-4. Durante os 15 segundos, clique algumas vezes em **Acessar o serviço agora**.
-   O painel mostrará respostas 200, 503 e latência medida pelo navegador.
-5. Ao terminar, observe a taxa de sucesso da sonda legítima, as falhas de
-   disponibilidade e o gráfico de latência.
-6. **Não clique em Reiniciar.** Clique em **Iniciar experimento** novamente,
-   agora com **Proteção por cliente** ligada.
-7. Ao final da segunda execução, a seção **Comparação: com e sem proteção**
-   mostrará os dois resultados lado a lado, usando a execução mais recente de
-   cada configuração.
-8. Use **Reiniciar laboratório** somente quando quiser apagar métricas,
-   comparação e histórico em memória.
+2. Selecione o cenário **Carga elevada**.
+3. Deixe **Proteção por cliente** desligada e clique em
+   **Iniciar experimento**.
+4. Durante os 15 segundos, clique em **Acessar o serviço agora** e observe as
+   respostas 200/429/503 e a latência medida pelo navegador.
+5. Ao terminar, ligue a proteção, escolha um algoritmo no seletor e clique em
+   **Iniciar experimento** novamente.
+6. A seção **Comparação manual: com e sem proteção** usa a execução manual mais
+   recente de cada configuração. Ela não é preenchida por execuções
+   automatizadas.
+7. Use **Parar** para encerrar uma execução preservando os dados. Use
+   **Reiniciar laboratório** apenas quando quiser apagar tudo.
 
-> O botão **Parar** encerra a carga e preserva os resultados. O botão
-> **Reiniciar laboratório** apaga tudo. Entre as duas execuções comparativas,
-> use apenas **Iniciar**; não reinicie o laboratório.
+O algoritmo só fica selecionável quando a proteção está ligada. A escolha é
+feita antes da execução e fica bloqueada durante a carga para preservar a
+comparação.
 
-### Exemplo de resultado observado na validação local
+### 4.2 Comparação automatizada
 
-Os valores abaixo são **medições reais de uma execução de validação**, não
-constantes do sistema. Eles variam com a máquina, com processos em segundo plano
-e com o sistema operacional.
+1. Selecione o cenário desejado na seção de configuração.
+2. No cartão **Comparação automatizada entre mitigações**, escolha **2** ou
+   **3 repetições por condição**.
+3. Clique em **Iniciar comparação**.
+4. O protocolo executa, em sequência:
+   - sem proteção;
+   - balde de fichas;
+   - janela fixa;
+   - janela deslizante.
 
-Cenário **Carga elevada** (6 clientes virtuais, 8 req/s por cliente, 15 s),
-executado em loopback com concorrência máxima 4 e processamento sintético de
-180 ms:
+   A ordem é rotacionada entre repetições.
+5. Acompanhe a condição atual, a repetição e o progresso. O botão
+   **Parar comparação** interrompe o lote e preserva resultados parciais.
+6. Ao final, leia:
+   - cartões agregados por condição;
+   - gráfico de taxa de sucesso legítimo com faixa mínima/máxima;
+   - tabela agregada com variabilidade;
+   - tabela de execuções individuais.
 
-| Condição | Sucesso da sonda legítima | Falhas da sonda | p95 da sonda | Rejeições 429 | Falhas 503 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Sem proteção | 6,2% | 15 de 16 | 180,1 ms | 0 | 250 |
-| Com proteção | 100,0% | 0 de 15 | 180,5 ms | 468 | 0 |
+3 repetições produzem 12 execuções. No cenário **Carga elevada**, a estimativa
+é de cerca de 3 minutos e 4 segundos, incluindo os intervalos entre execuções.
 
-A comparação é gerada a partir dessas amostras medidas. Em uma execução
-protegida, o limitador rejeita rapidamente o excesso de requisições de cada
-cliente virtual (HTTP 429), preservando vagas de processamento para a sonda
-legítima. Sem proteção, as requisições disputam as mesmas vagas e o serviço
-responde 503 quando a capacidade está ocupada.
+> Iniciar uma nova comparação reinicia as métricas correntes e a comparação
+> manual anterior. Os resultados automatizados da execução anterior também são
+> substituídos. O botão **Reiniciar laboratório** apaga as métricas, a
+> comparação manual e a comparação automatizada. Para manter os resultados, não
+> o utilize durante a apresentação.
 
 ---
 
@@ -166,13 +183,13 @@ responde 503 quando a capacidade está ocupada.
                 │ /api/estado (polling 1 s)    │ /api/servico
                 ▼                              ▼
 ┌──────────────────────────── Flask local 127.0.0.1:5000 ───────────┐
-│  rotas do painel                                                   │
-│  /api/experimento/iniciar | /api/experimento/parar                │
-│  /api/laboratorio/reiniciar                                        │
-│  /api/servico  ──►  limitador por cliente  ──►  capacidade (4)    │
-│                          │                          │              │
-│                          └────────► métricas ◄──────┘              │
-│  ExperimentManager: threads de clientes virtuais + sonda legítima  │
+│  /api/experimento/iniciar | parar                                 │
+│  /api/comparacao/iniciar | parar                                  │
+│  /api/laboratorio/reiniciar                                       │
+│  /api/servico ──► RateLimiterRegistry ──► ServiceCapacity (4)     │
+│                       │                         │                 │
+│                       └──────────► MetricsStore ◄──┘             │
+│  ComparisonRunner ──► ExperimentManager ──► clientes e sonda     │
 └────────────────────────────────────────────────────────────────────┘
           ▲                                      ▲
           │ HTTP real em loopback                │ HTTP real em loopback
@@ -185,100 +202,211 @@ responde 503 quando a capacidade está ocupada.
 | Arquivo | Responsabilidade |
 | --- | --- |
 | `app.py` | Ponto de entrada e execução do servidor. |
-| `ddoslab/__init__.py` | Fábrica da aplicação, injeção de dependências e cabeçalhos de segurança. |
-| `ddoslab/config.py` | Cenários fixos, limites e parâmetros do laboratório. |
-| `ddoslab/capacity.py` | Semáforo de capacidade e pausa de processamento sintético. |
-| `ddoslab/rate_limit.py` | Balde de fichas e registro de limitadores por cliente. |
+| `ddoslab/__init__.py` | Fábrica Flask, injeção de dependências e cabeçalhos de segurança. |
+| `ddoslab/config.py` | Cenários, algoritmos, condições e limites fixos. |
+| `ddoslab/capacity.py` | Semáforo de capacidade e processamento sintético. |
+| `ddoslab/rate_limit.py` | Balde de fichas, janela fixa, janela deslizante e registro por cliente. |
 | `ddoslab/metrics.py` | Agregação thread-safe, percentis e série temporal. |
-| `ddoslab/experiment.py` | Início, parada, carga virtual, sonda legítima e comparação. |
+| `ddoslab/experiment.py` | Execução individual, clientes virtuais, sonda e resumo. |
+| `ddoslab/comparison.py` | Ordem balanceada, repetições, agregação e variabilidade. |
 | `ddoslab/web.py` | Rotas HTML e API. |
 | `ddoslab/templates/index.html` | Painel em pt-BR. |
 | `ddoslab/static/css/estilo.css` | Estilo responsivo. |
-| `ddoslab/static/js/painel.js` | Polling, controles, gráficos em canvas e acesso legítimo. |
+| `ddoslab/static/js/painel.js` | Polling, controles, gráficos e tabelas. |
 | `tests/` | Testes unitários e de integração. |
 
 ---
 
-## 6. Como o experimento funciona
+## 6. Algoritmos de mitigação
 
-### 6.1 Serviço limitado
+### 6.1 Parâmetros equivalentes
 
-O endpoint `/api/servico` é o recurso compartilhado por todos os participantes.
-A capacidade é um `BoundedSemaphore` com **4 vagas simultâneas**. Quando uma
-requisição não obtém uma vaga imediatamente, recebe **HTTP 503**; não há fila
-ilimitada.
+Para tornar a comparação justa, os três algoritmos usam:
 
-Quem obtém a vaga executa uma pausa de **180 ms** para representar trabalho de
-CPU/IO. Essa pausa é deliberadamente sintética e identificada na interface como
-“processamento simulado”. Ela mantém a demonstração segura e evita esgotar a
-máquina real.
+- **taxa nominal:** 2 requisições por segundo por cliente;
+- **capacidade imediata:** 2 requisições;
+- **janela de referência:** 1 segundo;
+- **limite por janela:** 2 requisições;
+- **mesma concorrência do serviço:** 4 vagas;
+- **mesmo processamento sintético:** 180 ms;
+- **mesma sonda legítima:** 1 requisição por segundo;
+- **mesmo cenário, duração e volume máximo**.
 
-### 6.2 Clientes virtuais
+A forma de distribuir as permissões no tempo é intencionalmente diferente,
+porque é justamente o comportamento que está sendo avaliado.
 
-Cada cliente virtual é uma thread local que faz requisições HTTP reais para
-`127.0.0.1:5000/api/servico`, com um identificador no cabeçalho
-`X-DDoSLab-Client`. A thread respeita a taxa e o volume do cenário; se uma
-resposta demorar, ela não tenta compensar o atraso com uma rajada.
+### 6.2 Balde de fichas
 
-O escalonamento inicial dos clientes é distribuído dentro de um ciclo do
-limitador para evitar que todos enviem ao mesmo tempo e distorçam a comparação.
+**Funcionamento:** cada cliente possui um saldo de fichas. A taxa nominal
+adiciona fichas continuamente e a capacidade limita o saldo máximo. Uma
+requisição só é aceita se houver uma ficha.
 
-### 6.3 Usuário legítimo
+**Vantagens:**
 
-Há duas representações:
+- suaviza a taxa ao longo do tempo;
+- permite uma rajada curta controlada;
+- usa memória O(1) por cliente;
+- costuma preservar melhor a capacidade em cargas com chegadas irregulares.
 
-- **Sonda legítima automática:** thread que faz uma requisição por segundo ao
-  serviço, com o identificador `sonda-legitima`. Ela produz a amostra
-  comparável entre execuções.
-- **Usuário legítimo manual:** botão no navegador que faz um `fetch` real para
-  `/api/servico` e mede o tempo de ida e volta com `performance.now()`.
+**Desvantagens:**
 
-Ambos disputam a mesma capacidade do serviço. A sonda não recebe prioridade
-artificial.
+- exige um relógio monotônico para repor fichas;
+- a rajada inicial pode afetar a concorrência;
+- não impõe uma cota rígida por janela de calendário.
 
-### 6.4 Limitador de taxa
+**Aplicabilidade:** APIs com limite contínuo e necessidade de absorver rajadas
+curtas sem degradar o serviço.
 
-O limitador usa **balde de fichas por cliente**:
+### 6.3 Janela fixa
 
-- taxa: **2 requisições por segundo por cliente**;
-- rajada inicial: **1 ficha**;
-- recarga contínua proporcional ao tempo;
-- ao exceder, o cliente recebe **HTTP 429** com `Retry-After`;
-- ao desligar a proteção, nenhuma ficha é consumida e todas as requisições
-  seguem para a capacidade.
+**Funcionamento:** o tempo é dividido em janelas fixas de 1 segundo alinhadas ao
+relógio. Cada cliente pode realizar até duas requisições por janela; o contador
+é reiniciado na janela seguinte.
 
-O identificador do cliente é o cabeçalho de laboratório quando a conexão vem de
-`127.0.0.1`; caso contrário, é derivado do endereço remoto. O papel
-(`virtual` ou `legitimo`) é resolvido pelo cadastro interno do experimento, não
-por um campo de resultado enviado pelo painel.
+**Vantagens:**
 
-A proteção é escolhida **antes** de cada execução e o controle fica bloqueado
-durante a carga. Isso evita que ligar/desligar o limitador no meio de uma
-execução contamine a comparação entre os dois cenários.
+- implementação simples e previsível;
+- estado O(1) por cliente;
+- fácil de comunicar e operar;
+- adequada a cotas administrativas por período.
 
-### 6.5 Métricas
+**Desvantagens:**
 
-Todas as métricas são registradas no servidor quando a resposta é produzida,
-exceto falhas de transporte, que são registradas no cliente que não recebeu
-resposta.
+- sofre rajadas na fronteira entre janelas;
+- no laboratório, o alinhamento global das janelas sincroniza os clientes;
+- pode gerar mais 503 quando a rajada coincide com a capacidade limitada.
 
-| Métrica | Definição |
-| --- | --- |
-| Sucesso | HTTP 200 após ocupar uma vaga. |
-| Rejeitado | HTTP 429 do limitador de taxa do cliente. |
-| Falha de capacidade | HTTP 503 por ausência de vaga. |
-| Falha de transporte | Exceção de conexão/timeout sem resposta HTTP. |
-| Latência | Tempo do handler até a resposta 200, em ms. |
-| p50 / p95 | Percentis das amostras de latência bem-sucedidas. |
-| Série temporal | Contagens e latências agregadas por segundo, janela de 60 s. |
-| Sonda legítima | Subconjunto de métricas do cliente `sonda-legitima`. |
+**Aplicabilidade:** proteções simples, cotas de baixo custo e cenários em que a
+simplicidade importa mais que a precisão na fronteira.
 
-A taxa de sucesso, a taxa de rejeição e a taxa de falha são derivadas das
-contagens medidas. Nenhuma latência é inventada ou estimada pelo front-end.
+### 6.4 Janela deslizante por registro
+
+**Funcionamento:** cada cliente mantém os instantes das requisições aceitas. Uma
+nova requisição só entra se houver menos de duas dentro da janela móvel de 1 s.
+Os instantes antigos são descartados.
+
+**Vantagens:**
+
+- elimina a rajada de fronteira da janela fixa;
+- limita com precisão qualquer janela móvel de 1 s;
+- mantém a taxa observada próxima do limite em qualquer instante.
+
+**Desvantagens:**
+
+- usa memória proporcional ao limite da janela por cliente;
+- inserções e remoções têm custo adicional;
+- ainda permite duas permissões próximas quando instantes antigos expiram.
+
+**Aplicabilidade:** APIs sensíveis a rajadas e contextos em que a precisão
+temporal compensa o custo de memória.
 
 ---
 
-## 7. Limites fixos
+## 7. Protocolo experimental
+
+O protocolo é executado pelo `ComparisonRunner`, no próprio servidor, sem
+dependências externas.
+
+### Condições
+
+1. **Sem proteção** — referência.
+2. **Balde de fichas**.
+3. **Janela fixa**.
+4. **Janela deslizante**.
+
+### Repetições e ordem
+
+- 2 ou 3 repetições por condição (3 é o padrão).
+- Total de 8 ou 12 execuções.
+- A ordem das condições rotaciona a cada repetição:
+  - repetição 1: sem proteção, balde, fixa, deslizante;
+  - repetição 2: balde, fixa, deslizante, sem proteção;
+  - repetição 3: fixa, deslizante, sem proteção, balde.
+- Intervalo de 0,4 s entre execuções.
+- Cada execução reinicia métricas e estado dos limitadores.
+- O protocolo rejeita iniciar durante uma execução manual ou outra comparação.
+
+### Critérios de medição
+
+- uma sonda legítima real faz uma requisição por segundo;
+- clientes virtuais enviam requisições reais em loopback;
+- latência é medida no servidor para respostas 200;
+- 429 e 503 são contados por execução;
+- a agregação usa média, mínimo, máximo, amplitude e desvio padrão amostral
+  entre repetições;
+- as execuções individuais permanecem visíveis e auditáveis.
+
+### O que é simulado e o que é medido
+
+| Elemento | Natureza |
+| --- | --- |
+| Quantidade de clientes virtuais | Configuração simulada |
+| Taxa alvo por cliente | Configuração simulada |
+| Duração e volume planejado | Configuração simulada |
+| Pausa de 180 ms | Processamento sintético configurado |
+| Requisições HTTP, latências e status | Medidos |
+| Taxa de sucesso da sonda | Medida |
+| 429, 503 e falhas de transporte | Medidos |
+| Repetições e dispersão | Calculados a partir das medições |
+
+Os resultados completos da execução de referência estão em
+[RESULTS.md](RESULTS.md).
+
+---
+
+## 8. Resultados medidos
+
+Resumo da execução de referência: cenário **Carga elevada**, 3 repetições por
+condição, 12 execuções, 30/11/2026.
+
+| Condição | Sucesso legítimo (média) | Faixa | DP (p.p.) | 503 (média) |
+| --- | ---: | ---: | ---: | ---: |
+| Sem proteção | 13,17% | 6,20–20,00% | 6,90 | 249,00 |
+| Balde de fichas | 100,00% | 100,00–100,00% | 0,00 | 2,33 |
+| Janela fixa | 70,83% | 12,50–100,00% | 50,52 | 65,33 |
+| Janela deslizante | 95,83% | 87,50–100,00% | 7,22 | 12,00 |
+
+**Leitura responsável:** esses valores são locais e descritivos. O balde de
+fichas teve o melhor resultado nesta amostra, mas **não há garantia de
+superioridade universal**. A janela fixa apresentou alta variabilidade e um
+outlier de 12,5%, consistente com rajadas sincronizadas na fronteira das
+janelas. A latência p95 ficou próxima de 180 ms em todas as condições porque o
+processamento sintético domina as respostas bem-sucedidas.
+
+Consulte [RESULTS.md](RESULTS.md) para as tabelas individuais, a análise
+completa e as limitações.
+
+---
+
+## 9. Painel e métricas
+
+### Métricas exibidas
+
+| Métrica | Definição |
+| --- | --- |
+| Sucesso | HTTP 200 após ocupar uma vaga de processamento. |
+| Rejeitado | HTTP 429 emitido pelo limitador do cliente. |
+| Falha de capacidade | HTTP 503 por ausência de vaga. |
+| Falha de transporte | Erro de conexão/timeout sem resposta HTTP. |
+| Falha de disponibilidade | Soma de 503 e falhas de transporte. |
+| Latência | Tempo real do handler para respostas 200. |
+| p50 / p95 | Percentis das latências bem-sucedidas. |
+| Sucesso legítimo | Proporção de 200 entre as tentativas da sonda. |
+| Faixa | Mínimo e máximo observados entre repetições. |
+| Desvio padrão | Dispersão amostral entre repetições. |
+| Série temporal | Contagens e latências por segundo, janela de 60 s. |
+
+O painel separa:
+
+- **métricas correntes:** execução em andamento ou última execução individual;
+- **comparação manual:** última execução manual sem proteção e última manual
+  com proteção;
+- **comparação automatizada:** agregado e execuções individuais do protocolo;
+- **distribuição simulada:** configuração do gerador, nunca resultado.
+
+---
+
+## 10. Limites fixos
 
 | Recurso | Limite |
 | --- | ---: |
@@ -286,11 +414,15 @@ contagens medidas. Nenhuma latência é inventada ou estimada pelo front-end.
 | Concorrência de processamento | 4 requisições |
 | Processamento sintético | 180 ms |
 | Taxa por cliente | 2 req/s |
-| Rajada por cliente | 1 requisição |
+| Capacidade imediata | 2 requisições |
+| Janela de referência | 1 s |
+| Limite por janela | 2 requisições |
 | Clientes virtuais por cenário | até 8 |
 | Taxa máxima por cliente virtual | 10 req/s |
 | Duração máxima | 20 s |
 | Volume planejado máximo | 1600 requisições |
+| Repetições do protocolo | 2 ou 3 |
+| Execuções máximas do protocolo | 12 |
 
 ### Cenários
 
@@ -300,91 +432,104 @@ contagens medidas. Nenhuma latência é inventada ou estimada pelo front-end.
 | Carga elevada | 6 | 8 req/s | 15 s | 720 |
 | Pico controlado | 8 | 10 req/s | 20 s | 1600 |
 
-O volume planejado é uma configuração do gerador. O volume realmente realizado
-pode ser menor porque cada cliente envia requisições sequencialmente e não
-compensa atrasos com rajadas. O painel mostra as respostas efetivamente
-contabilizadas, não o planejado.
+O volume planejado é uma configuração do gerador. O volume realizado pode ser
+menor porque cada cliente envia requisições sequencialmente e não compensa
+atrasos com rajadas. O painel mostra as respostas efetivamente contabilizadas.
 
 ---
 
-## 8. Conceitos de segurança abordados
+## 11. Segurança e privacidade
 
-- **Disponibilidade** como um dos pilares da tríade CIA.
-- **Exaustão de recursos** e **esgotamento de pool de concorrência**.
-- **Ataques volumétricos e de aplicação (L7)**, no recorte educacional de
-  requisições HTTP repetidas.
-- **Rate limiting** e **token bucket** como mitigação de aplicação.
-- **Backpressure:** recusar rapidamente com 503 em vez de enfileirar sem limite.
-- **Separação entre 429 e 503:** o primeiro é uma decisão de política; o segundo
-  é indisponibilidade por capacidade.
-- **Observabilidade:** latência, contadores, percentis, janela temporal e
-  comparação antes/depois.
-- **Escopo e superfície de ataque:** bind em loopback, ausência de alvo
-  configurável e limites impostos no servidor.
-- **Fronteira de confiança:** o cabeçalho de identificação dos clientes
-  virtuais é aceitável somente neste laboratório local; ele não é autenticação
-  e não deve ser usado como controle de segurança em produção.
-- **Defesa em profundidade:** validação de payload, limite de corpo, CSP,
-  cabeçalhos `nosniff`, `DENY` e `no-referrer`, ausência de HTML/JS inline e
-  exigência de JSON nas ações de estado.
-- **Controle de ações locais:** iniciar, parar e reiniciar exigem
-  `Content-Type: application/json`, o que evita o disparo por formulários
-  simples de páginas externas. Isso não substitui autenticação.
+- Bind exclusivo em `127.0.0.1`.
+- Nenhum campo de alvo, host ou URL externa.
+- Cenários e algoritmos são allowlists no servidor.
+- Limites de clientes, taxa, duração e volume validados no servidor.
+- Identidade de cliente de laboratório aceita somente de conexão local.
+- Papel (`virtual` ou `legitimo`) resolvido pelo cadastro interno do
+  experimento, não por um campo de resultado do painel.
+- Ações de estado exigem `Content-Type: application/json`.
+- Corpo de requisição limitado a 16 KiB.
+- CSP restritiva, sem HTML/JS inline, além de `nosniff`, `DENY` e
+  `no-referrer`.
+- Sem autenticação, cookies, banco de dados ou persistência de dados pessoais.
+
+### Limite de confiança
+
+O cabeçalho `X-DDoSLab-Client` identifica clientes virtuais neste laboratório
+local. Ele **não é autenticação** e pode ser falsificado por qualquer processo
+local. O experimento é uma demonstração educacional, não um controle de
+segurança de produção.
 
 ---
 
-## 9. Limitações atuais
+## 12. Limitações e relação com DDoS
 
-1. **Todos os clientes estão no mesmo host e processo.** A “distribuição” é
-   lógica (threads e identificadores), não uma rede distribuída real.
-2. **A carga usa loopback.** Não há latência WAN, perda de pacotes, NAT ou
-   firewalls.
-3. **O processamento é sintético** (`sleep` de 180 ms), não consumo real de CPU,
-   memória ou disco.
-4. **O servidor de desenvolvimento do Flask** é adequado à demonstração, mas não
-   é um servidor de produção.
-5. **O GIL e o agendamento do sistema operacional** influenciam os resultados.
-   Números variam entre máquinas e execuções.
-6. **O identificador de cliente virtual é um cabeçalho** e pode ser falsificado
-   por qualquer processo local. O papel é resolvido pelo experimento, mas não há
-   autenticação.
-7. **Não há persistência.** Métricas e comparações ficam em memória e são
-   perdidas ao encerrar o processo. As ações de controle também não têm
-   autenticação: qualquer processo local pode chamá-las, desde que use JSON.
-8. **A proteção cobre apenas L7 HTTP e um limitador por cliente.** Não há
-   mitigação de L3/L4, SYN flood, slowloris ou múltiplas camadas.
-9. **O limitador é fixo e igual para todos.** Não há priorização de usuários
-   legítimos, reputação, listas de bloqueio ou limite adaptativo.
-10. **O painel usa polling de 1 segundo.** Eventos entre polls são agregados,
-    não exibidos individualmente.
+### Limitações do experimento
+
+1. **Distribuição lógica, não real.** Todos os clientes são threads no mesmo
+   host; não há botnet, rede distribuída, NAT ou perda de pacotes.
+2. **Loopback.** Não há latência WAN nem tráfego atravessando uma rede real.
+3. **Processamento sintético.** A pausa de 180 ms representa trabalho, mas não
+   esgota CPU, memória ou disco de verdade.
+4. **Amostra pequena.** Três repetições e cerca de 15 amostras da sonda por
+   execução; a taxa é quantizada por uma ou duas respostas.
+5. **Um cenário de referência.** A coleta principal usou apenas “Carga elevada”.
+6. **Servidor de desenvolvimento.** Flask/Werkzeug e o agendamento do sistema
+   operacional influenciam os resultados.
+7. **Sem persistência.** Métricas e comparações ficam em memória e são perdidas
+   ao encerrar o processo.
+8. **Sem inferência estatística formal.** Não há intervalos de confiança ou
+   testes de hipótese.
+9. **Latência pouco discriminante.** As respostas bem-sucedidas ficam próximas
+   do piso sintético de 180 ms.
+10. **Ações de controle não autenticadas.** Qualquer processo local pode iniciar,
+    parar ou reiniciar o laboratório, desde que use JSON.
+
+### Limitações da limitação de taxa de aplicação contra DDoS
+
+O experimento demonstra mitigação de **pressão de requisições HTTP**, não uma
+solução completa contra DDoS:
+
+- Um atacante distribuído pode usar muitos identificadores de cliente, botnets
+  ou IPs distintos; limitar um cliente não limita o agregado.
+- O identificador usado no laboratório é local e não é uma fronteira de
+  confiança forte em produção.
+- A limitação de taxa não impede saturação de banda, esgotamento de conexões,
+  SYN flood, amplificação ou ataques de camada 3/4.
+- A aplicação ainda precisa receber e analisar a requisição para decidir
+  rejeitá-la; o custo de borda não é modelado.
+- Ataques adaptativos podem variar a taxa por cliente para contornar limites
+  fixos.
+- Um limitador em memória pode consumir recursos com muitos identificadores.
+- A eficácia depende de posicionamento na arquitetura, observabilidade,
+  limites globais e defesa em profundidade (proxy, firewall, scrubbing, CDN,
+  balanceamento e resposta a incidentes).
+- O laboratório mede uma sonda local específica; não representa todos os
+  usuários, redes ou padrões de ataque.
 
 ---
 
-## 10. Melhorias propostas para a entrega final
+## 13. Trabalhos futuros
 
-- Executar automaticamente o par de cenários (sem proteção e com proteção) com
-  um período de estabilização, reduzindo a variabilidade manual.
-- Exibir histograma de latência e percentis separados por papel em toda a
-  execução.
-- Adicionar comparativos de algoritmos de limitação: janela fixa, janela
-  deslizante e balde de fichas.
-- Simular prioridade/fairness para o tráfego legítimo e medir o efeito.
-- Substituir a pausa sintética por trabalho limitado de CPU em um processo
-  separado, mantendo os mesmos limites de segurança.
+- Repetir o protocolo em vários cenários e com mais repetições para análises
+  estatísticas mais robustas.
+- Calcular intervalos de confiança e tamanhos de efeito, em vez de apenas
+  médias e desvios descritivos.
+- Executar clientes em processos ou namespaces separados, ainda em loopback,
+  para reduzir o efeito do GIL.
+- Substituir a pausa sintética por trabalho limitado de CPU em processo
+  isolado.
+- Comparar variantes de janela deslizante por contador ponderado e de balde
+  com diferentes capacidades.
+- Avaliar priorização e equidade para tráfego legítimo.
+- Persistir histórico em JSON ou SQLite apenas se necessário.
 - Usar SSE ou WebSocket para atualização instantânea, mantendo o polling como
-  fallback.
-- Persistir histórico em JSON ou SQLite apenas se necessário, sem introduzir
-  complexidade desproporcional.
-- Empacotar o laboratório com um script de execução e uma suíte de testes de
-  carga reproduzível.
-- Melhorar a acessibilidade dos gráficos com tabela de dados alternativa e
-  navegação por teclado.
-- Documentar uma metodologia estatística simples para repetir cada condição e
-  comparar medianas, em vez de uma única execução.
+  alternativa.
+- Adicionar exportação auditável dos resultados e testes de acessibilidade.
 
 ---
 
-## 11. Estrutura do repositório
+## 14. Estrutura do repositório
 
 ```text
 .
@@ -392,9 +537,13 @@ contabilizadas, não o planejado.
 ├── requirements.txt
 ├── pytest.ini
 ├── README.md
+├── RESULTS.md
+├── resultados_comparacao.json
+├── captura-painel.png
 ├── ddoslab/
 │   ├── __init__.py
 │   ├── capacity.py
+│   ├── comparison.py
 │   ├── config.py
 │   ├── experiment.py
 │   ├── metrics.py
@@ -411,6 +560,7 @@ contabilizadas, não o planejado.
     ├── conftest.py
     ├── test_api.py
     ├── test_capacity.py
+    ├── test_comparison.py
     ├── test_integration.py
     ├── test_metrics.py
     └── test_rate_limit.py
@@ -418,37 +568,65 @@ contabilizadas, não o planejado.
 
 ---
 
-## 12. Solução de problemas
+## 15. Testes automatizados
 
-**A porta 5000 já está em uso.**
-Encerre o outro processo ou o servidor anterior. O laboratório usa essa porta
-fixa para manter o escopo local previsível.
+- `test_rate_limit.py`: balde, janela fixa, fronteira de janela, janela
+  deslizante, independência por cliente e seleção de algoritmo.
+- `test_capacity.py`: concorrência e processamento.
+- `test_metrics.py`: agregação, percentis, janela temporal e reinicialização.
+- `test_comparison.py`: ordem balanceada, agregação e registros individuais.
+- `test_api.py`: painel, limites, validação, JSON e respostas do serviço.
+- `test_integration.py`: fluxo manual real e protocolo automatizado com 8
+  execuções em servidor HTTP real.
 
-**O painel mostra “Reconectando ao painel”.**
-Verifique se o processo `python app.py` continua aberto no terminal e acesse
-novamente `http://127.0.0.1:5000`.
+Execute com:
 
-**Os números variam entre execuções.**
-Isso é esperado: a medição depende de concorrência, agendamento e carga da
-máquina. O valor científico está na comparação controlada, não em um número
-único universal.
-
-**A sonda legítima aparece com 429 na comparação.**
-Isso pode ocorrer se o intervalo da sonda ficar abaixo de 2 req/s ou se uma
-execução anterior tiver deixado o limitador ligado. Use **Reiniciar laboratório**
-e repita o cenário. A sonda padrão envia 1 req/s.
-
-**Não consigo comparar.**
-É necessário concluir ao menos uma execução com proteção e uma sem proteção. O
-botão **Reiniciar laboratório** apaga a comparação; entre as duas execuções use
-apenas **Iniciar**.
+```bash
+python -m pytest
+```
 
 ---
 
-## 13. Considerações finais
+## 16. Solução de problemas
 
-O DDoSLab prioriza uma implementação pequena, observável e reproduzível. A
+**A porta 5000 já está em uso.**
+Encerre o processo anterior. O laboratório usa essa porta fixa para manter o
+escopo local previsível.
+
+**O painel mostra “Reconectando ao painel”.**
+Verifique se `python app.py` continua em execução e abra novamente
+`http://127.0.0.1:5000`.
+
+**O seletor de algoritmo está desabilitado.**
+Ligue **Proteção por cliente**. A escolha do algoritmo só se aplica quando há
+mitigação ativa.
+
+**A comparação automatizada não inicia.**
+Pare uma execução manual ou outra comparação em andamento. O laboratório só
+permite um experimento por vez.
+
+**Os números variam entre execuções.**
+Isso é esperado. A análise deve considerar repetições, variabilidade e
+limitações, não um único valor.
+
+**A comparação foi interrompida.**
+Os resultados parciais são mantidos e identificados. Eles não devem ser tratados
+como um protocolo completo. Use **Reiniciar laboratório** para limpar e repetir.
+
+**Não consigo comparar manualmente.**
+É necessário concluir uma execução manual sem proteção e uma execução manual com
+proteção. A comparação automatizada não preenche os cartões manuais.
+
+---
+
+## 17. Considerações finais
+
+O DDoSLab prioriza simplicidade, observabilidade e reprodutibilidade. A
 separação entre **configuração simulada** e **resultado medido** é explícita na
-interface e no código. O experimento não tenta reproduzir um ataque real contra
-terceiros; ele cria um ambiente fechado para estudar disponibilidade, contenção
-de carga e mitigação por limite de taxa.
+interface, nos dados e na documentação. A comparação automatizada permite
+discutir compromissos entre algoritmos de limitação de taxa, mas não substitui
+uma avaliação de produção nem demonstra uma defesa completa contra DDoS.
+
+Os resultados da coleta de referência estão em [RESULTS.md](RESULTS.md). Eles
+são descritivos, locais e não devem ser interpretados como uma garantia de que
+um algoritmo é universalmente superior.

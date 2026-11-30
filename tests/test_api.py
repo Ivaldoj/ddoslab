@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from ddoslab.config import Settings
 
 
@@ -14,6 +16,10 @@ def test_painel_e_renderizado_em_portugues(client):
     assert "DDoSLab" in html
     assert "Distribuição simulada" in html
     assert "Acessar o serviço agora" in html
+    assert "Comparação automatizada" in html
+    assert "Janela fixa" in html
+    assert "Janela deslizante" in html
+    assert "Balde de fichas" in html
     assert "Ivaldo Pureza Freire Júnior" in html
     assert "Diogo Soares Alves Barreto de Carvalho" in html
 
@@ -31,6 +37,10 @@ def test_estado_expoe_metricas_limites_e_seguranca(client):
     assert dados["metricas"]["total"]["total"] == 0
     assert len(dados["metricas"]["serie_temporal"]) == 60
     assert len(dados["cenarios"]) == 3
+    assert len(dados["algoritmos"]) == 3
+    assert len(dados["condicoes"]) == 4
+    assert dados["comparacao_automatica"]["estado"] == "ocioso"
+    assert dados["limites"]["limite_por_janela"] == 2
 
 
 def test_servico_bem_sucedido_registra_metrica(client):
@@ -52,15 +62,17 @@ def test_servico_bem_sucedido_registra_metrica(client):
 
 
 def test_limitador_por_cliente_e_real(app, client):
-    app.extensions["ddoslab"]["rate_limit"].configure(True)
+    app.extensions["ddoslab"]["rate_limit"].configure(True, "token_bucket")
     cabecalhos = {"X-DDoSLab-Client": "cliente-limitado"}
 
     assert client.get("/api/servico", headers=cabecalhos).status_code == 200
-    segunda = client.get("/api/servico", headers=cabecalhos)
+    assert client.get("/api/servico", headers=cabecalhos).status_code == 200
+    terceira = client.get("/api/servico", headers=cabecalhos)
 
-    assert segunda.status_code == 429
-    assert segunda.headers["Retry-After"] == "1"
-    assert segunda.get_json()["protecao_ativa"] is True
+    assert terceira.status_code == 429
+    assert terceira.headers["Retry-After"] == "1"
+    assert terceira.get_json()["protecao_ativa"] is True
+    assert terceira.get_json()["algoritmo"] == "token_bucket"
 
     estado = client.get("/api/estado").get_json()
     assert estado["metricas"]["por_papel"]["legitimo"]["rejeitado"] == 1
@@ -130,6 +142,43 @@ def test_protecao_precisa_ser_booleana(client):
     assert "verdadeiro ou falso" in resposta.get_json()["erro"]
 
 
+def test_algoritmo_invalido_e_recusado(client):
+    resposta = client.post(
+        "/api/experimento/iniciar",
+        json={
+            "cenario": "moderado",
+            "protecao": True,
+            "algoritmo": "algoritmo-inexistente",
+        },
+    )
+
+    assert resposta.status_code == 400
+    assert "Algoritmo de mitigação inválido" in resposta.get_json()["erro"]
+
+
+def test_comparacao_valida_entrada_sem_iniciar(client):
+    cenario_invalido = client.post(
+        "/api/comparacao/iniciar",
+        json={"cenario": "externo", "repeticoes": 3},
+    )
+    repeticoes_invalidas = client.post(
+        "/api/comparacao/iniciar",
+        json={"cenario": "moderado", "repeticoes": 99},
+    )
+    alvo_externo = client.post(
+        "/api/comparacao/iniciar",
+        json={"cenario": "moderado", "repeticoes": 3, "alvo": "externo"},
+    )
+
+    assert cenario_invalido.status_code == 400
+    assert repeticoes_invalidas.status_code == 400
+    assert alvo_externo.status_code == 400
+    assert "alvo externo" in alvo_externo.get_json()["erro"]
+    assert client.get("/api/estado").get_json()["comparacao_automatica"][
+        "estado"
+    ] == "ocioso"
+
+
 def test_reiniciar_sem_execucao_limpa_o_estado(client):
     client.get("/api/servico")
     resposta = client.post("/api/laboratorio/reiniciar", json={})
@@ -166,7 +215,17 @@ def test_limites_sao_fixos_e_somente_locais():
     assert settings.service_url.startswith("http://127.0.0.1:5000/")
     assert settings.max_clients == 8
     assert settings.max_planned_requests == 1600
+    assert settings.window_seconds == 1.0
+    assert settings.window_limit == 2
+    assert settings.rate_limit_burst == 2
+    assert set(settings.comparison_repetitions) == {2, 3}
+    assert settings.public_limits()["max_execucoes_comparacao"] == 12
     assert all(
         cenario.planned_requests <= settings.max_planned_requests
         for cenario in settings.scenarios
     )
+
+
+def test_configuracao_recusa_capacidade_incompativel_com_a_janela():
+    with pytest.raises(ValueError):
+        Settings(rate_limit_burst=1)
