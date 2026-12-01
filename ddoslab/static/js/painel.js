@@ -42,7 +42,6 @@ function iniciarPainel() {
   elementos.btnLegitimo = $("btn-legitimo");
   elementos.protecao = $("protecao");
   elementos.algoritmo = $("algoritmo");
-  elementos.descricaoAlgoritmo = $("descricao-algoritmo");
   elementos.resumoProtecao = $("resumo-protecao");
   elementos.repeticoes = $("repeticoes");
   elementos.estimativaAuto = $("estimativa-auto");
@@ -321,14 +320,8 @@ function atualizarSelecaoAlgoritmo() {
 
   elementos.algoritmo.disabled = bloqueado;
   if (!algoritmo) {
-    elementos.descricaoAlgoritmo.textContent =
-      "Selecione um algoritmo de mitigação permitido.";
     return;
   }
-
-  elementos.descricaoAlgoritmo.textContent = ativa
-    ? algoritmo.descricao
-    : "A proteção está desativada. O algoritmo só será aplicado se a proteção for ligada.";
 
   if (ativa) {
     elementos.resumoProtecao.textContent = `Ativa: ${algoritmo.rotulo} · ${fmtDecimal.format(
@@ -338,7 +331,7 @@ function atualizarSelecaoAlgoritmo() {
     )} s / limite ${limites.limite_por_janela}.`;
   } else {
     elementos.resumoProtecao.textContent =
-      "Desativada nesta execução. O serviço fica sujeito apenas à capacidade limitada.";
+      "Desativada.";
   }
 }
 

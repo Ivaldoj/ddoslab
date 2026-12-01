@@ -17,11 +17,6 @@
       <div>
         <p class="sobretitulo">UFPB · Segurança da Computação · Entrega final</p>
         <h1>DDoSLab</h1>
-        <p class="descricao-topo">
-          Laboratório local para observar, medir e comparar a indisponibilidade
-          de um serviço HTTP sob carga controlada, comparando três algoritmos de
-          limitação de taxa.
-        </p>
       </div>
       <div class="topo-lateral">
         <div class="equipe">
@@ -39,13 +34,6 @@
   </header>
 
   <main id="conteudo" class="wrap conteudo">
-    <section class="aviso-seguranca" aria-label="Escopo de segurança">
-      <strong>Escopo restrito:</strong>
-      todo o tráfego permanece no endereço de loopback <code>127.0.0.1</code>.
-      Não há campo para configurar alvos externos, e os cenários têm concorrência,
-      volume e duração máximos definidos pelo servidor.
-    </section>
-
     <section class="grade-principal" aria-label="Controles do experimento">
       <article class="cartao cartao-controle">
         <header class="cabecalho-cartao">
@@ -73,7 +61,6 @@
                     <strong>{{ cenario.rotulo }}</strong>
                     <span class="etiqueta">{{ cenario.clientes_virtuais }} clientes</span>
                   </span>
-                  <span class="descricao-cenario">{{ cenario.descricao }}</span>
                   <span class="meta-cenario">
                     {{ cenario.taxa_por_cliente }} req/s por cliente ·
                     {{ cenario.duracao_s }} s ·
@@ -106,9 +93,6 @@
               </option>
               {% endfor %}
             </select>
-            <p id="descricao-algoritmo" class="descricao-algoritmo">
-              {{ algoritmos[0].descricao }}
-            </p>
           </div>
 
           <div class="acoes">
@@ -143,21 +127,12 @@
           </div>
           <span class="selo selo-azul">Navegador</span>
         </header>
-        <p class="texto-apoio">
-          Faz uma requisição HTTP ao serviço limitado. O tempo
-          exibido é medido pelo navegador, do envio até a resposta.
-        </p>
         <button type="button" id="btn-legitimo" class="botao botao-largo botao-azul">
           Acessar o serviço agora
         </button>
         <div id="resultado-legitimo" class="resultado-legitimo" aria-live="polite">
           <span class="resultado-vazio">Nenhuma tentativa manual nesta sessão.</span>
         </div>
-        <p class="nota">
-          Durante o cenário, uma <strong>sonda legítima automática</strong> também
-          acessa o serviço a cada segundo. Ela fornece amostras comparáveis entre
-          execuções com e sem proteção.
-        </p>
       </article>
     </section>
 
@@ -171,26 +146,6 @@
       </div>
 
       <div class="grade-auto-controle">
-        <div>
-          <p class="texto-apoio">
-            Executa a linha de base e os três algoritmos no cenário selecionado
-            acima. Cada condição é repetida e a ordem das condições é balanceada
-            por rotação entre as repetições.
-          </p>
-          <ul class="protocolo-resumo">
-            <li>Mesmo cenário, duração, concorrência e volume para todas as condições.</li>
-            <li>Taxa nominal equivalente: {{ limites.limite_por_cliente_s|string|replace('.', ',') }} req/s por cliente.</li>
-            <li>Janela de {{ limites.janela_s|string|replace('.', ',') }} s, limite de {{ limites.limite_por_janela }} por janela e capacidade {{ limites.rajada_por_cliente }}.</li>
-            <li>Medição pela sonda legítima, com métricas coletadas no servidor.</li>
-          </ul>
-          <p class="nota nota-alerta">
-            O protocolo é descritivo, não uma garantia de superioridade. Leia a
-            variabilidade e as limitações antes de concluir qual algoritmo se
-            adequa a um contexto. Iniciar uma nova comparação reinicia as
-            métricas correntes e a comparação manual anterior.
-          </p>
-        </div>
-
         <div class="controle-auto">
           <label for="repeticoes">Repetições por condição</label>
           <select id="repeticoes" name="repeticoes">
@@ -227,11 +182,6 @@
         <div>
           <h2 id="titulo-resultados">Métricas medidas</h2>
         </div>
-        <p class="texto-secao">
-          Contadores do servidor e das requisições observadas. Os valores
-          abaixo refletem a execução atual ou a última execução individual; o
-          agregado das repetições aparece na seção comparativa.
-        </p>
       </div>
 
       <div class="grade-kpis">
@@ -273,7 +223,6 @@
         <header class="cabecalho-cartao">
           <div>
             <h2>Latência por segundo</h2>
-            <p class="texto-apoio">Somente respostas HTTP 200, medidas no servidor.</p>
           </div>
           <span class="selo selo-ao-vivo">
             <span class="ponto-vivo" aria-hidden="true"></span>
@@ -287,14 +236,12 @@
         <div class="area-grafico area-grafico-latencia">
           <canvas id="grafico-latencia" role="img" aria-label="Gráfico de latência média e p95 por segundo"></canvas>
         </div>
-        <p class="rodape-grafico">Janela móvel de 60 segundos · eixo em milissegundos</p>
       </article>
 
       <article class="cartao cartao-grafico">
         <header class="cabecalho-cartao">
           <div>
             <h2>Resultados por segundo</h2>
-            <p class="texto-apoio">Contagem absoluta de respostas e falhas observadas.</p>
           </div>
           <span class="selo selo-ao-vivo">
             <span class="ponto-vivo" aria-hidden="true"></span>
@@ -309,16 +256,14 @@
         <div class="area-grafico area-grafico-resultados">
           <canvas id="grafico-resultados" role="img" aria-label="Gráfico de barras empilhadas com sucessos, rejeições e falhas por segundo"></canvas>
         </div>
-        <p class="rodape-grafico">Janela móvel de 60 segundos · eixo em requisições</p>
       </article>
     </section>
 
     <section class="grade-inferior">
-      <article class="cartao">
+      <article class="cartao cartao-clientes">
         <header class="cabecalho-cartao">
           <div>
             <h2>Por cliente</h2>
-            <p class="texto-apoio">Agregado por identidade de laboratório.</p>
           </div>
         </header>
         <div class="tabela-rolagem">
@@ -358,10 +303,6 @@
           <div><dt>Proteção no cenário</dt><dd id="detalhe-protecao">—</dd></div>
         </dl>
         <div id="chips-clientes" class="chips-clientes" aria-label="Clientes virtuais configurados"></div>
-        <p class="nota nota-alerta">
-          Estes valores descrevem o gerador de carga. Eles <strong>não são
-          resultados</strong> e não devem ser interpretados como medições de rede.
-        </p>
       </aside>
     </section>
 
@@ -376,8 +317,7 @@
       </div>
 
       <p id="auto-resultados-vazio" class="estado-vazio">
-        Ainda não há resultados automatizados. Use o Passo 3 para executar a
-        linha de base e os três algoritmos com repetições.
+        Nenhuma comparação executada.
       </p>
 
       <div id="auto-resultados" hidden>
@@ -389,10 +329,6 @@
           <header class="cabecalho-cartao">
             <div>
               <h3>Taxa de sucesso da sonda legítima por condição</h3>
-              <p class="texto-apoio">
-                Barra: média das repetições. Linha vertical: mínimo e máximo
-                observados.
-              </p>
             </div>
           </header>
           <div class="legenda">
@@ -404,19 +340,9 @@
           <div class="area-grafico area-grafico-comparacao">
             <canvas id="grafico-comparacao" role="img" aria-label="Gráfico de barras da taxa média de sucesso legítimo por condição, com faixa mínima e máxima"></canvas>
           </div>
-          <p class="rodape-grafico">
-            Medições agregadas; barras de erro representam a amplitude
-            entre repetições, não um intervalo de confiança.
-          </p>
-        </div>
+          </div>
 
         <h3 class="titulo-tabela">Agregado por condição</h3>
-        <p class="nota">
-          Sucessos totais incluem toda a carga aceita. Uma mitigação pode reduzir
-          esse total ao recusar tráfego com 429 e, ainda assim, melhorar a
-          experiência legítima. Compare principalmente a taxa de sucesso
-          legítimo, as falhas 503 e a variabilidade.
-        </p>
         <div class="tabela-rolagem tabela-agregados">
           <table>
             <thead>
@@ -468,55 +394,15 @@
       </div>
     </section>
 
-    <section class="cartao bloco-algoritmos" aria-labelledby="titulo-algoritmos">
-      <div class="cabecalho-secao interno">
-        <div>
-          <h2 id="titulo-algoritmos">Algoritmos comparados</h2>
-        </div>
-        <p class="texto-secao">
-          As três mitigações usam a mesma taxa nominal e a mesma capacidade
-          máxima, mas tratam janelas e rajadas de formas diferentes.
-        </p>
-      </div>
-      <div class="grade-algoritmos">
-        {% for algoritmo in algoritmos %}
-        <article class="algoritmo-card algoritmo-{{ algoritmo.cor }}">
-          <h3>{{ algoritmo.rotulo }}</h3>
-          <p>{{ algoritmo.descricao }}</p>
-          <dl class="detalhes-algoritmo">
-            <div>
-              <dt>Vantagem</dt>
-              <dd>{{ algoritmo.vantagem }}</dd>
-            </div>
-            <div>
-              <dt>Limitação</dt>
-              <dd>{{ algoritmo.limitacao }}</dd>
-            </div>
-            <div>
-              <dt>Aplicação</dt>
-              <dd>{{ algoritmo.aplicabilidade }}</dd>
-            </div>
-          </dl>
-        </article>
-        {% endfor %}
-      </div>
-    </section>
-
     <section class="cartao cartao-comparacao" aria-labelledby="titulo-comparacao">
       <div class="cabecalho-secao interno">
         <div>
           <h2 id="titulo-comparacao">Comparação manual: com e sem proteção</h2>
         </div>
-        <p class="texto-secao">
-          Os cartões usam a execução manual mais recente de cada configuração.
-          Comparações automatizadas não entram nestes cartões. Para uma
-          comparação válida, use o mesmo cenário nas duas condições.
-        </p>
       </div>
 
       <p id="comparacao-vazia" class="estado-vazio">
-        Ainda não há duas execuções manuais concluídas. Rode um cenário sem
-        proteção e depois o mesmo cenário com uma mitigação.
+        Execute o mesmo cenário sem e com proteção.
       </p>
 
       <div id="comparacao-cartoes" class="grade-comparacao" hidden>
@@ -553,52 +439,6 @@
         </article>
       </div>
       <p id="comparacao-delta" class="resultado-delta" hidden></p>
-    </section>
-
-    <section class="cartao definicoes" aria-labelledby="titulo-definicoes">
-      <div class="cabecalho-secao interno">
-        <div>
-          <h2 id="titulo-definicoes">Como interpretar os números</h2>
-        </div>
-      </div>
-      <div class="grade-definicoes">
-        <div>
-          <h3>Sucesso</h3>
-          <p>Resposta HTTP 200 emitida após ocupar uma vaga de processamento.</p>
-        </div>
-        <div>
-          <h3>Rejeitado</h3>
-          <p>Resposta HTTP 429 emitida pelo limitador de taxa daquele cliente.</p>
-        </div>
-        <div>
-          <h3>Falha de disponibilidade</h3>
-          <p>HTTP 503 por capacidade esgotada ou erro de transporte sem resposta.</p>
-        </div>
-        <div>
-          <h3>Latência</h3>
-          <p>Tempo do handler no servidor para respostas 200; p95 é o percentil 95 da amostra.</p>
-        </div>
-        <div>
-          <h3>Distribuição simulada</h3>
-          <p>Clientes virtuais são threads locais identificadas no cabeçalho do laboratório, não máquinas remotas.</p>
-        </div>
-        <div>
-          <h3>Processamento sintético</h3>
-          <p>A pausa de {{ limites.processamento_simulado_ms }} ms representa trabalho limitado; não é uma medição de hardware.</p>
-        </div>
-        <div>
-          <h3>Variação</h3>
-          <p>Diferença entre o menor e o maior valor observado nas repetições de uma mesma condição.</p>
-        </div>
-        <div>
-          <h3>Desvio padrão</h3>
-          <p>Dispersão amostral das repetições. Não é intervalo de confiança nem garantia de estabilidade.</p>
-        </div>
-        <div>
-          <h3>Ordem balanceada</h3>
-          <p>A ordem das condições rotaciona entre repetições para reduzir o efeito de aquecimento e de ordem.</p>
-        </div>
-      </div>
     </section>
   </main>
 
