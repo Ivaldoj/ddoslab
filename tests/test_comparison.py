@@ -45,11 +45,11 @@ def _resumo(
 
 
 def test_ordem_balanceada_inclui_todas_as_condicoes_por_repeticao():
-    order = build_balanced_order(CONDITIONS, 3)
+    order = build_balanced_order(CONDITIONS, 4)
 
-    assert len(order) == 12
-    assert [sequence for _, sequence, _ in order] == list(range(1, 13))
-    for repetition in (1, 2, 3):
+    assert len(order) == 16
+    assert [sequence for _, sequence, _ in order] == list(range(1, 17))
+    for repetition in (1, 2, 3, 4):
         keys = [
             condition.key
             for rep, _, condition in order
@@ -70,6 +70,11 @@ def test_ordem_balanceada_inclui_todas_as_condicoes_por_repeticao():
         "sliding_window",
         "sem_protecao",
     ]
+
+
+def test_ordem_balanceada_exige_multiplo_de_quatro():
+    with pytest.raises(ValueError):
+        build_balanced_order(CONDITIONS, 3)
 
 
 def test_agregacao_calcula_media_dispersao_e_intervalo():

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Laboratório local e controlado de indisponibilidade HTTP e mitigação por limite de taxa.">
-  <title>DDoSLab — Laboratório de indisponibilidade e mitigação</title>
+  <meta name="description" content="Laboratório local de indisponibilidade HTTP com limitação de taxa, defesa de conexão e ataques de recurso controlados.">
+  <title>DDoSLab — Indisponibilidade, mitigação e ataques de recurso</title>
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
   <script src="{{ url_for('static', filename='js/painel.js') }}" defer></script>
@@ -177,6 +177,72 @@
       <p id="mensagem-comparacao" class="mensagem" role="alert" hidden></p>
     </section>
 
+    <section class="cartao cartao-ataque-controle" aria-labelledby="titulo-ataque-controle">
+      <div class="cabecalho-cartao">
+        <div>
+          <p class="sobretitulo">Passo 4 · ataques de recurso</p>
+          <h2 id="titulo-ataque-controle">Conexões lentas e requisições caras</h2>
+        </div>
+        <span id="ataque-badge" class="selo selo-neutro">Ocioso</span>
+      </div>
+
+      <div class="grade-ataque-controle">
+        <div>
+          <p class="texto-apoio">
+            O ataque lento abre conexões locais e envia cabeçalhos parciais para
+            ocupar vagas de conexão. A requisição cara envia poucas requisições
+            por segundo, mas cada uma mantém a vaga de processamento por cerca
+            de 1,2 segundo, com variação aleatória. Os dois ataques são
+            executados nas quatro condições de limitação já existentes.
+          </p>
+
+          <div class="seletor-algoritmo campo-ataque">
+            <label for="ataque-tipo">Tipo de ataque</label>
+            <select id="ataque-tipo">
+              {% for ataque in ataques %}
+              <option value="{{ ataque.chave }}" {% if loop.first %}selected{% endif %}>
+                {{ ataque.rotulo }}
+              </option>
+              {% endfor %}
+            </select>
+            <p id="ataque-descricao" class="descricao-algoritmo">
+              {{ ataques[0].descricao }}
+            </p>
+            <p id="ataque-configuracao" class="estimativa-auto">—</p>
+          </div>
+        </div>
+
+        <div class="controle-auto">
+          <p class="nota">
+            O ataque lento é executado com a defesa de conexão
+            <strong>desligada e ligada</strong>, mantendo as quatro condições.
+            A defesa aplica tempo limite de
+            {{ limites.defesa_conexao.timeout_cabecalhos_s|string|replace('.', ',') }} s
+            e limite de {{ limites.defesa_conexao.max_por_cliente }}
+            conexão(ões) lenta(s) por cliente.
+          </p>
+          <p id="ataque-estimativa" class="estimativa-auto">—</p>
+          <div class="acoes">
+            <button type="button" id="btn-ataque" class="botao botao-azul">
+              Iniciar ataques
+            </button>
+            <button type="button" id="btn-parar-ataque" class="botao botao-secundario" disabled>
+              Parar ataques
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="progresso" aria-live="polite">
+        <div class="linha-progresso">
+          <span id="texto-ataque">Aguardando início.</span>
+          <strong id="tempo-ataque">0 de 0 execuções</strong>
+        </div>
+        <progress id="barra-ataque" max="100" value="0" aria-label="Progresso do protocolo de ataques">0%</progress>
+      </div>
+      <p id="mensagem-ataque" class="mensagem" role="alert" hidden></p>
+    </section>
+
     <section aria-labelledby="titulo-resultados">
       <div class="cabecalho-secao">
         <div>
@@ -299,6 +365,7 @@
           <div><dt>Taxa por cliente</dt><dd id="detalhe-taxa">—</dd></div>
           <div><dt>Duração</dt><dd id="detalhe-duracao">—</dd></div>
           <div><dt>Volume planejado</dt><dd id="detalhe-volume">—</dd></div>
+          <div><dt>Processamento</dt><dd id="detalhe-processamento">—</dd></div>
           <div><dt>Vagas de processamento</dt><dd id="detalhe-capacidade">—</dd></div>
           <div><dt>Proteção no cenário</dt><dd id="detalhe-protecao">—</dd></div>
         </dl>
@@ -391,6 +458,32 @@
             </tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <section class="cartao cartao-ataque-resultados" aria-labelledby="titulo-ataque-resultados">
+      <div class="cabecalho-secao interno">
+        <div>
+          <h2 id="titulo-ataque-resultados">Resultados dos ataques de recurso</h2>
+        </div>
+        <p id="ataque-resumo-protocolo" class="texto-secao">
+          Nenhum protocolo de ataque concluído.
+        </p>
+      </div>
+
+      <p id="ataque-resultados-vazio" class="estado-vazio">
+        Nenhum ataque executado.
+      </p>
+
+      <div id="ataque-resultados" hidden>
+        <p id="ataque-alerta" class="resultado-delta alerta" hidden></p>
+        <p id="ataque-resumo" class="resultado-delta"></p>
+
+        <h3 class="titulo-tabela">Agregado por condição</h3>
+        <div id="tabela-ataques-container" class="tabela-rolagem"></div>
+
+        <h3 class="titulo-tabela">Execuções individuais</h3>
+        <div id="tabela-ataques-individuais-container" class="tabela-rolagem"></div>
       </div>
     </section>
 

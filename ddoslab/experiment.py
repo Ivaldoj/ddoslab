@@ -4,20 +4,29 @@ from __future__ import annotations
 
 import http.client
 import logging
+import socket
 import threading
 import time
 import uuid
 from datetime import datetime
 
 from .capacity import ServiceCapacity
-from .config import Condition, MitigationAlgorithm, Scenario, Settings
+from .config import (
+    AttackScenario,
+    Condition,
+    MitigationAlgorithm,
+    Scenario,
+    Settings,
+)
+from .connection_guard import ConnectionGuard
 from .metrics import MetricsStore
 from .rate_limit import RateLimiterRegistry
 
 logger = logging.getLogger(__name__)
 
 PROBE_CLIENT_ID = "sonda-legitima"
-MODES = ("manual", "comparativo")
+MODES = ("manual", "comparativo", "ataque")
+ATTACK_MODES = ("normal", "lento", "caro")
 
 
 class ExperimentError(Exception):
@@ -33,11 +42,13 @@ class LocalHttpClient:
         metrics: MetricsStore,
         client_id: str,
         role: str,
+        extra_headers: dict[str, str] | None = None,
     ) -> None:
         self.settings = settings
         self.metrics = metrics
         self.client_id = client_id
         self.role = role
+        self.extra_headers = dict(extra_headers or {})
         self._connection: http.client.HTTPConnection | None = None
 
     def _connect(self) -> http.client.HTTPConnection:
@@ -61,13 +72,15 @@ class LocalHttpClient:
         started = time.perf_counter()
         try:
             connection = self._connect()
+            headers = {
+                "Accept": "application/json",
+                "X-DDoSLab-Client": self.client_id,
+            }
+            headers.update(self.extra_headers)
             connection.request(
                 "GET",
                 self.settings.service_path,
-                headers={
-                    "Accept": "application/json",
-                    "X-DDoSLab-Client": self.client_id,
-                },
+                headers=headers,
             )
             response = connection.getresponse()
             response.read()
@@ -94,9 +107,10 @@ class VirtualClient(threading.Thread):
         index: int,
         settings: Settings,
         metrics: MetricsStore,
-        scenario: Scenario,
+        scenario: Scenario | AttackScenario,
         stop_event: threading.Event,
         start_delay_s: float,
+        extra_headers: dict[str, str] | None = None,
     ) -> None:
         super().__init__(name=f"cliente-virtual-{index:02d}", daemon=True)
         self.client_id = f"virtual-{index:02d}"
@@ -104,7 +118,13 @@ class VirtualClient(threading.Thread):
         self.scenario = scenario
         self.stop_event = stop_event
         self.start_delay_s = start_delay_s
-        self.http = LocalHttpClient(settings, metrics, self.client_id, "virtual")
+        self.http = LocalHttpClient(
+            settings,
+            metrics,
+            self.client_id,
+            "virtual",
+            extra_headers=extra_headers,
+        )
 
     def run(self) -> None:
         interval = 1.0 / self.scenario.rate_per_client
@@ -124,6 +144,102 @@ class VirtualClient(threading.Thread):
                 next_at = max(next_at + interval, time.monotonic())
         finally:
             self.http.close()
+
+
+class SlowlorisClient(threading.Thread):
+    """Abre conexões locais e envia cabeçalhos HTTP parciais lentamente."""
+
+    def __init__(
+        self,
+        *,
+        index: int,
+        settings: Settings,
+        attack: AttackScenario,
+        stop_event: threading.Event,
+    ) -> None:
+        super().__init__(name=f"cliente-lento-{index:02d}", daemon=True)
+        self.index = index
+        self.settings = settings
+        self.attack = attack
+        self.stop_event = stop_event
+        self.source_ip = f"127.0.0.{101 + index}"
+
+    def _open_socket(self) -> socket.socket | None:
+        try:
+            connection = socket.create_connection(
+                (self.settings.host, self.settings.port),
+                timeout=min(self.settings.client_timeout_s, 1.5),
+                source_address=(self.source_ip, 0),
+            )
+            connection.settimeout(1.0)
+            connection.sendall(
+                (
+                    "GET /api/servico HTTP/1.1\r\n"
+                    f"Host: {self.settings.host}:{self.settings.port}\r\n"
+                ).encode("ascii")
+            )
+            return connection
+        except OSError:
+            return None
+
+    def run(self) -> None:
+        deadline = time.monotonic() + self.attack.duration_s
+        waves = 0
+        while (
+            not self.stop_event.is_set()
+            and time.monotonic() < deadline
+            and waves < 10
+        ):
+            sockets = []
+            for _ in range(self.attack.slow_connections_per_client):
+                connection = self._open_socket()
+                if connection is not None:
+                    sockets.append(connection)
+            if not sockets:
+                if self.stop_event.wait(0.3):
+                    break
+                continue
+
+            hold_until = min(
+                deadline,
+                time.monotonic() + self.attack.slow_hold_s,
+            )
+            next_header = time.monotonic()
+            header_number = 0
+            while (
+                sockets
+                and not self.stop_event.is_set()
+                and time.monotonic() < hold_until
+            ):
+                wait_s = next_header - time.monotonic()
+                if wait_s > 0 and self.stop_event.wait(wait_s):
+                    break
+                for connection in list(sockets):
+                    try:
+                        connection.sendall(
+                            f"X-DDoSLab-Slow: {header_number}\r\n".encode(
+                                "ascii"
+                            )
+                        )
+                    except OSError:
+                        try:
+                            connection.close()
+                        except OSError:
+                            pass
+                        sockets.remove(connection)
+                header_number += 1
+                next_header = max(
+                    next_header + self.attack.slow_header_interval_s,
+                    time.monotonic(),
+                )
+            for connection in sockets:
+                try:
+                    connection.close()
+                except OSError:
+                    pass
+            waves += 1
+            if self.stop_event.wait(self.settings.slow_pause_between_waves_s):
+                break
 
 
 class LegitProbe(threading.Thread):
@@ -167,16 +283,22 @@ class ExperimentManager:
         metrics: MetricsStore,
         limiter: RateLimiterRegistry,
         capacity: ServiceCapacity,
+        connection_guard: ConnectionGuard,
     ) -> None:
         self.settings = settings
         self.metrics = metrics
         self.limiter = limiter
         self.capacity = capacity
+        self.connection_guard = connection_guard
         self._lock = threading.RLock()
         self._finish_lock = threading.Lock()
         self._stop_event = threading.Event()
         self._state = "ocioso"
         self._scenario: Scenario | None = None
+        self._attack_scenario: AttackScenario | None = None
+        self._attack_mode = "normal"
+        self._connection_defense = True
+        self._duration_s = 0
         self._protection = False
         self._roles: dict[str, str] = {}
         self._threads: list[threading.Thread] = []
@@ -208,14 +330,30 @@ class ExperimentManager:
         algorithm_key: str | None = None,
         mode: str = "manual",
         condition_key: str | None = None,
+        attack_key: str | None = None,
+        connection_defense: bool = True,
     ) -> dict[str, object]:
-        scenario = self.settings.scenario(scenario_key)
-        if scenario is None:
-            raise ExperimentError("Cenário inválido. Selecione uma opção permitida.")
-        if not isinstance(protection_enabled, bool):
-            raise ExperimentError("O estado da proteção deve ser verdadeiro ou falso.")
         if mode not in MODES:
             raise ExperimentError("Modo de execução inválido.")
+        if not isinstance(protection_enabled, bool):
+            raise ExperimentError("O estado da proteção deve ser verdadeiro ou falso.")
+        if not isinstance(connection_defense, bool):
+            raise ExperimentError("O estado da defesa de conexão deve ser booleano.")
+
+        scenario: Scenario | None = None
+        attack: AttackScenario | None = None
+        if attack_key is not None:
+            attack = self.settings.attack_scenario(attack_key)
+            if attack is None:
+                raise ExperimentError("Ataque inválido. Selecione uma opção permitida.")
+            duration_s = float(attack.duration_s)
+        else:
+            scenario = self.settings.scenario(scenario_key)
+            if scenario is None:
+                raise ExperimentError(
+                    "Cenário inválido. Selecione uma opção permitida."
+                )
+            duration_s = float(scenario.duration_s)
 
         algorithm: MitigationAlgorithm | None = None
         if protection_enabled:
@@ -241,8 +379,13 @@ class ExperimentManager:
                 protection_enabled,
                 algorithm.key if algorithm else "token_bucket",
             )
+            self.connection_guard.begin_run(connection_defense)
             self._state = "executando"
             self._scenario = scenario
+            self._attack_scenario = attack
+            self._attack_mode = attack.kind if attack else "normal"
+            self._connection_defense = connection_defense
+            self._duration_s = duration_s
             self._protection = protection_enabled
             self._algorithm = algorithm
             self._condition = condition
@@ -257,31 +400,54 @@ class ExperimentManager:
             self._last_summary = None
             self._run_done = threading.Event()
             self._stop_event = threading.Event()
+
+            worker_source = scenario or attack
+            client_count = worker_source.clients if worker_source else 0
             self._roles = {
                 f"virtual-{index:02d}": "virtual"
-                for index in range(1, scenario.clients + 1)
+                for index in range(1, client_count + 1)
             }
             self._roles[PROBE_CLIENT_ID] = "legitimo"
 
             self._threads = []
-            # Espalha os clientes dentro de um ciclo do limitador para evitar
-            # rajadas sincronizadas que distorceriam a comparação.
-            espacamento = (
-                1.0 / self.settings.rate_limit_per_second / scenario.clients
-            )
-            for index in range(1, scenario.clients + 1):
-                worker = VirtualClient(
-                    index=index,
-                    settings=self.settings,
-                    metrics=self.metrics,
-                    scenario=scenario,
-                    stop_event=self._stop_event,
-                    start_delay_s=(index - 1) * espacamento,
+            if attack is not None and attack.kind == "lento":
+                for index in range(1, attack.clients + 1):
+                    self._threads.append(
+                        SlowlorisClient(
+                            index=index,
+                            settings=self.settings,
+                            attack=attack,
+                            stop_event=self._stop_event,
+                        )
+                    )
+            elif worker_source is not None:
+                # Espalha os clientes dentro de um ciclo do limitador.
+                espacamento = (
+                    1.0
+                    / self.settings.rate_limit_per_second
+                    / worker_source.clients
                 )
-                self._threads.append(worker)
-            probe = LegitProbe(self.settings, self.metrics, self._stop_event)
-            self._threads.append(probe)
+                extra_headers = (
+                    {"X-DDoSLab-Perfil": "caro"}
+                    if attack is not None and attack.kind == "caro"
+                    else None
+                )
+                for index in range(1, worker_source.clients + 1):
+                    self._threads.append(
+                        VirtualClient(
+                            index=index,
+                            settings=self.settings,
+                            metrics=self.metrics,
+                            scenario=worker_source,
+                            stop_event=self._stop_event,
+                            start_delay_s=(index - 1) * espacamento,
+                            extra_headers=extra_headers,
+                        )
+                    )
 
+            self._threads.append(
+                LegitProbe(self.settings, self.metrics, self._stop_event)
+            )
             self._monitor = threading.Thread(
                 target=self._watch_duration,
                 name="monitor-do-experimento",
@@ -291,21 +457,24 @@ class ExperimentManager:
                 thread.start()
             self._monitor.start()
             logger.info(
-                "Experimento %s iniciado: cenário=%s, condição=%s, modo=%s",
+                "Experimento %s iniciado: origem=%s, condição=%s, modo=%s, "
+                "ataque=%s, defesa=%s",
                 self._run_id,
-                scenario.key,
+                scenario.key if scenario else attack.key if attack else "—",
                 condition.key if condition else "sem_protecao",
                 mode,
+                self._attack_mode,
+                connection_defense,
             )
         return self.status()
 
     def _watch_duration(self) -> None:
         with self._lock:
-            scenario = self._scenario
+            duration_s = self._duration_s
             stop_event = self._stop_event
-        if scenario is None:
+        if duration_s <= 0:
             return
-        if stop_event.wait(float(scenario.duration_s)):
+        if stop_event.wait(float(duration_s)):
             return
         self._finish("duracao")
 
@@ -398,6 +567,14 @@ class ExperimentManager:
             "id_execucao": self._run_id,
             "modo": self._mode,
             "cenario": self._scenario.as_dict() if self._scenario else None,
+            "ataque": (
+                self._attack_scenario.as_dict()
+                if self._attack_scenario
+                else None
+            ),
+            "modo_ataque": self._attack_mode,
+            "defesa_conexao": self._connection_defense,
+            "conexoes": self.connection_guard.snapshot(),
             "condicao": (
                 self._condition.as_dict() if self._condition else None
             ),
@@ -423,6 +600,10 @@ class ExperimentManager:
         with self._lock:
             self._state = "ocioso"
             self._scenario = None
+            self._attack_scenario = None
+            self._attack_mode = "normal"
+            self._connection_defense = True
+            self._duration_s = 0
             self._protection = False
             self._algorithm = None
             self._condition = None
@@ -444,6 +625,7 @@ class ExperimentManager:
             self._finalized = True
         self.metrics.reset()
         self.limiter.reset(enabled=False)
+        self.connection_guard.reset()
         logger.info("Laboratório reiniciado e métricas descartadas.")
         return self.status()
 
@@ -461,13 +643,21 @@ class ExperimentManager:
             remaining = 0.0
             if self._state == "executando" and self._started_monotonic is not None:
                 elapsed = max(0.0, now_monotonic - self._started_monotonic)
-                if self._scenario is not None:
-                    remaining = max(0.0, self._scenario.duration_s - elapsed)
+                if self._duration_s > 0:
+                    remaining = max(0.0, self._duration_s - elapsed)
             return {
                 "estado": self._state,
                 "modo": self._mode,
                 "id_execucao": self._run_id,
                 "cenario": self._scenario.as_dict() if self._scenario else None,
+                "ataque": (
+                    self._attack_scenario.as_dict()
+                    if self._attack_scenario
+                    else None
+                ),
+                "modo_ataque": self._attack_mode,
+                "defesa_conexao": self._connection_defense,
+                "conexoes": self.connection_guard.snapshot(),
                 "condicao": (
                     self._condition.as_dict() if self._condition else None
                 ),

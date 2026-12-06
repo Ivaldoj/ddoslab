@@ -35,6 +35,19 @@ def test_processamento_respeita_duracao_configurada():
     assert decorrido >= 0.035
 
 
+def test_processamento_respeita_faixa_aleatoria():
+    capacidade = ServiceCapacity(
+        max_concurrent=1,
+        processing_ms=20,
+        jitter_ms=5,
+    )
+
+    duracoes = [capacidade.process() for _ in range(12)]
+
+    assert all(15.0 <= duracao <= 25.0 for duracao in duracoes)
+    assert max(duracoes) > min(duracoes)
+
+
 def test_status_expoe_ocupacao_atual():
     capacidade = ServiceCapacity(max_concurrent=2, processing_ms=10)
     status = capacidade.status()
@@ -42,3 +55,6 @@ def test_status_expoe_ocupacao_atual():
     assert status["maximo"] == 2
     assert status["ocupadas"] == 0
     assert status["processamento_simulado_ms"] == 10
+    assert status["processamento_jitter_ms"] == 0
+    assert status["processamento_min_ms"] == 10
+    assert status["processamento_max_ms"] == 10

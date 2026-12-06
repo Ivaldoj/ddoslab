@@ -23,6 +23,7 @@ const fmtHora = new Intl.DateTimeFormat("pt-BR", {
 const appState = {
   dados: null,
   ultimoEstadoExperimento: null,
+  ultimoEstadoAtaque: null,
   ocupado: false,
   atualizando: false,
   falhasSeguidas: 0,
@@ -76,6 +77,26 @@ function iniciarPainel() {
   elementos.canvasResultados = $("grafico-resultados");
   elementos.seloLatencia = $("selo-latencia-texto");
   elementos.seloResultados = $("selo-resultados-texto");
+  elementos.ataqueTipo = $("ataque-tipo");
+  elementos.ataqueDescricao = $("ataque-descricao");
+  elementos.ataqueConfiguracao = $("ataque-configuracao");
+  elementos.ataqueEstimativa = $("ataque-estimativa");
+  elementos.ataqueBadge = $("ataque-badge");
+  elementos.btnAtaque = $("btn-ataque");
+  elementos.btnPararAtaque = $("btn-parar-ataque");
+  elementos.textoAtaque = $("texto-ataque");
+  elementos.tempoAtaque = $("tempo-ataque");
+  elementos.barraAtaque = $("barra-ataque");
+  elementos.mensagemAtaque = $("mensagem-ataque");
+  elementos.ataqueResultadosVazio = $("ataque-resultados-vazio");
+  elementos.ataqueResultados = $("ataque-resultados");
+  elementos.ataqueResumoProtocolo = $("ataque-resumo-protocolo");
+  elementos.ataqueAlerta = $("ataque-alerta");
+  elementos.ataqueResumo = $("ataque-resumo");
+  elementos.tabelaAtaques = $("tabela-ataques-container");
+  elementos.tabelaAtaquesIndividuais = $(
+    "tabela-ataques-individuais-container"
+  );
 
   elementos.form.addEventListener("submit", iniciarExperimento);
   elementos.btnParar.addEventListener("click", pararExperimento);
@@ -83,6 +104,9 @@ function iniciarPainel() {
   elementos.btnLegitimo.addEventListener("click", acessarServico);
   elementos.btnComparar.addEventListener("click", iniciarComparacao);
   elementos.btnPararComparacao.addEventListener("click", pararComparacao);
+  elementos.btnAtaque.addEventListener("click", iniciarAtaque);
+  elementos.btnPararAtaque.addEventListener("click", pararAtaque);
+  elementos.ataqueTipo.addEventListener("change", atualizarDetalhesAtaque);
   elementos.protecao.addEventListener("change", atualizarConfiguracaoManual);
   elementos.algoritmo.addEventListener("change", atualizarConfiguracaoManual);
   elementos.repeticoes.addEventListener("change", atualizarEstimativaComparacao);
@@ -166,6 +190,7 @@ function renderizar(dados) {
     experimento,
     dados
   );
+  renderizarAtaques(dados.comparacao_ataques, dados);
   renderizarIndicadoresGraficos(experimento, dados.metricas.serie_temporal);
   desenharGraficos(dados.metricas.serie_temporal);
 
@@ -188,6 +213,23 @@ function renderizarEstado(experimento) {
   if (comparacaoEmExecucao()) {
     elementos.estadoBadge.textContent = "Automação ativa";
     elementos.estadoBadge.className = "selo selo-executando";
+    return;
+  }
+  if (ataqueEmExecucao()) {
+    elementos.estadoBadge.textContent = "Ataque ativo";
+    elementos.estadoBadge.className = "selo selo-executando";
+    return;
+  }
+  if (experimento.modo === "ataque" && experimento.estado === "finalizado") {
+    const ataques = appState.dados?.comparacao_ataques;
+    elementos.estadoBadge.textContent =
+      ataques?.estado === "interrompido"
+        ? "Ataque interrompido"
+        : "Ataque concluído";
+    elementos.estadoBadge.className =
+      ataques?.estado === "interrompido"
+        ? "selo selo-executando"
+        : "selo selo-verde";
     return;
   }
   if (
@@ -224,16 +266,19 @@ function renderizarEstado(experimento) {
 function sincronizarControles(experimento, estadoAnterior) {
   const comparacao = appState.dados?.comparacao_automatica;
   const comparando = comparacao?.estado === "executando";
+  const atacando = ataqueEmExecucao();
   const emExecucao = experimento.estado === "executando";
-  const bloqueado = emExecucao || comparando || appState.ocupado;
+  const bloqueado = emExecucao || comparando || atacando || appState.ocupado;
 
-  if (!comparando) {
+  if (!comparando && !atacando) {
     if (emExecucao) {
       elementos.protecao.checked = Boolean(experimento.protecao_ativa);
       selecionarCenario(experimento.cenario);
       selecionarAlgoritmo(experimento.algoritmo);
     } else if (estadoAnterior !== experimento.estado) {
-      selecionarCenario(experimento.cenario);
+      if (experimento.modo !== "ataque") {
+        selecionarCenario(experimento.cenario);
+      }
       if (experimento.estado === "ocioso") {
         elementos.protecao.checked = false;
       } else if (experimento.estado === "finalizado") {
@@ -241,7 +286,7 @@ function sincronizarControles(experimento, estadoAnterior) {
         selecionarAlgoritmo(experimento.algoritmo);
       }
     }
-  } else {
+  } else if (comparando) {
     selecionarCenario(comparacao.cenario);
   }
 
@@ -250,12 +295,16 @@ function sincronizarControles(experimento, estadoAnterior) {
   });
   elementos.protecao.disabled = bloqueado;
   elementos.repeticoes.disabled = comparando || appState.ocupado;
+  elementos.ataqueTipo.disabled = atacando || bloqueado;
 
   elementos.btnIniciar.disabled = bloqueado;
-  elementos.btnParar.disabled = !emExecucao || comparando || appState.ocupado;
+  elementos.btnParar.disabled =
+    !emExecucao || comparando || atacando || appState.ocupado;
   elementos.btnReiniciar.disabled = appState.ocupado;
   elementos.btnComparar.disabled = bloqueado;
   elementos.btnPararComparacao.disabled = !comparando || appState.ocupado;
+  elementos.btnAtaque.disabled = bloqueado;
+  elementos.btnPararAtaque.disabled = !atacando || appState.ocupado;
 
   atualizarSelecaoAlgoritmo();
 }
@@ -299,6 +348,10 @@ function comparacaoEmExecucao() {
   return appState.dados?.comparacao_automatica?.estado === "executando";
 }
 
+function ataqueEmExecucao() {
+  return appState.dados?.comparacao_ataques?.estado === "executando";
+}
+
 function atualizarConfiguracaoManual() {
   atualizarSelecaoAlgoritmo();
   atualizarDetalhesCenario(null);
@@ -316,6 +369,7 @@ function atualizarSelecaoAlgoritmo() {
     !ativa ||
     emExecucao ||
     comparacaoEmExecucao() ||
+    ataqueEmExecucao() ||
     appState.ocupado;
 
   elementos.algoritmo.disabled = bloqueado;
@@ -341,6 +395,27 @@ function renderizarProgresso(experimento) {
     elementos.textoProgresso.textContent =
       "Execução manual indisponível durante a comparação automatizada.";
     elementos.tempoProgresso.textContent = "—";
+    return;
+  }
+  if (ataqueEmExecucao()) {
+    elementos.barraProgresso.value = 0;
+    elementos.textoProgresso.textContent =
+      "Execução manual indisponível durante o protocolo de ataques.";
+    elementos.tempoProgresso.textContent = "—";
+    return;
+  }
+  if (experimento.modo === "ataque" && experimento.estado === "finalizado") {
+    elementos.barraProgresso.value = 100;
+    const ataques = appState.dados?.comparacao_ataques;
+    elementos.textoProgresso.textContent =
+      ataques?.estado === "interrompido"
+        ? "Protocolo de ataques interrompido; consulte os dados parciais."
+        : "Última execução do protocolo de ataques finalizada.";
+    const medido = experimento.duracao_medida_s;
+    elementos.tempoProgresso.textContent =
+      medido === null || medido === undefined
+        ? "—"
+        : `${fmtDecimal.format(Number(medido))} s medidos`;
     return;
   }
 
@@ -426,6 +501,15 @@ function atualizarDetalhesCenario(experimento) {
   $("detalhe-volume").textContent = `${fmtInteiro.format(
     cenario.total_planejado
   )} requisições`;
+  const jitter = Number(limites.processamento_jitter_ms) || 0;
+  $("detalhe-processamento").textContent =
+    jitter > 0
+      ? `${fmtInteiro.format(Number(limites.processamento_min_ms))}–${fmtInteiro.format(
+          Number(limites.processamento_max_ms)
+        )} ms · média ${fmtInteiro.format(
+          Number(limites.processamento_simulado_ms)
+        )} ms`
+      : `${fmtInteiro.format(Number(limites.processamento_simulado_ms))} ms`;
   $("detalhe-capacidade").textContent = `${servidor.capacidade.ocupadas}/${
     servidor.capacidade.maximo
   } ocupadas · ${fmtDecimal.format(
@@ -1090,6 +1174,486 @@ function desenharGraficoComparacao(agregados) {
   });
 }
 
+function ataqueSelecionado() {
+  if (!appState.dados) {
+    return null;
+  }
+  return (
+    appState.dados.ataques.find(
+      (item) => item.chave === elementos.ataqueTipo.value
+    ) || null
+  );
+}
+
+function atualizarDetalhesAtaque(comparacao = null) {
+  if (!appState.dados || !elementos.ataqueTipo) {
+    return;
+  }
+  const atual = comparacao || appState.dados.comparacao_ataques || {};
+  let ataque = ataqueSelecionado();
+  if (atual.estado === "executando" && atual.ataque) {
+    ataque = atual.ataque;
+  }
+  if (!ataque) {
+    elementos.ataqueDescricao.textContent = "—";
+    elementos.ataqueConfiguracao.textContent = "—";
+    elementos.ataqueEstimativa.textContent = "—";
+    return;
+  }
+  elementos.ataqueDescricao.textContent = ataque.descricao;
+  if (ataque.tipo === "lento") {
+    elementos.ataqueConfiguracao.textContent = `${ataque.clientes} clientes · ${
+      ataque.conexoes_por_cliente
+    } conexões por cliente · retenção de ${fmtDecimal.format(
+      Number(ataque.retencao_s)
+    )} s · cabeçalho a cada ${fmtDecimal.format(
+      Number(ataque.intervalo_cabecalhos_s)
+    )} s · ${ataque.duracao_s} s · até ${fmtInteiro.format(
+      ataque.volume_planejado
+    )} tentativas`;
+  } else {
+    const jitter = Number(ataque.processamento_jitter_ms) || 0;
+    const processamento =
+      jitter > 0
+        ? `${fmtInteiro.format(ataque.processamento_ms)} ms em média (${fmtInteiro.format(
+            ataque.processamento_min_ms
+          )}–${fmtInteiro.format(ataque.processamento_max_ms)} ms)`
+        : `${fmtInteiro.format(ataque.processamento_ms)} ms`;
+    elementos.ataqueConfiguracao.textContent = `${ataque.clientes} clientes · ${
+      ataque.taxa_por_cliente
+    } req/s cada · ${processamento} por requisição · ${
+      ataque.duracao_s
+    } s · até ${fmtInteiro.format(ataque.volume_planejado)} requisições`;
+  }
+
+  const repeticoes =
+    Number(atual.repeticoes) ||
+    Number(appState.dados.limites.repeticoes_ataque?.[0]) ||
+    2;
+  const defesas = ataque.tipo === "lento" ? 2 : 1;
+  const total =
+    appState.dados.condicoes.length * repeticoes * defesas;
+  const intervalo =
+    Number(atual.protocolo?.intervalo_entre_execucoes_s) ||
+    0;
+  const segundos =
+    total * Number(ataque.duracao_s) + Math.max(0, total - 1) * intervalo;
+  elementos.ataqueEstimativa.textContent = `${total} execuções · duração estimada de ${formatarDuracao(
+    segundos
+  )}`;
+}
+
+function renderizarAtaques(comparacao, dados) {
+  if (!comparacao) {
+    return;
+  }
+  const estado = comparacao.estado;
+  if (
+    comparacao.ataque &&
+    (estado === "executando" || appState.ultimoEstadoAtaque !== estado)
+  ) {
+    const opcao = Array.from(elementos.ataqueTipo.options).find(
+      (item) => item.value === comparacao.ataque.chave
+    );
+    if (opcao) {
+      elementos.ataqueTipo.value = comparacao.ataque.chave;
+    }
+  }
+  appState.ultimoEstadoAtaque = estado;
+  const rotulos = {
+    ocioso: "Ocioso",
+    executando: "Em execução",
+    finalizado: "Finalizado",
+    interrompido: "Interrompido",
+  };
+  elementos.ataqueBadge.textContent = rotulos[estado] || estado;
+  elementos.ataqueBadge.className = "selo";
+  if (estado === "executando" || estado === "interrompido") {
+    elementos.ataqueBadge.classList.add("selo-executando");
+  } else if (estado === "finalizado") {
+    elementos.ataqueBadge.classList.add("selo-verde");
+  } else {
+    elementos.ataqueBadge.classList.add("selo-neutro");
+  }
+
+  const total = Number(comparacao.total_execucoes) || 0;
+  const concluidas = Number(comparacao.concluidas) || 0;
+  elementos.barraAtaque.value = Number(comparacao.progresso) || 0;
+  elementos.tempoAtaque.textContent = `${concluidas} de ${total} execuções`;
+  if (estado === "executando" && comparacao.execucao_atual) {
+    const atual = comparacao.execucao_atual;
+    const defesa =
+      atual.defesa_conexao === null || atual.defesa_conexao === undefined
+        ? ""
+        : atual.defesa_conexao
+        ? " · com defesa"
+        : " · sem defesa";
+    elementos.textoAtaque.textContent = `Execução ${atual.sequencia} de ${total} · ${
+      atual.condicao.rotulo
+    } · repetição ${atual.repeticao}${defesa}`;
+  } else if (estado === "interrompido") {
+    elementos.textoAtaque.textContent = `Protocolo interrompido · ${concluidas} de ${total} execuções concluídas`;
+  } else if (estado === "finalizado") {
+    elementos.textoAtaque.textContent = "Protocolo de ataques concluído.";
+  } else {
+    elementos.textoAtaque.textContent = "Aguardando início.";
+  }
+
+  if (comparacao.erro) {
+    mostrarMensagemAtaque(
+      `O protocolo de ataques foi encerrado com erro: ${comparacao.erro}`,
+      "erro"
+    );
+  }
+  atualizarDetalhesAtaque(comparacao);
+  renderizarResultadosAtaques(comparacao);
+}
+
+function renderizarResultadosAtaques(comparacao) {
+  const execucoes = comparacao.resultados_individuais || [];
+  const agregados = comparacao.agregados || [];
+  if (!execucoes.length) {
+    elementos.ataqueResultadosVazio.hidden = false;
+    elementos.ataqueResultados.hidden = true;
+    elementos.ataqueResumoProtocolo.textContent =
+      comparacao.estado === "executando"
+        ? "Preparando a primeira execução do ataque."
+        : "Nenhum protocolo de ataque concluído.";
+    return;
+  }
+  elementos.ataqueResultadosVazio.hidden = true;
+  elementos.ataqueResultados.hidden = false;
+
+  const ataque = comparacao.ataque;
+  elementos.ataqueResumoProtocolo.textContent = `${ataque.rotulo} · ${
+    comparacao.repeticoes
+  } repetições · ${comparacao.concluidas}/${
+    comparacao.total_execucoes
+  } execuções · 4 condições${
+    ataque.tipo === "lento" ? " · defesa desligada e ligada" : ""
+  }`;
+
+  if (comparacao.estado === "interrompido") {
+    elementos.ataqueAlerta.textContent = `Dados parciais: ${comparacao.concluidas} de ${comparacao.total_execucoes} execuções previstas. O protocolo não foi concluído.`;
+    elementos.ataqueAlerta.hidden = false;
+  } else if (comparacao.estado === "executando") {
+    elementos.ataqueAlerta.textContent = `Coleta em andamento: ${comparacao.concluidas} de ${comparacao.total_execucoes} execuções.`;
+    elementos.ataqueAlerta.hidden = false;
+  } else {
+    elementos.ataqueAlerta.hidden = true;
+  }
+
+  elementos.ataqueResumo.textContent = resumoMedidoAtaque(comparacao);
+  renderizarTabelaAtaquesAgregados(comparacao, agregados);
+  renderizarTabelaAtaquesIndividuais(comparacao, execucoes);
+}
+
+function resumoMedidoAtaque(comparacao) {
+  const execucoes = comparacao.resultados_individuais || [];
+  const ataque = comparacao.ataque;
+  const media = (valores) => {
+    const validos = valores.filter(
+      (valor) => valor !== null && valor !== undefined && !Number.isNaN(valor)
+    );
+    return validos.length
+      ? validos.reduce((acc, valor) => acc + valor, 0) / validos.length
+      : null;
+  };
+  if (ataque.tipo === "lento") {
+    const sem = execucoes.filter((item) => item.defesa_conexao === false);
+    const com = execucoes.filter((item) => item.defesa_conexao === true);
+    const taxaSem = media(sem.map((item) => item.legitimo?.taxa_sucesso));
+    const taxaCom = media(com.map((item) => item.legitimo?.taxa_sucesso));
+    const bloqueiosSem = media(
+      sem.map((item) => item.conexoes?.requisicoes_servico_bloqueadas)
+    );
+    const bloqueiosCom = media(
+      com.map((item) => item.conexoes?.requisicoes_servico_bloqueadas)
+    );
+    return `Ataque lento: sucesso legítimo médio de ${
+      taxaSem === null ? "—" : `${fmtDecimal.format(taxaSem)}%`
+    } sem defesa e ${
+      taxaCom === null ? "—" : `${fmtDecimal.format(taxaCom)}%`
+    } com defesa. Bloqueios de serviço por conexão: ${
+      bloqueiosSem === null ? "—" : fmtDecimal.format(bloqueiosSem)
+    } sem e ${
+      bloqueiosCom === null ? "—" : fmtDecimal.format(bloqueiosCom)
+    } com a defesa.`;
+  }
+  const taxa = media(execucoes.map((item) => item.legitimo?.taxa_sucesso));
+  const p95Caro = media(
+    execucoes.map((item) => item.virtual?.latencia_p95_ms)
+  );
+  const falhas = media(
+    execucoes.map((item) => item.total?.falha_capacidade)
+  );
+  return `Requisição cara: p95 médio das requisições caras de ${formatarMs(
+    p95Caro
+  )}; sucesso legítimo médio de ${
+    taxa === null ? "—" : `${fmtDecimal.format(taxa)}%`
+  }; ${falhas === null ? "—" : fmtDecimal.format(falhas)} falhas 503 por execução.`;
+}
+
+function criarTabela(cabecalhos, linhas) {
+  const tabela = document.createElement("table");
+  const thead = document.createElement("thead");
+  const linhaCabecalho = document.createElement("tr");
+  cabecalhos.forEach((cabecalho) => {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = cabecalho.rotulo;
+    if (cabecalho.numero) {
+      th.className = "numero";
+    }
+    linhaCabecalho.appendChild(th);
+  });
+  thead.appendChild(linhaCabecalho);
+  tabela.appendChild(thead);
+  const tbody = document.createElement("tbody");
+  linhas.forEach((valores) => {
+    const linha = document.createElement("tr");
+    valores.forEach((valor, indice) => {
+      linha.appendChild(
+        celulaTexto(
+          valor,
+          cabecalhos[indice]?.numero ? "numero" : ""
+        )
+      );
+    });
+    tbody.appendChild(linha);
+  });
+  tabela.appendChild(tbody);
+  return tabela;
+}
+
+function valorMetrica(item, chave, campo = "media") {
+  return item.metricas?.[chave]?.[campo] ?? null;
+}
+
+function formatarPercentual(valor) {
+  return valor === null || valor === undefined
+    ? "—"
+    : `${fmtDecimal.format(Number(valor))}%`;
+}
+
+function renderizarTabelaAtaquesAgregados(comparacao, agregados) {
+  const lento = comparacao.ataque.tipo === "lento";
+  const cabecalhos = lento
+    ? [
+        { rotulo: "Condição" },
+        { rotulo: "Defesa" },
+        { rotulo: "n", numero: true },
+        { rotulo: "Sucesso legítimo", numero: true },
+        { rotulo: "Falhas legítimas", numero: true },
+        { rotulo: "Conexões lentas", numero: true },
+        { rotulo: "Expiradas", numero: true },
+        { rotulo: "Rejeitadas", numero: true },
+        { rotulo: "Bloqueios", numero: true },
+        { rotulo: "p95 legítimo", numero: true },
+      ]
+    : [
+        { rotulo: "Condição" },
+        { rotulo: "n", numero: true },
+        { rotulo: "Sucesso legítimo", numero: true },
+        { rotulo: "Falhas legítimas", numero: true },
+        { rotulo: "Sucessos caros", numero: true },
+        { rotulo: "429", numero: true },
+        { rotulo: "503", numero: true },
+        { rotulo: "p95 caro", numero: true },
+        { rotulo: "p95 legítimo", numero: true },
+      ];
+  const linhas = agregados.map((item) => {
+    if (lento) {
+      return [
+        item.condicao.rotulo,
+        item.defesa_conexao ? "Com defesa" : "Sem defesa",
+        String(item.execucoes),
+        formatarPercentual(valorMetrica(item, "taxa_sucesso_legitimo")),
+        formatarMedia(valorMetrica(item, "falhas_legitimas"), 1, ""),
+        formatarMedia(valorMetrica(item, "conexoes_lentas_detectadas"), 1, ""),
+        formatarMedia(valorMetrica(item, "conexoes_lentas_expiradas"), 1, ""),
+        formatarMedia(valorMetrica(item, "conexoes_lentas_rejeitadas"), 1, ""),
+        formatarMedia(
+          valorMetrica(item, "requisicoes_servico_bloqueadas"),
+          1,
+          ""
+        ),
+        formatarMs(valorMetrica(item, "p95_legitimo_ms")),
+      ];
+    }
+    return [
+      item.condicao.rotulo,
+      String(item.execucoes),
+      formatarPercentual(valorMetrica(item, "taxa_sucesso_legitimo")),
+      formatarMedia(valorMetrica(item, "falhas_legitimas"), 1, ""),
+      formatarMedia(valorMetrica(item, "sucessos_caros"), 1, ""),
+      formatarMedia(valorMetrica(item, "rejeitados_429"), 1, ""),
+      formatarMedia(valorMetrica(item, "falhas_503"), 1, ""),
+      formatarMs(valorMetrica(item, "p95_virtual_ms")),
+      formatarMs(valorMetrica(item, "p95_legitimo_ms")),
+    ];
+  });
+  const tabela = criarTabela(cabecalhos, linhas);
+  elementos.tabelaAtaques.replaceChildren(tabela);
+}
+
+function renderizarTabelaAtaquesIndividuais(comparacao, execucoes) {
+  const lento = comparacao.ataque.tipo === "lento";
+  const cabecalhos = lento
+    ? [
+        { rotulo: "#", numero: true },
+        { rotulo: "Rep.", numero: true },
+        { rotulo: "Condição" },
+        { rotulo: "Defesa" },
+        { rotulo: "Sucesso legítimo", numero: true },
+        { rotulo: "503", numero: true },
+        { rotulo: "Conexões lentas", numero: true },
+        { rotulo: "Expiradas", numero: true },
+        { rotulo: "Rejeitadas", numero: true },
+        { rotulo: "Bloqueios", numero: true },
+        { rotulo: "p95 legítimo", numero: true },
+      ]
+    : [
+        { rotulo: "#", numero: true },
+        { rotulo: "Rep.", numero: true },
+        { rotulo: "Condição" },
+        { rotulo: "Sucesso legítimo", numero: true },
+        { rotulo: "Sucessos caros", numero: true },
+        { rotulo: "429", numero: true },
+        { rotulo: "503", numero: true },
+        { rotulo: "p95 caro", numero: true },
+        { rotulo: "p95 legítimo", numero: true },
+      ];
+  const linhas = execucoes.map((execucao) => {
+    const legit = execucao.legitimo || {};
+    const total = execucao.total || {};
+    const conexoes = execucao.conexoes || {};
+    const defesa =
+      execucao.defesa_conexao === null ||
+      execucao.defesa_conexao === undefined
+        ? "Não aplicável"
+        : execucao.defesa_conexao
+        ? "Com defesa"
+        : "Sem defesa";
+    const taxaFormatada =
+      legit.total > 0
+        ? `${formatarPercentual(legit.taxa_sucesso)} (${legit.sucesso}/${legit.total})`
+        : "—";
+    if (lento) {
+      return [
+        String(execucao.sequencia),
+        String(execucao.repeticao),
+        execucao.condicao.rotulo,
+        defesa,
+        taxaFormatada,
+        fmtInteiro.format(Number(total.falha_capacidade || 0)),
+        fmtInteiro.format(
+          Number(conexoes.conexoes_lentas_detectadas || 0)
+        ),
+        fmtInteiro.format(Number(conexoes.conexoes_lentas_expiradas || 0)),
+        fmtInteiro.format(Number(conexoes.conexoes_lentas_rejeitadas || 0)),
+        fmtInteiro.format(
+          Number(conexoes.requisicoes_servico_bloqueadas || 0)
+        ),
+        formatarMs(legit.latencia_p95_ms),
+      ];
+    }
+    return [
+      String(execucao.sequencia),
+      String(execucao.repeticao),
+      execucao.condicao.rotulo,
+      taxaFormatada,
+      fmtInteiro.format(Number(execucao.virtual?.sucesso || 0)),
+      fmtInteiro.format(Number(total.rejeitado || 0)),
+      fmtInteiro.format(Number(total.falha_capacidade || 0)),
+      formatarMs(execucao.virtual?.latencia_p95_ms),
+      formatarMs(legit.latencia_p95_ms),
+    ];
+  });
+  const tabela = criarTabela(cabecalhos, linhas);
+  elementos.tabelaAtaquesIndividuais.replaceChildren(tabela);
+}
+
+function mostrarMensagemAtaque(texto, tipo) {
+  const caixa = elementos.mensagemAtaque;
+  if (!texto) {
+    caixa.hidden = true;
+    caixa.textContent = "";
+    caixa.className = "mensagem";
+    return;
+  }
+  caixa.textContent = texto;
+  caixa.className = `mensagem mensagem-${tipo === "erro" ? "erro" : "sucesso"}`;
+  caixa.hidden = false;
+}
+
+async function iniciarAtaque() {
+  if (appState.ocupado) {
+    return;
+  }
+  const ataque = ataqueSelecionado();
+  if (!ataque) {
+    mostrarMensagemAtaque("Selecione um tipo de ataque.", "erro");
+    return;
+  }
+  const repeticoes =
+    Number(appState.dados?.limites.repeticoes_ataque?.[0]) || 2;
+  appState.ocupado = true;
+  elementos.btnAtaque.textContent = "Iniciando…";
+  sincronizarControles(
+    appState.dados?.experimento || { estado: "ocioso" },
+    appState.ultimoEstadoExperimento
+  );
+  mostrarMensagemAtaque("", null);
+  try {
+    const dados = await enviarComando("/api/ataques/iniciar", {
+      ataque: ataque.chave,
+      repeticoes,
+    });
+    mostrarMensagemAtaque(
+      dados.mensagem || "Protocolo de ataques iniciado.",
+      "sucesso"
+    );
+    await buscarEstado();
+  } catch (erro) {
+    mostrarMensagemAtaque(erro.message, "erro");
+  } finally {
+    appState.ocupado = false;
+    elementos.btnAtaque.textContent = "Iniciar ataques";
+    if (appState.dados) {
+      renderizar(appState.dados);
+    }
+  }
+}
+
+async function pararAtaque() {
+  if (appState.ocupado) {
+    return;
+  }
+  appState.ocupado = true;
+  elementos.btnPararAtaque.textContent = "Parando…";
+  sincronizarControles(
+    appState.dados?.experimento || { estado: "ocioso" },
+    appState.ultimoEstadoExperimento
+  );
+  try {
+    const dados = await enviarComando("/api/ataques/parar");
+    mostrarMensagemAtaque(
+      dados.mensagem || "Protocolo de ataques interrompido.",
+      "sucesso"
+    );
+    await buscarEstado();
+  } catch (erro) {
+    mostrarMensagemAtaque(erro.message, "erro");
+  } finally {
+    appState.ocupado = false;
+    elementos.btnPararAtaque.textContent = "Parar ataques";
+    if (appState.dados) {
+      renderizar(appState.dados);
+    }
+  }
+}
+
 function atualizarEstimativaComparacao(comparacao = null) {
   if (!appState.dados || !elementos.estimativaAuto) {
     return;
@@ -1390,7 +1954,7 @@ async function reiniciarLaboratorio() {
     return;
   }
   const confirmado = window.confirm(
-    "Reiniciar o laboratório apaga as métricas, a comparação manual e a comparação automatizada. Deseja continuar?"
+    "Reiniciar o laboratório apaga as métricas, a comparação manual, a comparação automatizada e os ataques. Deseja continuar?"
   );
   if (!confirmado) {
     return;
@@ -1398,6 +1962,7 @@ async function reiniciarLaboratorio() {
   appState.ocupado = true;
   elementos.btnReiniciar.textContent = "Reiniciando…";
   mostrarMensagemComparacao("", null);
+  mostrarMensagemAtaque("", null);
   sincronizarControles(
     appState.dados?.experimento || { estado: "ocioso" },
     appState.ultimoEstadoExperimento

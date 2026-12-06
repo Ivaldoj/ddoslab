@@ -1,6 +1,6 @@
 # DDoSLab
 
-**Laboratório educacional de indisponibilidade HTTP e mitigação por limite de taxa**
+**Laboratório educacional de indisponibilidade HTTP, limitação de taxa e defesa de conexão**
 
 Projeto final da disciplina **Segurança da Computação** da
 **Universidade Federal da Paraíba (UFPB)**.
@@ -12,7 +12,10 @@ Projeto final da disciplina **Segurança da Computação** da
 
 ## Prévia do painel
 
-![Painel do DDoSLab com a identidade visual final](captura-painel.png)
+![Painel do DDoSLab com resultados do ataque de requisição cara](captura-painel.png)
+
+*Captura da campanha histórica, com 2 repetições no ataque. A política atual usa
+4 repetições.*
 
 ---
 
@@ -27,6 +30,8 @@ disponibilidade de um serviço HTTP sob carga controlada. A versão final inclui
 - clientes virtuais que enviam requisições HTTP reais em loopback;
 - três algoritmos reais de limitação de taxa por cliente;
 - execução manual e protocolo comparativo automatizado com repetições;
+- ataques locais de conexões lentas e requisições caras;
+- defesa de conexão com tempo limite de cabeçalhos e limite de conexões por cliente;
 - métricas medidas de sucesso, rejeição, falha de disponibilidade e latência;
 - agregação por condição, dispersão entre repetições e dados individuais;
 - documentação metodológica e resultados experimentais.
@@ -45,8 +50,8 @@ processamento sintético — são exibidas separadamente das métricas coletadas
 
 ## 2. O que foi entregue
 
-- Servidor Flask local com quatro vagas de processamento e pausa sintética de
-  180 ms.
+- Servidor Flask local com quatro vagas de processamento e pausa sintética
+  aleatória de 120–240 ms (média de 180 ms).
 - Três cenários fixos de carga: moderada, elevada e pico controlado.
 - Limitador real por cliente com três algoritmos:
   - balde de fichas;
@@ -59,13 +64,19 @@ processamento sintético — são exibidas separadamente das métricas coletadas
   variabilidade e medições individuais.
 - Gráficos em canvas, tabela agregada e tabela de execuções individuais.
 - Controles de iniciar, parar e reiniciar, tanto para execução manual quanto
-  para o protocolo automatizado.
+  para o protocolo automatizado e para os ataques de recurso.
+- Servidor HTTP instrumentado com detecção de conexões lentas e tempo limite.
+- Ataque lento com conexões parciais reais e defesa configurável por cliente.
+- Ataque de requisição cara com processamento aleatório entre 900 e 1.500 ms
+  (média de 1.200 ms).
 - Testes automatizados, incluindo integração com servidor HTTP real.
-- Resultados experimentais reais em [RESULTS.md](RESULTS.md) e dados brutos em
-  [resultados_comparacao.json](resultados_comparacao.json).
+- Resultados experimentais reais em [RESULTS.md](RESULTS.md), dados brutos de
+  carga em [resultados_comparacao.json](resultados_comparacao.json) e dados
+  brutos de ataques em [resultados_ataques.json](resultados_ataques.json).
 
 A execução de referência foi feita em 30/11/2026 e está documentada em
-`RESULTS.md`. Os números variam entre máquinas e execuções.
+`RESULTS.md`. Os ataques de recurso foram medidos em 06/12/2026. Os números
+variam entre máquinas e execuções.
 
 ---
 
@@ -114,9 +125,9 @@ use `Ctrl+C`.
 python -m pytest
 ```
 
-A suíte tem 43 testes e cobre os três algoritmos, a agregação estatística, a
-ordem balanceada, as rotas, a capacidade e dois fluxos de integração com
-servidor HTTP real em porta livre do loopback.
+A suíte tem 58 testes e cobre os três algoritmos, a agregação estatística, a
+ordem balanceada, as rotas, a capacidade, a defesa de conexões e três fluxos de
+integração com servidor HTTP real em porta livre do loopback.
 
 ---
 
@@ -145,8 +156,8 @@ comparação.
 ### 4.2 Comparação automatizada
 
 1. Selecione o cenário desejado na seção de configuração.
-2. No cartão **Comparação automatizada entre mitigações**, escolha **2** ou
-   **3 repetições por condição**.
+2. No cartão **Comparação automatizada entre mitigações**, escolha **4** ou
+   **8 repetições por condição** (4 é o padrão).
 3. Clique em **Iniciar comparação**.
 4. O protocolo executa, em sequência:
    - sem proteção;
@@ -163,14 +174,38 @@ comparação.
    - tabela agregada com variabilidade;
    - tabela de execuções individuais.
 
-3 repetições produzem 12 execuções. No cenário **Carga elevada**, a estimativa
-é de cerca de 3 minutos e 4 segundos, incluindo os intervalos entre execuções.
+4 repetições produzem 16 execuções. No cenário **Carga elevada**, a estimativa
+é de cerca de 4 minutos e 6 segundos, incluindo os intervalos entre execuções.
+8 repetições produzem 32 execuções e cerca de 8 minutos e 12 segundos.
 
 > Iniciar uma nova comparação reinicia as métricas correntes e a comparação
 > manual anterior. Os resultados automatizados da execução anterior também são
 > substituídos. O botão **Reiniciar laboratório** apaga as métricas, a
 > comparação manual e a comparação automatizada. Para manter os resultados, não
 > o utilize durante a apresentação.
+
+### 4.3 Ataques de recurso
+
+1. No cartão **Conexões lentas e requisições caras**, escolha o tipo de ataque.
+2. Para o **ataque lento**, o protocolo executa automaticamente as quatro
+   condições com a defesa de conexão desligada e ligada, em quatro repetições:
+   são 32 execuções, com estimativa de cerca de 5 minutos e 36 segundos.
+3. Para a **requisição cara**, são quatro condições em quatro repetições:
+   16 execuções, com estimativa de cerca de 2 minutos e 48 segundos.
+4. Clique em **Iniciar ataques**. O botão **Parar ataques** interrompe o lote e
+   mantém dados parciais.
+5. Ao final, leia a síntese, a tabela agregada por condição e a tabela de
+   execuções individuais.
+
+O ataque lento permite comparar o problema e a solução no mesmo protocolo:
+sem a defesa, as conexões parciais ocupam as vagas de conexão e o serviço
+responde 503; com tempo limite e limite por cliente, as conexões são encerradas e a
+sonda legítima volta a ser atendida. A requisição cara mostra o limite dos
+algoritmos de taxa: mesmo sem 429, cada requisição mantém uma vaga de
+processamento por 900–1.500 ms, degradando a experiência legítima.
+
+> Iniciar um protocolo de ataque reinicia as métricas correntes e a comparação
+> manual anterior.
 
 ---
 
@@ -182,19 +217,21 @@ comparação.
 └───────────────┬──────────────────────────────┬────────────────────┘
                 │ /api/estado (polling 1 s)    │ /api/servico
                 ▼                              ▼
-┌──────────────────────────── Flask local 127.0.0.1:5000 ───────────┐
+┌──────────────── Servidor HTTP instrumentado 127.0.0.1:5000 ───────┐
+│  ConnectionGuard: conexões lentas, tempo limite e limite por cliente   │
 │  /api/experimento/iniciar | parar                                 │
 │  /api/comparacao/iniciar | parar                                  │
-│  /api/laboratorio/reiniciar                                       │
+│  /api/ataques/iniciar | parar                                     │
 │  /api/servico ──► RateLimiterRegistry ──► ServiceCapacity (4)     │
 │                       │                         │                 │
 │                       └──────────► MetricsStore ◄──┘             │
-│  ComparisonRunner ──► ExperimentManager ──► clientes e sonda     │
+│  ComparisonRunner / AttackRunner ──► ExperimentManager            │
+│  ExperimentManager ──► clientes, sonda, slowloris e requisição cara│
 └────────────────────────────────────────────────────────────────────┘
           ▲                                      ▲
           │ HTTP real em loopback                │ HTTP real em loopback
           │                                      │
-   clientes virtuais (threads)            sonda legítima automática
+   clientes virtuais e slowloris          sonda legítima automática
 ```
 
 ### Módulos
@@ -203,12 +240,15 @@ comparação.
 | --- | --- |
 | `app.py` | Ponto de entrada e execução do servidor. |
 | `ddoslab/__init__.py` | Fábrica Flask, injeção de dependências e cabeçalhos de segurança. |
-| `ddoslab/config.py` | Cenários, algoritmos, condições e limites fixos. |
-| `ddoslab/capacity.py` | Semáforo de capacidade e processamento sintético. |
+| `ddoslab/config.py` | Cenários, algoritmos, condições, ataques e limites fixos. |
+| `ddoslab/capacity.py` | Semáforo de capacidade e processamento sintético aleatório. |
+| `ddoslab/connection_guard.py` | Defesa de conexões lentas, tempo limite e limite por cliente. |
+| `ddoslab/server.py` | Servidor HTTP instrumentado e leitura de cabeçalhos parciais. |
 | `ddoslab/rate_limit.py` | Balde de fichas, janela fixa, janela deslizante e registro por cliente. |
 | `ddoslab/metrics.py` | Agregação thread-safe, percentis e série temporal. |
-| `ddoslab/experiment.py` | Execução individual, clientes virtuais, sonda e resumo. |
+| `ddoslab/experiment.py` | Execução individual, clientes virtuais, slowloris, requisição cara, sonda e resumo. |
 | `ddoslab/comparison.py` | Ordem balanceada, repetições, agregação e variabilidade. |
+| `ddoslab/attack.py` | Protocolo dos ataques nas quatro condições e defesa de conexão. |
 | `ddoslab/web.py` | Rotas HTML e API. |
 | `ddoslab/templates/index.html` | Painel em pt-BR. |
 | `ddoslab/static/css/estilo.css` | Estilo responsivo. |
@@ -228,7 +268,7 @@ Para tornar a comparação justa, os três algoritmos usam:
 - **janela de referência:** 1 segundo;
 - **limite por janela:** 2 requisições;
 - **mesma concorrência do serviço:** 4 vagas;
-- **mesmo processamento sintético:** 180 ms;
+- **mesmo processamento sintético:** 120–240 ms, com média de 180 ms;
 - **mesma sonda legítima:** 1 requisição por segundo;
 - **mesmo cenário, duração e volume máximo**.
 
@@ -302,7 +342,97 @@ temporal compensa o custo de memória.
 
 ---
 
-## 7. Protocolo experimental
+## 7. Ataques de recurso
+
+Esta extensão cobre duas falhas que não são resolvidas apenas por limite de
+taxa: conexões lentas e requisições caras. Os ataques são geradores locais,
+executados somente contra `127.0.0.1`, com volumes fixos e finalidade
+educacional.
+
+### 7.1 Ataque lento com cabeçalhos parciais
+
+**Gerador:** 4 clientes, 2 conexões simultâneas por cliente, cabeçalhos parciais
+enviados a cada 0,5 s, retenção de 3 s e duração de 10 s. São até 24 tentativas
+de conexão por execução. Os clientes usam endereços de origem distintos do
+loopback para representar clientes diferentes.
+
+**Como funciona:** cada conexão envia a linha de requisição e parte dos
+cabeçalhos, mas não termina o bloco de cabeçalhos. Essas conexões não chegam ao
+manipulador do Flask; elas ocupam a capacidade de conexões do laboratório.
+
+**Defesa:** o `ConnectionGuard` classifica uma conexão como lenta após 150 ms
+sem cabeçalhos completos. Com a defesa ativa:
+
+- tempo limite de cabeçalhos de **1,5 s**;
+- no máximo **1 conexão lenta por cliente**;
+- limite de segurança de **24 conexões lentas** no total;
+- **6 conexões lentas** já bloqueiam novas requisições ao serviço;
+- o painel e as rotas de monitoramento continuam acessíveis.
+
+**Protocolo:** as quatro condições são executadas com a defesa desligada e
+ligada, em 4 repetições. Isso produz 32 execuções e mostra o problema e a
+solução na mesma tabela.
+
+Resultado da campanha histórica (2 repetições por estado): o sucesso legítimo
+ficou entre **15,0% e 31,9%** sem defesa e entre **81,8% e 90,9%** com defesa.
+Sem defesa, as conexões lentas bloquearam de 7,5 a 8,5 requisições de serviço
+por execução; com defesa, os bloqueios caíram para 1 a 2 e ocorreram 12
+expirações e 16 rejeições por execução. A política atual usa 4 repetições por
+estado; a análise completa está em [RESULTS.md](RESULTS.md).
+
+![Resultados do ataque lento com e sem defesa](captura-ataque-lento.png)
+
+*Captura da campanha histórica, com 2 repetições por estado.*
+
+Na campanha histórica, a latência p95 legítima permaneceu próxima de 180 ms
+quando a sonda conseguiu ser atendida. O ataque não é detectado pelos três
+algoritmos de taxa porque as requisições não chegam a ser processadas como
+requisições HTTP completas.
+
+### 7.2 Requisição cara
+
+**Gerador:** 6 clientes, 1 requisição por segundo por cliente, duração de 10 s.
+Cada requisição usa o perfil `caro` e ocupa uma vaga por um tempo aleatório entre
+**900 e 1.500 ms**, com média de **1.200 ms**, contra 120–240 ms do perfil
+normal.
+
+**Protocolo:** as quatro condições são executadas em 4 repetições, totalizando
+16 execuções.
+
+**Resultado da campanha histórica (2 repetições por condição):** as quatro
+condições ficaram entre **9,1% e 10,0%** de sucesso legítimo. O p95 das
+requisições caras ficou em **1.200,6–1.200,8 ms** porque o processamento ainda
+era fixo; com a distribuição atual de 900–1.500 ms, o p95 deve ficar próximo do
+limite superior. Houve **29,0–30,0 falhas 503 por execução** e **zero rejeições
+429**. O limite de taxa de 2 req/s não é acionado porque o ataque usa taxa
+baixa; o custo está na duração de cada requisição. A política atual usa 4
+repetições.
+
+Esse experimento evidencia que limitar a taxa não protege automaticamente
+contra perda de processamento. Seriam necessários mecanismos adicionais, como
+tempo limite de processamento, cotas de trabalho, isolamento de conjuntos de processamento, priorização
+ou limites de concorrência por perfil. Esses mecanismos não foram implementados
+nesta versão para manter o escopo controlado e não mascarar o ataque.
+
+### 7.3 O que esta extensão demonstra
+
+- A limitação de taxa de aplicação não vê conexões que nunca completam cabeçalhos.
+- Tempo limite de conexão e limite de conexões por cliente resolvem o slowloris
+  dentro do modelo local.
+- Requisições caras em baixa taxa podem esgotar processamento sem gerar 429.
+- Métricas de conexão e métricas HTTP precisam ser observadas em conjunto.
+- A defesa de conexão é independente do algoritmo de taxa; ela deve ser
+  combinada com limites de aplicação, não substituí-los.
+
+> **Limite de escopo:** o gerador usa soquetes locais e endereços de loopback.
+> Não é uma ferramenta de ataque e não deve ser adaptado para alvos externos.
+
+Os dados completos dos dois protocolos estão em
+[resultados_ataques.json](resultados_ataques.json).
+
+---
+
+## 8. Protocolo experimental
 
 O protocolo é executado pelo `ComparisonRunner`, no próprio servidor, sem
 dependências externas.
@@ -316,12 +446,14 @@ dependências externas.
 
 ### Repetições e ordem
 
-- 2 ou 3 repetições por condição (3 é o padrão).
-- Total de 8 ou 12 execuções.
+- 4 ou 8 repetições por condição (4 é o padrão).
+- Total de 16 ou 32 execuções.
 - A ordem das condições rotaciona a cada repetição:
   - repetição 1: sem proteção, balde, fixa, deslizante;
   - repetição 2: balde, fixa, deslizante, sem proteção;
-  - repetição 3: fixa, deslizante, sem proteção, balde.
+  - repetição 3: fixa, deslizante, sem proteção, balde;
+  - repetição 4: deslizante, sem proteção, balde, fixa;
+  - as repetições 5 a 8 repetem o ciclo.
 - Intervalo de 0,4 s entre execuções.
 - Cada execução reinicia métricas e estado dos limitadores.
 - O protocolo rejeita iniciar durante uma execução manual ou outra comparação.
@@ -343,7 +475,7 @@ dependências externas.
 | Quantidade de clientes virtuais | Configuração simulada |
 | Taxa alvo por cliente | Configuração simulada |
 | Duração e volume planejado | Configuração simulada |
-| Pausa de 180 ms | Processamento sintético configurado |
+| Pausa de 120–240 ms | Processamento sintético aleatório configurado |
 | Requisições HTTP, latências e status | Medidos |
 | Taxa de sucesso da sonda | Medida |
 | 429, 503 e falhas de transporte | Medidos |
@@ -354,10 +486,13 @@ Os resultados completos da execução de referência estão em
 
 ---
 
-## 8. Resultados medidos
+## 9. Resultados medidos
 
-Resumo da execução de referência: cenário **Carga elevada**, 3 repetições por
-condição, 12 execuções, 30/11/2026.
+Resumo da campanha histórica: cenário **Carga elevada**, 3 repetições por
+condição, 12 execuções, 30/11/2026. A política atual do protocolo usa
+múltiplos de 4 (4 por padrão e 8 como opção) e processamento aleatório de
+120–240 ms; as tabelas abaixo foram preservadas como registro da coleta
+anterior, que usava pausa fixa de 180 ms.
 
 | Condição | Sucesso legítimo (média) | Faixa | DP (p.p.) | 503 (média) |
 | --- | ---: | ---: | ---: | ---: |
@@ -370,15 +505,16 @@ condição, 12 execuções, 30/11/2026.
 fichas teve o melhor resultado nesta amostra, mas **não há garantia de
 superioridade universal**. A janela fixa apresentou alta variabilidade e um
 outlier de 12,5%, consistente com rajadas sincronizadas na fronteira das
-janelas. A latência p95 ficou próxima de 180 ms em todas as condições porque o
-processamento sintético domina as respostas bem-sucedidas.
+janelas. Na campanha histórica, a latência p95 ficou próxima de 180 ms em todas
+as condições porque a pausa ainda era fixa; com a distribuição atual de
+120–240 ms, o p95 passa a refletir o limite superior da faixa.
 
 Consulte [RESULTS.md](RESULTS.md) para as tabelas individuais, a análise
 completa e as limitações.
 
 ---
 
-## 9. Painel e métricas
+## 10. Painel e métricas
 
 ### Métricas exibidas
 
@@ -387,11 +523,16 @@ completa e as limitações.
 | Sucesso | HTTP 200 após ocupar uma vaga de processamento. |
 | Rejeitado | HTTP 429 emitido pelo limitador do cliente. |
 | Falha de capacidade | HTTP 503 por ausência de vaga. |
-| Falha de transporte | Erro de conexão/timeout sem resposta HTTP. |
+| Falha de transporte | Erro de conexão/tempo limite sem resposta HTTP. |
 | Falha de disponibilidade | Soma de 503 e falhas de transporte. |
-| Latência | Tempo real do handler para respostas 200. |
+| Latência | Tempo do manipulador para respostas 200. |
 | p50 / p95 | Percentis das latências bem-sucedidas. |
 | Sucesso legítimo | Proporção de 200 entre as tentativas da sonda. |
+| Conexões lentas detectadas | Conexões que passaram do limiar sem cabeçalhos completos. |
+| Conexões expiradas | Conexões encerradas pelo tempo limite de cabeçalhos. |
+| Conexões rejeitadas | Excesso de conexões lentas do mesmo cliente. |
+| Bloqueios de serviço | Requisições `/api/servico` recusadas por falta de vagas de conexão. |
+| p95 cara | Percentil 95 das requisições com perfil de 900–1.500 ms. |
 | Faixa | Mínimo e máximo observados entre repetições. |
 | Desvio padrão | Dispersão amostral entre repetições. |
 | Série temporal | Contagens e latências por segundo, janela de 60 s. |
@@ -402,17 +543,19 @@ O painel separa:
 - **comparação manual:** última execução manual sem proteção e última manual
   com proteção;
 - **comparação automatizada:** agregado e execuções individuais do protocolo;
+- **ataques de recurso:** conexões lentas, defesa de conexão e requisições caras;
 - **distribuição simulada:** configuração do gerador, nunca resultado.
 
 ---
 
-## 10. Limites fixos
+## 11. Limites fixos
 
 | Recurso | Limite |
 | --- | ---: |
 | Endereço de escuta | `127.0.0.1:5000` |
 | Concorrência de processamento | 4 requisições |
-| Processamento sintético | 180 ms |
+| Processamento sintético | 120–240 ms (média 180) |
+| Variação do processamento | ±60 ms |
 | Taxa por cliente | 2 req/s |
 | Capacidade imediata | 2 requisições |
 | Janela de referência | 1 s |
@@ -421,8 +564,24 @@ O painel separa:
 | Taxa máxima por cliente virtual | 10 req/s |
 | Duração máxima | 20 s |
 | Volume planejado máximo | 1600 requisições |
-| Repetições do protocolo | 2 ou 3 |
-| Execuções máximas do protocolo | 12 |
+| Repetições do protocolo | 4 ou 8 |
+| Execuções máximas do protocolo | 32 |
+| Ataque lento: clientes | 4 |
+| Ataque lento: conexões por cliente | 2 |
+| Ataque lento: retenção por conexão | 3 s |
+| Ataque lento: duração | 10 s |
+| Ataque lento: tentativas planejadas | até 24 |
+| Defesa: tempo limite de cabeçalhos | 1,5 s |
+| Defesa: tempo limite de segurança sem defesa | 12 s |
+| Defesa: conexões lentas por cliente | 1 |
+| Defesa: conexões lentas que bloqueiam o serviço | 6 |
+| Defesa: limite total de conexões lentas | 24 |
+| Requisição cara: clientes | 6 |
+| Requisição cara: taxa | 1 req/s por cliente |
+| Requisição cara: processamento | 900–1.500 ms (média 1.200) |
+| Requisição cara: variação | ±300 ms |
+| Repetições de ataque | 4 |
+| Execuções por protocolo de ataque | 32 (lento) ou 16 (caro) |
 
 ### Cenários
 
@@ -438,7 +597,7 @@ atrasos com rajadas. O painel mostra as respostas efetivamente contabilizadas.
 
 ---
 
-## 11. Segurança e privacidade
+## 12. Segurança e privacidade
 
 - Bind exclusivo em `127.0.0.1`.
 - Nenhum campo de alvo, host ou URL externa.
@@ -447,6 +606,8 @@ atrasos com rajadas. O painel mostra as respostas efetivamente contabilizadas.
 - Identidade de cliente de laboratório aceita somente de conexão local.
 - Papel (`virtual` ou `legitimo`) resolvido pelo cadastro interno do
   experimento, não por um campo de resultado do painel.
+- Servidor HTTP instrumentado com tempo limite e limite de conexões lentas.
+- Ataques usam apenas soquetes de loopback, sem ferramenta externa de ataque.
 - Ações de estado exigem `Content-Type: application/json`.
 - Corpo de requisição limitado a 16 KiB.
 - CSP restritiva, sem HTML/JS inline, além de `nosniff`, `DENY` e
@@ -460,19 +621,24 @@ local. Ele **não é autenticação** e pode ser falsificado por qualquer proces
 local. O experimento é uma demonstração educacional, não um controle de
 segurança de produção.
 
+O ataque lento usa endereços de origem do loopback para representar clientes
+distintos. A defesa por cliente é aplicada com base no endereço observado no
+soquete, e o tempo limite é imposto no servidor. Ainda assim, a identidade de rede não
+é uma autenticação forte, e o laboratório não substitui uma proteção de borda.
+
 ---
 
-## 12. Limitações e relação com DDoS
+## 13. Limitações e relação com DDoS
 
 ### Limitações do experimento
 
 1. **Distribuição lógica, não real.** Todos os clientes são threads no mesmo
    host; não há botnet, rede distribuída, NAT ou perda de pacotes.
 2. **Loopback.** Não há latência WAN nem tráfego atravessando uma rede real.
-3. **Processamento sintético.** A pausa de 180 ms representa trabalho, mas não
-   esgota CPU, memória ou disco de verdade.
-4. **Amostra pequena.** Três repetições e cerca de 15 amostras da sonda por
-   execução; a taxa é quantizada por uma ou duas respostas.
+3. **Processamento sintético.** A pausa aleatória de 120–240 ms representa
+   trabalho, mas não esgota CPU, memória ou disco de verdade.
+4. **Amostra pequena.** Quatro repetições por padrão (ou oito) e cerca de 15
+   amostras da sonda por execução; a taxa é quantizada por uma ou duas respostas.
 5. **Um cenário de referência.** A coleta principal usou apenas “Carga elevada”.
 6. **Servidor de desenvolvimento.** Flask/Werkzeug e o agendamento do sistema
    operacional influenciam os resultados.
@@ -480,10 +646,24 @@ segurança de produção.
    ao encerrar o processo.
 8. **Sem inferência estatística formal.** Não há intervalos de confiança ou
    testes de hipótese.
-9. **Latência pouco discriminante.** As respostas bem-sucedidas ficam próximas
-   do piso sintético de 180 ms.
+9. **Latência concentrada na faixa sintética.** As respostas bem-sucedidas ficam
+   entre 120 e 240 ms no perfil normal, com p95 próximo do limite superior.
 10. **Ações de controle não autenticadas.** Qualquer processo local pode iniciar,
     parar ou reiniciar o laboratório, desde que use JSON.
+11. **Ataque lento é local e identificado por IP de origem.** Os clientes usam
+    endereços distintos do loopback; não há botnet ou rede externa. A defesa por
+    cliente depende dessa identidade de rede.
+12. **A requisição cara usa uma pausa aleatória de 900–1.500 ms.** Ela
+    representa custo de processamento, mas não consome CPU, memória ou disco
+    reais de forma proporcional.
+13. **A defesa de conexão não resolve requisições caras.** O trabalho lento
+    continua ocupando a vaga de processamento; não foi implementado tempo limite de
+    processamento nesta versão.
+14. **O protocolo de ataques tem dois estados de defesa e quatro repetições.** A
+    amostra é descritiva e não permite inferência estatística forte.
+15. **O painel é separado do alvo lógico do ataque.** As rotas de monitoramento
+    continuam disponíveis para que o experimento possa ser observado; apenas
+    `/api/servico` é bloqueado quando as vagas de conexão estão ocupadas.
 
 ### Limitações da limitação de taxa de aplicação contra DDoS
 
@@ -506,10 +686,20 @@ solução completa contra DDoS:
   balanceamento e resposta a incidentes).
 - O laboratório mede uma sonda local específica; não representa todos os
   usuários, redes ou padrões de ataque.
+- **Conexões lentas:** a limitação de taxa de aplicação não vê cabeçalhos
+  incompletos. É necessário impor tempo limite e limite de conexões no servidor
+  ou em um proxy de borda, antes de consumir recursos da aplicação.
+- **Requisições caras:** um atacante pode respeitar a taxa e ainda esgotar o
+  processamento mantendo cada requisição aberta. Limitar a taxa não limita o
+  custo por requisição; são necessários tempo limite de processamento, cotas de
+  trabalho, isolamento de conjuntos de processamento e limites de concorrência por perfil.
+- Em produção, a defesa de conexão precisa considerar proxies, balanceadores,
+  NAT, IPv6, múltiplos endereços e identidades de borda; o laboratório usa
+  endereços de loopback e um único processo.
 
 ---
 
-## 13. Trabalhos futuros
+## 14. Trabalhos futuros
 
 - Repetir o protocolo em vários cenários e com mais repetições para análises
   estatísticas mais robustas.
@@ -522,6 +712,10 @@ solução completa contra DDoS:
 - Comparar variantes de janela deslizante por contador ponderado e de balde
   com diferentes capacidades.
 - Avaliar priorização e equidade para tráfego legítimo.
+- Implementar tempo limite de processamento e cotas de trabalho para requisições
+  caras, comparando com e sem a defesa.
+- Testar a defesa de conexão com mais clientes, fontes de loopback e padrões de
+  envio de cabeçalhos.
 - Persistir histórico em JSON ou SQLite apenas se necessário.
 - Usar SSE ou WebSocket para atualização instantânea, mantendo o polling como
   alternativa.
@@ -529,7 +723,7 @@ solução completa contra DDoS:
 
 ---
 
-## 14. Estrutura do repositório
+## 15. Estrutura do repositório
 
 ```text
 .
@@ -539,15 +733,20 @@ solução completa contra DDoS:
 ├── README.md
 ├── RESULTS.md
 ├── resultados_comparacao.json
+├── resultados_ataques.json
 ├── captura-painel.png
+├── captura-ataque-lento.png
 ├── ddoslab/
 │   ├── __init__.py
+│   ├── attack.py
 │   ├── capacity.py
 │   ├── comparison.py
 │   ├── config.py
+│   ├── connection_guard.py
 │   ├── experiment.py
 │   ├── metrics.py
 │   ├── rate_limit.py
+│   ├── server.py
 │   ├── web.py
 │   ├── static/
 │   │   ├── favicon.svg
@@ -559,8 +758,10 @@ solução completa contra DDoS:
 └── tests/
     ├── conftest.py
     ├── test_api.py
+    ├── test_attack.py
     ├── test_capacity.py
     ├── test_comparison.py
+    ├── test_connection_guard.py
     ├── test_integration.py
     ├── test_metrics.py
     └── test_rate_limit.py
@@ -568,16 +769,19 @@ solução completa contra DDoS:
 
 ---
 
-## 15. Testes automatizados
+## 16. Testes automatizados
 
 - `test_rate_limit.py`: balde, janela fixa, fronteira de janela, janela
   deslizante, independência por cliente e seleção de algoritmo.
 - `test_capacity.py`: concorrência e processamento.
 - `test_metrics.py`: agregação, percentis, janela temporal e reinicialização.
 - `test_comparison.py`: ordem balanceada, agregação e registros individuais.
+- `test_connection_guard.py`: limite por cliente, tempo limite, liberação de vaga e
+  bloqueio do serviço.
+- `test_attack.py`: planos de quatro condições, variantes de defesa e agregação.
 - `test_api.py`: painel, limites, validação, JSON e respostas do serviço.
-- `test_integration.py`: fluxo manual real e protocolo automatizado com 8
-  execuções em servidor HTTP real.
+- `test_integration.py`: fluxo manual real, protocolo automatizado com 8
+  execuções e ataques reais de slowloris e requisição cara.
 
 Execute com:
 
@@ -587,7 +791,7 @@ python -m pytest
 
 ---
 
-## 16. Solução de problemas
+## 17. Solução de problemas
 
 **A porta 5000 já está em uso.**
 Encerre o processo anterior. O laboratório usa essa porta fixa para manter o
@@ -617,9 +821,23 @@ como um protocolo completo. Use **Reiniciar laboratório** para limpar e repetir
 É necessário concluir uma execução manual sem proteção e uma execução manual com
 proteção. A comparação automatizada não preenche os cartões manuais.
 
+**O ataque lento não parece afetar o painel.**
+O painel usa rotas rápidas de monitoramento e permanece acessível. O ataque
+ocupa as vagas de conexão do serviço; acompanhe a sonda legítima, os 503 e os
+contadores de conexões lentas na seção de resultados.
+
+**A defesa de conexão não foi aplicada.**
+No ataque lento, a defesa é aplicada automaticamente em uma metade das
+execuções. Compare as linhas “Sem defesa” e “Com defesa” da tabela agregada.
+
+**O ataque de requisição cara não gera 429.**
+Esse é o comportamento esperado: a taxa por cliente fica abaixo do limite. O
+custo está na duração aleatória de 900–1.500 ms por requisição e aparece no p95
+das requisições caras e nas falhas 503.
+
 ---
 
-## 17. Considerações finais
+## 18. Considerações finais
 
 O DDoSLab prioriza simplicidade, observabilidade e reprodutibilidade. A
 separação entre **configuração simulada** e **resultado medido** é explícita na

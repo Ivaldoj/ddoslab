@@ -13,7 +13,8 @@ import urllib.request
 from werkzeug.serving import make_server
 
 from ddoslab import create_app
-from ddoslab.config import Scenario, Settings
+from ddoslab.config import AttackScenario, Scenario, Settings
+from ddoslab.server import make_laboratory_server
 
 
 def _porta_livre() -> int:
@@ -65,6 +66,7 @@ def test_execucao_real_comparacao_e_metricas():
         port=porta,
         max_concurrent=1,
         processing_ms=70,
+        processing_jitter_ms=0,
         rate_limit_per_second=2.0,
         rate_limit_burst=2,
         legit_probe_interval_s=0.6,
@@ -151,11 +153,12 @@ def test_comparacao_automatizada_executa_quatro_condicoes_repetidas():
         port=porta,
         max_concurrent=1,
         processing_ms=80,
+        processing_jitter_ms=0,
         rate_limit_burst=2,
         window_seconds=1.0,
         legit_probe_interval_s=0.5,
-        comparison_repetitions=(2,),
-        comparison_default_repetitions=2,
+        comparison_repetitions=(4,),
+        comparison_default_repetitions=4,
         comparison_settle_s=0.05,
         scenarios=(cenario,),
     )
@@ -178,11 +181,11 @@ def test_comparacao_automatizada_executa_quatro_condicoes_repetidas():
         status, iniciada = _requisicao(
             base,
             "/api/comparacao/iniciar",
-            {"cenario": "teste-auto", "repeticoes": 2},
+            {"cenario": "teste-auto", "repeticoes": 4},
         )
         assert status == 201
         assert iniciada["comparacao_automatica"]["estado"] == "executando"
-        assert iniciada["comparacao_automatica"]["total_execucoes"] == 8
+        assert iniciada["comparacao_automatica"]["total_execucoes"] == 16
 
         fim = time.monotonic() + 30
         estado = None
@@ -197,10 +200,10 @@ def test_comparacao_automatizada_executa_quatro_condicoes_repetidas():
 
         comparacao = estado["comparacao_automatica"]
         assert comparacao["estado"] == "finalizado"
-        assert comparacao["concluidas"] == 8
+        assert comparacao["concluidas"] == 16
         assert comparacao["progresso"] == 100.0
         assert comparacao["erro"] is None
-        assert len(comparacao["resultados_individuais"]) == 8
+        assert len(comparacao["resultados_individuais"]) == 16
         assert len(comparacao["agregados"]) == 4
 
         chaves = {item["condicao"]["chave"] for item in comparacao["agregados"]}
@@ -211,9 +214,9 @@ def test_comparacao_automatizada_executa_quatro_condicoes_repetidas():
             "sliding_window",
         }
         for agregado in comparacao["agregados"]:
-            assert agregado["execucoes"] == 2
+            assert agregado["execucoes"] == 4
             assert (
-                agregado["metricas"]["taxa_sucesso_legitimo"]["amostras"] == 2
+                agregado["metricas"]["taxa_sucesso_legitimo"]["amostras"] == 4
             )
 
         primeiro = comparacao["resultados_individuais"][0]
@@ -224,12 +227,12 @@ def test_comparacao_automatizada_executa_quatro_condicoes_repetidas():
         assert primeiro["total"]["total"] > 0
 
         protocolo = comparacao["protocolo"]
-        assert protocolo["total_execucoes"] == 8
+        assert protocolo["total_execucoes"] == 16
         assert protocolo["taxa_nominal_req_s"] == 2.0
         assert protocolo["janela_s"] == 1.0
         assert protocolo["limite_por_janela"] == 2
         assert len(protocolo["condicoes"]) == 4
-        assert len(comparacao["ordem_planejada"]) == 8
+        assert len(comparacao["ordem_planejada"]) == 16
 
         assert estado["comparacao"]["com_protecao"] is None
         assert estado["comparacao"]["sem_protecao"] is None
@@ -237,7 +240,7 @@ def test_comparacao_automatizada_executa_quatro_condicoes_repetidas():
         status, _ = _requisicao(
             base,
             "/api/comparacao/iniciar",
-            {"cenario": "teste-auto", "repeticoes": 2},
+            {"cenario": "teste-auto", "repeticoes": 4},
         )
         assert status == 201
         time.sleep(0.4)
@@ -260,6 +263,139 @@ def test_comparacao_automatizada_executa_quatro_condicoes_repetidas():
         assert estado["metricas"]["total"]["total"] == 0
     finally:
         app.extensions["ddoslab"]["comparison"].stop()
+        servidor.shutdown()
+        servidor.server_close()
+        thread.join(timeout=3)
+
+
+def test_ataques_lento_e_caro_com_defesa_real():
+    porta = _porta_livre()
+    lento = AttackScenario(
+        key="lento",
+        label="Ataque lento",
+        description="Teste curto de conexões lentas.",
+        kind="lento",
+        clients=4,
+        duration_s=1,
+        slow_connections_per_client=2,
+        slow_hold_s=0.8,
+        slow_header_interval_s=0.15,
+    )
+    caro = AttackScenario(
+        key="caro",
+        label="Requisição cara",
+        description="Teste curto de requisições caras.",
+        kind="caro",
+        clients=4,
+        duration_s=1,
+        rate_per_client=2,
+        processing_ms=200,
+    )
+    settings = dataclasses.replace(
+        Settings(),
+        port=porta,
+        processing_ms=20,
+        processing_jitter_ms=0,
+        expensive_processing_ms=200,
+        expensive_processing_jitter_ms=0,
+        legit_probe_interval_s=0.3,
+        attack_scenarios=(lento, caro),
+        attack_repetitions=(4,),
+        attack_default_repetitions=4,
+        slow_detection_threshold_s=0.05,
+        slow_header_timeout_s=0.35,
+        slow_safety_timeout_s=2.0,
+        slow_pause_between_waves_s=0.1,
+        attack_settle_s=0.05,
+    )
+    app = create_app(settings=settings, testing=True)
+    guard = app.extensions["ddoslab"]["connection_guard"]
+    servidor = make_laboratory_server("127.0.0.1", porta, app, guard)
+    thread = threading.Thread(target=servidor.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{porta}"
+
+    def aguardar_ataque(limite_s=25.0) -> dict:
+        fim = time.monotonic() + limite_s
+        while time.monotonic() < fim:
+            _, estado = _requisicao(base, "/api/estado")
+            if estado["comparacao_ataques"]["estado"] != "executando":
+                return estado
+            time.sleep(0.15)
+        raise AssertionError("O protocolo de ataques não terminou.")
+
+    try:
+        for _ in range(30):
+            try:
+                _requisicao(base, "/api/estado")
+                break
+            except (urllib.error.URLError, ConnectionError):
+                time.sleep(0.1)
+        else:
+            raise AssertionError("O servidor de teste não iniciou.")
+
+        status, _ = _requisicao(
+            base,
+            "/api/ataques/iniciar",
+            {"ataque": "lento", "repeticoes": 4},
+        )
+        assert status == 201
+        estado = aguardar_ataque(limite_s=45.0)
+        lento_resultado = estado["comparacao_ataques"]
+        assert lento_resultado["estado"] == "finalizado"
+        assert lento_resultado["erro"] is None
+        assert lento_resultado["total_execucoes"] == 32
+        assert len(lento_resultado["agregados"]) == 8
+        assert len(lento_resultado["resultados_individuais"]) == 32
+        defensas = {
+            item["defesa_conexao"]
+            for item in lento_resultado["agregados"]
+        }
+        assert defensas == {False, True}
+        com_defesa = [
+            item
+            for item in lento_resultado["agregados"]
+            if item["defesa_conexao"] is True
+        ]
+        assert (
+            sum(
+                item["metricas"]["conexoes_lentas_expiradas"]["media"] or 0
+                for item in com_defesa
+            )
+            > 0
+        )
+        assert estado["conexoes"]["defesa_ativa"] in {True, False}
+
+        status, _ = _requisicao(
+            base,
+            "/api/ataques/iniciar",
+            {"ataque": "caro", "repeticoes": 4},
+        )
+        assert status == 201
+        estado = aguardar_ataque(limite_s=30.0)
+        caro_resultado = estado["comparacao_ataques"]
+        assert caro_resultado["estado"] == "finalizado"
+        assert caro_resultado["total_execucoes"] == 16
+        assert len(caro_resultado["agregados"]) == 4
+        assert all(
+            item["defesa_conexao"] is None
+            for item in caro_resultado["agregados"]
+        )
+        p95 = [
+            item["metricas"]["p95_virtual_ms"]["media"]
+            for item in caro_resultado["agregados"]
+            if item["metricas"]["p95_virtual_ms"]["media"] is not None
+        ]
+        assert p95
+        assert max(p95) >= 150.0
+
+        status, _ = _requisicao(base, "/api/laboratorio/reiniciar", {})
+        assert status == 200
+        _, estado = _requisicao(base, "/api/estado")
+        assert estado["comparacao_ataques"]["estado"] == "ocioso"
+        assert estado["comparacao_ataques"]["resultados_individuais"] == []
+    finally:
+        app.extensions["ddoslab"]["attacks"].stop()
         servidor.shutdown()
         servidor.server_close()
         thread.join(timeout=3)

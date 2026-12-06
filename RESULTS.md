@@ -7,11 +7,20 @@
 - Ivaldo Pureza Freire Júnior
 - Diogo Soares Alves Barreto de Carvalho
 
-Este documento registra uma execução real do protocolo comparativo do DDoSLab.
-Os números abaixo foram medidos no ambiente local de loopback descrito na
-seção 2. Eles não são valores esperados, constantes do sistema ou simulações
-matemáticas. Os dados individuais completos estão em
-[resultados_comparacao.json](resultados_comparacao.json).
+Este documento registra duas campanhas reais do DDoSLab: a comparação de carga
+de 30/11/2026 e os ataques de recurso de 06/12/2026. Os números foram medidos no
+ambiente local de loopback descrito na seção 2. Eles não são valores esperados,
+constantes do sistema ou simulações matemáticas. Os dados individuais completos
+estão em [resultados_comparacao.json](resultados_comparacao.json) e
+[resultados_ataques.json](resultados_ataques.json).
+
+> **Nota de revisão:** a política atual exige múltiplos de 4. A comparação
+> permite 4 ou 8 repetições por condição (4 é o padrão), e o protocolo de
+> ataques usa 4 repetições. O processamento também passou a ser aleatório:
+> 120–240 ms no perfil normal (média 180) e 900–1.500 ms no perfil caro
+> (média 1.200). As tabelas abaixo preservam a campanha anterior, com 3
+> repetições na carga, 2 nos ataques e pausas fixas; elas não foram medidas
+> novamente depois dessas mudanças.
 
 ---
 
@@ -45,6 +54,11 @@ são consistentes com as propriedades teóricas de suavização do balde de fich
 e com a possibilidade de rajadas na fronteira da janela fixa, mas não provam
 causalidade universal.
 
+Além da comparação de carga, a seção 9 registra os ataques de conexões lentas e
+requisições caras. Neles, a conclusão central é que os três algoritmos de taxa,
+isoladamente, não protegem contra conexões incompletas nem contra trabalho caro
+em baixa taxa.
+
 ---
 
 ## 2. Ambiente e escopo
@@ -59,6 +73,9 @@ causalidade universal.
 | Servidor | servidor de desenvolvimento Flask, loopback `127.0.0.1:5000` |
 | Data da coleta | 30/11/2026, início 12:27:36 e fim 12:30:43 (America/Fortaleza) |
 | Persistência | em memória; nenhum banco de dados |
+
+A comparação de carga foi coletada em 30/11/2026. Os ataques de recurso foram
+coletados em 06/12/2026 no mesmo ambiente local.
 
 O laboratório permaneceu restrito a `127.0.0.1`. Não houve tráfego para
 terceiros, configuração de alvo externo ou aumento dos limites de segurança.
@@ -287,7 +304,148 @@ apresentado como solução universal contra DDoS.
 
 ---
 
-## 9. Como reproduzir
+## 9. Ataques de recurso (campanha histórica)
+
+Esta seção registra a campanha de ataques de recurso executada em 06/12/2026,
+com 2 repetições por condição/estado. A política atual usa 4 repetições; as
+tabelas foram preservadas como registro da coleta original. Os dados brutos
+estão em [resultados_ataques.json](resultados_ataques.json). Os ataques usam
+somente soquetes e endereços de loopback do laboratório.
+
+### 9.1 Método
+
+**Ataque lento:**
+
+- 4 clientes, 2 conexões simultâneas por cliente;
+- cabeçalhos parciais enviados a cada 0,5 s;
+- retenção de 3 s por conexão;
+- duração de 10 s, até 24 tentativas planejadas;
+- 4 condições de limitação × 2 estados de defesa × 2 repetições = 16 execuções;
+- defesa desligada: sem tempo limite de 1,5 s e sem limite por cliente; permanece
+  apenas o tempo limite de segurança de 12 s;
+- defesa ligada: tempo limite de 1,5 s, 1 conexão lenta por cliente e bloqueio do
+  serviço quando 6 conexões lentas estão ativas.
+
+**Requisição cara:**
+
+- 6 clientes, 1 requisição por segundo por cliente;
+- na campanha histórica, cada requisição usava o perfil `caro` com pausa fixa
+  de 1.200 ms; a versão atual usa 900–1.500 ms, com média de 1.200 ms;
+- duração de 10 s;
+- 4 condições × 2 repetições = 8 execuções;
+- os algoritmos de taxa continuam configurados em 2 req/s.
+
+Esses parâmetros são **configuração do gerador**, não resultados.
+
+### 9.2 Ataque lento — agregado
+
+| Condição | Defesa | n | Sucesso legítimo | Falhas legítimas | Conexões lentas | Expiradas | Rejeitadas | Bloqueios | p95 legítimo |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Sem proteção | Sem | 2 | 15,00% | 8,50 | 24,00 | 0,00 | 0,00 | 8,50 | 180,6 ms |
+| Sem proteção | Com | 2 | 81,80% | 2,00 | 32,00 | 12,00 | 16,00 | 2,00 | 180,6 ms |
+| Balde de fichas | Sem | 2 | 31,85% | 7,50 | 24,00 | 0,00 | 0,00 | 7,50 | 180,7 ms |
+| Balde de fichas | Com | 2 | 81,80% | 2,00 | 32,00 | 12,00 | 16,00 | 2,00 | 180,6 ms |
+| Janela fixa | Sem | 2 | 27,30% | 8,00 | 24,00 | 0,00 | 0,00 | 8,00 | 180,4 ms |
+| Janela fixa | Com | 2 | 90,90% | 1,00 | 32,00 | 12,00 | 16,00 | 1,00 | 180,8 ms |
+| Janela deslizante | Sem | 2 | 23,65% | 8,00 | 24,00 | 0,00 | 0,00 | 8,00 | 180,5 ms |
+| Janela deslizante | Com | 2 | 81,80% | 2,00 | 32,00 | 12,00 | 16,00 | 2,00 | 180,6 ms |
+
+Sem a defesa, a média de sucesso legítimo ficou entre **15,0% e 31,9%**. Com a
+defesa, ficou entre **81,8% e 90,9%**. O número de bloqueios de serviço caiu de
+**7,5–8,5** para **1–2** por execução. As conexões expiradas (12) e rejeitadas
+por cliente (16) aparecem somente com a defesa ativa; o gerador tenta reconectar
+quando o servidor encerra a conexão, por isso o total detectado aumenta de 24
+para 32.
+
+Os três algoritmos de taxa não foram acionados para as conexões lentas, porque
+essas conexões nunca completam os cabeçalhos HTTP. As diferenças entre as
+condições são variação experimental, não uma vantagem de algoritmo.
+
+![Ataque lento: comparação com e sem defesa de conexão](captura-ataque-lento.png)
+
+*Captura da campanha histórica, com 2 repetições por estado.*
+
+### 9.3 Ataque lento — execuções individuais
+
+| # | Rep. | Condição | Defesa | Sucesso legítimo | Falhas legítimas | 503 | Conexões lentas | Expiradas | Rejeitadas | Bloqueios |
+| ---: | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1 | Sem proteção | Com | 81,8% (9/11) | 2 | 2 | 32 | 12 | 16 | 2 |
+| 2 | 1 | Sem proteção | Sem | 20,0% (2/10) | 8 | 8 | 24 | 0 | 0 | 8 |
+| 3 | 1 | Balde de fichas | Sem | 36,4% (4/11) | 7 | 7 | 24 | 0 | 0 | 7 |
+| 4 | 1 | Balde de fichas | Com | 81,8% (9/11) | 2 | 2 | 32 | 12 | 16 | 2 |
+| 5 | 1 | Janela fixa | Com | 100,0% (11/11) | 0 | 0 | 32 | 12 | 16 | 0 |
+| 6 | 1 | Janela fixa | Sem | 27,3% (3/11) | 8 | 8 | 24 | 0 | 0 | 8 |
+| 7 | 1 | Janela deslizante | Sem | 27,3% (3/11) | 8 | 8 | 24 | 0 | 0 | 8 |
+| 8 | 1 | Janela deslizante | Com | 81,8% (9/11) | 2 | 2 | 32 | 12 | 16 | 2 |
+| 9 | 2 | Balde de fichas | Sem | 27,3% (3/11) | 8 | 8 | 24 | 0 | 0 | 8 |
+| 10 | 2 | Balde de fichas | Com | 81,8% (9/11) | 2 | 2 | 32 | 12 | 16 | 2 |
+| 11 | 2 | Janela fixa | Com | 81,8% (9/11) | 2 | 2 | 32 | 12 | 16 | 2 |
+| 12 | 2 | Janela fixa | Sem | 27,3% (3/11) | 8 | 8 | 24 | 0 | 0 | 8 |
+| 13 | 2 | Janela deslizante | Sem | 20,0% (2/10) | 8 | 8 | 24 | 0 | 0 | 8 |
+| 14 | 2 | Janela deslizante | Com | 81,8% (9/11) | 2 | 2 | 32 | 12 | 16 | 2 |
+| 15 | 2 | Sem proteção | Com | 81,8% (9/11) | 2 | 2 | 32 | 12 | 16 | 2 |
+| 16 | 2 | Sem proteção | Sem | 10,0% (1/10) | 9 | 9 | 24 | 0 | 0 | 9 |
+
+### 9.4 Requisição cara — agregado
+
+| Condição | n | Sucesso legítimo | Falhas legítimas | Sucessos caros | 429 | 503 | p95 caro | p95 legítimo |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Sem proteção | 2 | 9,55% | 9,50 | 36,00 | 0,00 | 29,50 | 1200,6 ms | 180,2 ms |
+| Balde de fichas | 2 | 10,00% | 9,00 | 36,00 | 0,00 | 29,00 | 1200,8 ms | 180,3 ms |
+| Janela fixa | 2 | 9,10% | 10,00 | 36,00 | 0,00 | 30,00 | 1200,6 ms | 180,1 ms |
+| Janela deslizante | 2 | 9,55% | 9,50 | 36,00 | 0,00 | 29,50 | 1200,6 ms | 180,3 ms |
+
+Todas as condições ficaram em **9,1%–10,0%** de sucesso legítimo. O p95 das
+requisições caras ficou em **1.200,6–1.200,8 ms**, contra o piso de 180 ms do
+perfil normal. Houve **29–30 falhas 503** por execução e **zero rejeições 429**.
+O ataque não ultrapassou 2 req/s por cliente; portanto, o limitador de taxa não
+tinha motivo para rejeitar as requisições caras.
+
+### 9.5 Requisição cara — execuções individuais
+
+| # | Rep. | Condição | Sucesso legítimo | Sucessos caros | 429 | 503 | p95 caro | p95 legítimo |
+| ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1 | Sem proteção | 10,0% (1/10) | 36 | 0 | 29 | 1200,6 ms | 180,2 ms |
+| 2 | 1 | Balde de fichas | 10,0% (1/10) | 36 | 0 | 29 | 1200,9 ms | 180,2 ms |
+| 3 | 1 | Janela fixa | 9,1% (1/11) | 36 | 0 | 30 | 1200,6 ms | 180,1 ms |
+| 4 | 1 | Janela deslizante | 9,1% (1/11) | 36 | 0 | 30 | 1200,6 ms | 180,6 ms |
+| 5 | 2 | Balde de fichas | 10,0% (1/10) | 36 | 0 | 29 | 1200,6 ms | 180,5 ms |
+| 6 | 2 | Janela fixa | 9,1% (1/11) | 36 | 0 | 30 | 1200,6 ms | 180,1 ms |
+| 7 | 2 | Janela deslizante | 10,0% (1/10) | 36 | 0 | 29 | 1200,6 ms | 180,1 ms |
+| 8 | 2 | Sem proteção | 9,1% (1/11) | 36 | 0 | 30 | 1200,6 ms | 180,2 ms |
+
+### 9.6 Conclusões dos ataques
+
+- O ataque lento **não é visto** pelos limitadores HTTP porque as requisições
+  nunca ficam completas. Os três algoritmos apresentaram resultados semelhantes,
+  como esperado.
+- A defesa de tempo limite + limite de conexões por cliente elevou o sucesso
+  legítimo para cerca de **82%–91%** e reduziu os bloqueios de serviço. Ela não
+  eliminou todas as falhas observadas.
+- O ataque de requisição cara **não gerou 429** e degradou a sonda para
+  **9%–10%**, com p95 de 1,2 s. Limitar a taxa não é suficiente quando o custo
+  por requisição é alto.
+- Para esse segundo caso, seriam necessários tempo limite de processamento, cotas de
+  trabalho, isolamento de conjuntos de processamento ou priorização. Esses mecanismos são trabalhos
+  futuros e não foram implementados para não descaracterizar o ataque.
+- A conclusão não é que um algoritmo de taxa seja inútil: ele resolve o
+  problema para o qual foi projetado. A conclusão é que ele não cobre todas as
+  formas de indisponibilidade.
+
+### 9.7 Limitações dos ataques
+
+- Nesta campanha, cada protocolo tem 2 repetições e 10 s por execução; a amostra
+  é descritiva.
+- O ataque lento usa endereços de loopback distintos; não há botnet real.
+- A defesa por cliente depende do IP de origem observado no soquete.
+- O custo de 1,2 s é uma pausa sintética, não consumo real de CPU ou memória.
+- O painel de monitoramento não é incluído nas vagas de conexão lentas; isso
+  preserva a observabilidade, mas não representa todos os caminhos de produção.
+- A interface é local, sem autenticação e sem persistência.
+
+---
+
+## 10. Como reproduzir
 
 1. Inicie o servidor:
 
@@ -298,16 +456,22 @@ apresentado como solução universal contra DDoS.
 2. Abra `http://127.0.0.1:5000`.
 3. Selecione o cenário **Carga elevada**.
 4. No cartão **Comparação automatizada entre mitigações**, selecione
-   **3 repetições** e clique em **Iniciar comparação**.
-5. Aguarde as 12 execuções (cerca de 3 minutos).
+   **4 repetições** e clique em **Iniciar comparação**.
+5. Aguarde as 16 execuções (cerca de 4 minutos).
 6. Consulte o agregado, o gráfico, as execuções individuais e o painel.
-7. Para conferir os testes:
+7. Para os ataques, escolha **Ataque lento** ou **Requisição cara** no cartão
+   **Conexões lentas e requisições caras** e clique em **Iniciar ataques**. O
+   protocolo usa 4 repetições, com 32 execuções no ataque lento e 16 na
+   requisição cara. O processamento atual é aleatório: 120–240 ms no perfil
+   normal e 900–1.500 ms no perfil caro.
+8. Para conferir os testes:
 
    ```bash
    python -m pytest
    ```
 
-Os dados brutos desta coleta estão em
-[resultados_comparacao.json](resultados_comparacao.json). A interpretação pode
-variar em outra máquina ou em outra janela de execução; os resultados não devem
-ser transplantados como constantes.
+Os dados brutos da comparação de carga estão em
+[resultados_comparacao.json](resultados_comparacao.json), e os dos ataques em
+[resultados_ataques.json](resultados_ataques.json). A interpretação pode variar
+em outra máquina ou em outra janela de execução; os resultados não devem ser
+transplantados como constantes.

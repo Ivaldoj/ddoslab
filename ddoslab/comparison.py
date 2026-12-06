@@ -35,8 +35,10 @@ def build_balanced_order(
     Cada repetição contém todas as condições uma vez. A rotação distribui
     as condições entre as posições iniciais, reduzindo o efeito de ordem.
     """
-    if repetitions < 1:
-        raise ValueError("O número de repetições deve ser positivo.")
+    if repetitions < 4 or repetitions % 4 != 0:
+        raise ValueError(
+            "O número de repetições deve ser múltiplo de quatro (4 ou 8)."
+        )
     order: list[tuple[int, int, Condition]] = []
     sequence = 1
     base = list(conditions)
@@ -418,6 +420,11 @@ class ComparisonRunner:
             "limite_por_janela": self.settings.window_limit,
             "capacidade_servico": self.settings.max_concurrent,
             "processamento_simulado_ms": self.settings.processing_ms,
+            "processamento_jitter_ms": self.settings.processing_jitter_ms,
+            "processamento_min_ms": self.settings.processing_ms
+            - self.settings.processing_jitter_ms,
+            "processamento_max_ms": self.settings.processing_ms
+            + self.settings.processing_jitter_ms,
             "intervalo_entre_execucoes_s": self.settings.comparison_settle_s,
             "metrica_principal": (
                 "Taxa de sucesso da sonda legítima automática, medida por "

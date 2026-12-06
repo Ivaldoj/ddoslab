@@ -20,6 +20,8 @@ def test_painel_e_renderizado_em_portugues(client):
     assert "Janela fixa" in html
     assert "Janela deslizante" in html
     assert "Balde de fichas" in html
+    assert "Conexões lentas e requisições caras" in html
+    assert "Iniciar ataques" in html
     assert "Ivaldo Pureza Freire Júnior" in html
     assert "Diogo Soares Alves Barreto de Carvalho" in html
 
@@ -40,7 +42,11 @@ def test_estado_expoe_metricas_limites_e_seguranca(client):
     assert len(dados["algoritmos"]) == 3
     assert len(dados["condicoes"]) == 4
     assert dados["comparacao_automatica"]["estado"] == "ocioso"
+    assert dados["comparacao_ataques"]["estado"] == "ocioso"
+    assert len(dados["ataques"]) == 2
+    assert dados["conexoes"]["defesa_ativa"] is True
     assert dados["limites"]["limite_por_janela"] == 2
+    assert dados["limites"]["defesa_conexao"]["max_conexoes_servico"] == 6
 
 
 def test_servico_bem_sucedido_registra_metrica(client):
@@ -159,7 +165,7 @@ def test_algoritmo_invalido_e_recusado(client):
 def test_comparacao_valida_entrada_sem_iniciar(client):
     cenario_invalido = client.post(
         "/api/comparacao/iniciar",
-        json={"cenario": "externo", "repeticoes": 3},
+        json={"cenario": "externo", "repeticoes": 4},
     )
     repeticoes_invalidas = client.post(
         "/api/comparacao/iniciar",
@@ -167,7 +173,7 @@ def test_comparacao_valida_entrada_sem_iniciar(client):
     )
     alvo_externo = client.post(
         "/api/comparacao/iniciar",
-        json={"cenario": "moderado", "repeticoes": 3, "alvo": "externo"},
+        json={"cenario": "moderado", "repeticoes": 4, "alvo": "externo"},
     )
 
     assert cenario_invalido.status_code == 400
@@ -177,6 +183,29 @@ def test_comparacao_valida_entrada_sem_iniciar(client):
     assert client.get("/api/estado").get_json()["comparacao_automatica"][
         "estado"
     ] == "ocioso"
+
+
+def test_ataques_validam_entrada_sem_iniciar(client):
+    ataque_invalido = client.post(
+        "/api/ataques/iniciar",
+        json={"ataque": "externo", "repeticoes": 4},
+    )
+    repeticoes_invalidas = client.post(
+        "/api/ataques/iniciar",
+        json={"ataque": "lento", "repeticoes": 9},
+    )
+    alvo_externo = client.post(
+        "/api/ataques/iniciar",
+        json={"ataque": "lento", "repeticoes": 4, "alvo": "externo"},
+    )
+
+    assert ataque_invalido.status_code == 400
+    assert repeticoes_invalidas.status_code == 400
+    assert alvo_externo.status_code == 400
+    assert "alvo externo" in alvo_externo.get_json()["erro"]
+    estado = client.get("/api/estado").get_json()
+    assert estado["comparacao_ataques"]["estado"] == "ocioso"
+    assert estado["experimento"]["estado"] == "ocioso"
 
 
 def test_reiniciar_sem_execucao_limpa_o_estado(client):
@@ -218,8 +247,15 @@ def test_limites_sao_fixos_e_somente_locais():
     assert settings.window_seconds == 1.0
     assert settings.window_limit == 2
     assert settings.rate_limit_burst == 2
-    assert set(settings.comparison_repetitions) == {2, 3}
-    assert settings.public_limits()["max_execucoes_comparacao"] == 12
+    assert set(settings.comparison_repetitions) == {4, 8}
+    assert settings.comparison_default_repetitions == 4
+    assert settings.public_limits()["max_execucoes_comparacao"] == 32
+    assert settings.max_attack_clients == 6
+    assert settings.attack_repetitions == (4,)
+    assert settings.processing_jitter_ms == 60
+    assert settings.expensive_processing_jitter_ms == 300
+    assert settings.slow_max_service_connections == 6
+    assert settings.expensive_processing_ms == 1200
     assert all(
         cenario.planned_requests <= settings.max_planned_requests
         for cenario in settings.scenarios
@@ -229,3 +265,28 @@ def test_limites_sao_fixos_e_somente_locais():
 def test_configuracao_recusa_capacidade_incompativel_com_a_janela():
     with pytest.raises(ValueError):
         Settings(rate_limit_burst=1)
+
+
+def test_configuracao_exige_repeticoes_multiplas_de_quatro():
+    with pytest.raises(ValueError):
+        Settings(
+            comparison_repetitions=(3, 4),
+            comparison_default_repetitions=4,
+            max_comparison_repetitions=4,
+        )
+    with pytest.raises(ValueError):
+        Settings(
+            attack_repetitions=(2,),
+            attack_default_repetitions=2,
+        )
+    with pytest.raises(ValueError):
+        Settings(processing_jitter_ms=180)
+    with pytest.raises(ValueError):
+        Settings(expensive_processing_jitter_ms=1200)
+    with pytest.raises(ValueError):
+        Settings(
+            processing_ms=180,
+            processing_jitter_ms=60,
+            expensive_processing_ms=220,
+            expensive_processing_jitter_ms=10,
+        )

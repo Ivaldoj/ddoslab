@@ -1086,12 +1086,33 @@ tbody tr:hover td {
 }
 
 .cartao-auto-controle,
+.cartao-ataque-controle,
+.cartao-ataque-resultados,
 .cartao-auto-resultados {
   padding: 22px;
 }
 
 .cartao-auto-controle {
   background: var(--cartao);
+}
+
+.grade-ataque-controle {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.6fr);
+  gap: 24px;
+  align-items: start;
+}
+
+#tabela-ataques-container table {
+  min-width: 1050px;
+}
+
+#tabela-ataques-individuais-container table {
+  min-width: 980px;
+}
+
+.cartao-ataque-resultados .tabela-rolagem {
+  max-height: none;
 }
 
 .grade-auto-controle {
@@ -1338,7 +1359,9 @@ tbody tr:hover td {
 .cartao-clientes,
   .cartao-comparacao,
   .cartao-auto-controle,
-  .cartao-auto-resultados {
+  .cartao-auto-resultados,
+  .cartao-ataque-controle,
+  .cartao-ataque-resultados {
       padding: 17px;
     }
 
@@ -1386,6 +1409,12 @@ tbody tr:hover td {
       flex-direction: column;
       gap: 3px;
     }
+}
+
+@media (max-width: 900px) {
+  .grade-ataque-controle {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

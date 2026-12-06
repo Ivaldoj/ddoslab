@@ -6,9 +6,11 @@ import logging
 
 from flask import Flask, jsonify, render_template, request
 
+from .attack import AttackRunner
 from .capacity import ServiceCapacity
 from .comparison import ComparisonRunner
 from .config import Settings
+from .connection_guard import ConnectionGuard
 from .experiment import ExperimentManager
 from .metrics import MetricsStore
 from .rate_limit import RateLimiterRegistry
@@ -36,17 +38,28 @@ def create_app(settings: Settings | None = None, testing: bool = False) -> Flask
     capacity = ServiceCapacity(
         max_concurrent=settings.max_concurrent,
         processing_ms=settings.processing_ms,
+        jitter_ms=settings.processing_jitter_ms,
     )
-    experiment = ExperimentManager(settings, metrics, limiter, capacity)
+    connection_guard = ConnectionGuard(settings)
+    experiment = ExperimentManager(
+        settings,
+        metrics,
+        limiter,
+        capacity,
+        connection_guard,
+    )
     comparison = ComparisonRunner(settings, experiment)
+    attacks = AttackRunner(settings, experiment)
 
     app.extensions["ddoslab"] = {
         "settings": settings,
         "metrics": metrics,
         "rate_limit": limiter,
         "capacity": capacity,
+        "connection_guard": connection_guard,
         "experiment": experiment,
         "comparison": comparison,
+        "attacks": attacks,
     }
 
     app.register_blueprint(bp)

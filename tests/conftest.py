@@ -15,6 +15,7 @@ def configuracoes_rapidas() -> Settings:
     return dataclasses.replace(
         Settings(),
         processing_ms=25,
+        processing_jitter_ms=0,
         client_timeout_s=2.0,
         legit_probe_interval_s=0.2,
     )

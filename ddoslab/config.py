@@ -60,6 +60,51 @@ class MitigationAlgorithm:
 
 
 @dataclass(frozen=True)
+class AttackScenario:
+    """Cenário fixo de ataque de recurso no laboratório local."""
+
+    key: str
+    label: str
+    description: str
+    kind: str
+    clients: int
+    duration_s: int
+    slow_connections_per_client: int = 0
+    slow_hold_s: float = 0.0
+    slow_header_interval_s: float = 0.0
+    rate_per_client: int = 0
+    processing_ms: int = 0
+    processing_jitter_ms: int = 0
+
+    @property
+    def planned_work(self) -> int:
+        """Trabalho máximo planejado, apenas como configuração do gerador."""
+        if self.kind == "lento":
+            waves = max(1, int(self.duration_s / max(0.1, self.slow_hold_s)))
+            return self.clients * self.slow_connections_per_client * waves
+        return self.clients * self.rate_per_client * self.duration_s
+
+    def as_dict(self) -> dict[str, object]:
+        return {
+            "chave": self.key,
+            "rotulo": self.label,
+            "descricao": self.description,
+            "tipo": self.kind,
+            "clientes": self.clients,
+            "duracao_s": self.duration_s,
+            "conexoes_por_cliente": self.slow_connections_per_client,
+            "retencao_s": self.slow_hold_s,
+            "intervalo_cabecalhos_s": self.slow_header_interval_s,
+            "taxa_por_cliente": self.rate_per_client,
+            "processamento_ms": self.processing_ms,
+            "processamento_jitter_ms": self.processing_jitter_ms,
+            "processamento_min_ms": max(0, self.processing_ms - self.processing_jitter_ms),
+            "processamento_max_ms": self.processing_ms + self.processing_jitter_ms,
+            "volume_planejado": self.planned_work,
+        }
+
+
+@dataclass(frozen=True)
 class Condition:
     """Condição comparável: linha de base ou uma mitigação."""
 
@@ -197,6 +242,39 @@ CONDITIONS: tuple[Condition, ...] = (
 )
 
 
+ATTACK_SCENARIOS: tuple[AttackScenario, ...] = (
+    AttackScenario(
+        key="lento",
+        label="Ataque lento",
+        description=(
+            "Poucos clientes abrem conexões e enviam cabeçalhos parciais aos "
+            "poucos, mantendo conexões ocupadas por alguns segundos."
+        ),
+        kind="lento",
+        clients=4,
+        duration_s=10,
+        slow_connections_per_client=2,
+        slow_hold_s=3.0,
+        slow_header_interval_s=0.5,
+    ),
+    AttackScenario(
+        key="caro",
+        label="Requisição cara",
+        description=(
+            "Poucos clientes enviam requisições em taxa baixa, mas cada "
+            "requisição ocupa uma vaga de processamento por cerca de 1,2 s, "
+            "com variação aleatória."
+        ),
+        kind="caro",
+        clients=6,
+        duration_s=10,
+        rate_per_client=1,
+        processing_ms=1200,
+        processing_jitter_ms=300,
+    ),
+)
+
+
 @dataclass(frozen=True)
 class Settings:
     """Parâmetros fixos do laboratório.
@@ -211,6 +289,7 @@ class Settings:
     service_path: str = "/api/servico"
     max_concurrent: int = 4
     processing_ms: int = 180
+    processing_jitter_ms: int = 60
     rate_limit_per_second: float = 2.0
     rate_limit_burst: int = 2
     window_seconds: float = 1.0
@@ -220,13 +299,28 @@ class Settings:
     max_rate_per_client: int = 10
     max_duration_s: int = 20
     max_planned_requests: int = 1600
-    comparison_repetitions: tuple[int, ...] = (2, 3)
-    comparison_default_repetitions: int = 3
-    max_comparison_repetitions: int = 3
+    comparison_repetitions: tuple[int, ...] = (4, 8)
+    comparison_default_repetitions: int = 4
+    max_comparison_repetitions: int = 8
     comparison_settle_s: float = 0.4
+    attack_settle_s: float = 0.5
+    attack_repetitions: tuple[int, ...] = (4,)
+    attack_default_repetitions: int = 4
+    slow_detection_threshold_s: float = 0.15
+    slow_header_timeout_s: float = 1.5
+    slow_safety_timeout_s: float = 12.0
+    slow_max_connections_per_client: int = 1
+    slow_max_service_connections: int = 6
+    slow_max_total_connections: int = 24
+    slow_pause_between_waves_s: float = 0.4
+    expensive_processing_ms: int = 1200
+    expensive_processing_jitter_ms: int = 300
+    max_attack_clients: int = 6
+    max_attack_duration_s: int = 12
     scenarios: tuple[Scenario, ...] = SCENARIOS
     algorithms: tuple[MitigationAlgorithm, ...] = ALGORITHMS
     conditions: tuple[Condition, ...] = CONDITIONS
+    attack_scenarios: tuple[AttackScenario, ...] = ATTACK_SCENARIOS
 
     def __post_init__(self) -> None:
         if self.host != "127.0.0.1":
@@ -235,6 +329,10 @@ class Settings:
             raise ValueError("O limite de concorrência deve ser positivo.")
         if self.processing_ms < 1:
             raise ValueError("O processamento simulado deve ser positivo.")
+        if self.processing_jitter_ms < 0 or self.processing_jitter_ms >= self.processing_ms:
+            raise ValueError(
+                "A variação do processamento deve ser não negativa e menor que a média."
+            )
         if self.rate_limit_per_second <= 0:
             raise ValueError("A taxa do limitador deve ser positiva.")
         if self.rate_limit_burst < 1:
@@ -251,17 +349,99 @@ class Settings:
             raise ValueError("É necessário definir ao menos um algoritmo.")
         if not self.comparison_repetitions:
             raise ValueError("É necessário permitir ao menos uma repetição.")
-        if self.max_comparison_repetitions < 2:
-            raise ValueError("O protocolo deve permitir repetições.")
+        if self.max_comparison_repetitions < 4:
+            raise ValueError("O protocolo deve permitir ao menos quatro repetições.")
+        if self.max_comparison_repetitions % 4 != 0:
+            raise ValueError("O limite de repetições deve ser múltiplo de quatro.")
         if any(
-            repetition < 2 or repetition > self.max_comparison_repetitions
+            repetition < 4
+            or repetition > self.max_comparison_repetitions
+            or repetition % 4 != 0
             for repetition in self.comparison_repetitions
         ):
-            raise ValueError("Repetição fora do limite do protocolo.")
+            raise ValueError(
+                "As repetições devem ser múltiplas de quatro e respeitar o limite."
+            )
         if self.comparison_default_repetitions not in self.comparison_repetitions:
             raise ValueError("A repetição padrão deve estar entre as permitidas.")
         if self.comparison_settle_s < 0:
             raise ValueError("O intervalo entre execuções não pode ser negativo.")
+        if not self.attack_scenarios:
+            raise ValueError("É necessário definir ao menos um ataque.")
+        if not self.attack_repetitions:
+            raise ValueError("O protocolo de ataque deve ter repetições.")
+        if any(
+            repetition < 4 or repetition % 4 != 0
+            for repetition in self.attack_repetitions
+        ):
+            raise ValueError("As repetições de ataque devem ser múltiplas de quatro.")
+        if self.attack_default_repetitions not in self.attack_repetitions:
+            raise ValueError("Repetição padrão de ataque inválida.")
+        if self.slow_detection_threshold_s <= 0:
+            raise ValueError("O limiar de conexão lenta deve ser positivo.")
+        if self.slow_header_timeout_s <= self.slow_detection_threshold_s:
+            raise ValueError("O tempo limite de cabeçalhos deve superar o limiar lento.")
+        if self.slow_safety_timeout_s < self.slow_header_timeout_s:
+            raise ValueError("O tempo limite de segurança não pode ser menor.")
+        if self.slow_max_connections_per_client < 1:
+            raise ValueError("O limite de conexões por cliente deve ser positivo.")
+        if self.slow_max_service_connections < 1:
+            raise ValueError("O limite de conexões do serviço deve ser positivo.")
+        if self.slow_max_total_connections < self.slow_max_service_connections:
+            raise ValueError("O limite total de conexões deve ser maior.")
+        if self.expensive_processing_ms <= self.processing_ms:
+            raise ValueError("O custo da requisição cara deve superar o normal.")
+        if (
+            self.expensive_processing_jitter_ms < 0
+            or self.expensive_processing_jitter_ms >= self.expensive_processing_ms
+        ):
+            raise ValueError(
+                "A variação da requisição cara deve ser menor que a média."
+            )
+        if (
+            self.expensive_processing_ms
+            - self.expensive_processing_jitter_ms
+            <= self.processing_ms + self.processing_jitter_ms
+        ):
+            raise ValueError(
+                "O perfil caro deve permanecer mais lento que o perfil normal."
+            )
+        if self.expensive_processing_ms > 1500:
+            raise ValueError("O custo da requisição cara excede o limite.")
+        if (
+            self.expensive_processing_ms + self.expensive_processing_jitter_ms
+            > 1500
+        ):
+            raise ValueError("O custo máximo da requisição cara excede o limite.")
+        for attack in self.attack_scenarios:
+            if attack.kind not in {"lento", "caro"}:
+                raise ValueError("Tipo de ataque desconhecido.")
+            if attack.clients < 1 or attack.clients > self.max_attack_clients:
+                raise ValueError("Ataque com clientes fora do limite.")
+            if (
+                attack.duration_s < 1
+                or attack.duration_s > self.max_attack_duration_s
+            ):
+                raise ValueError("Ataque com duração fora do limite.")
+            if attack.kind == "lento":
+                if attack.slow_connections_per_client not in {1, 2}:
+                    raise ValueError("Conexões por cliente fora do limite.")
+                if not 0.5 <= attack.slow_hold_s <= 5.0:
+                    raise ValueError("Retenção do ataque lento fora do limite.")
+                if not 0.1 <= attack.slow_header_interval_s <= 2.0:
+                    raise ValueError("Intervalo de cabeçalhos fora do limite.")
+                if attack.planned_work > 40:
+                    raise ValueError("Volume planejado do ataque lento excede o limite.")
+            else:
+                if attack.rate_per_client < 1 or attack.rate_per_client > 2:
+                    raise ValueError("Taxa do ataque caro fora do limite.")
+                if attack.processing_ms != self.expensive_processing_ms:
+                    raise ValueError("Custo do ataque caro inconsistente.")
+                if (
+                    attack.processing_jitter_ms
+                    != self.expensive_processing_jitter_ms
+                ):
+                    raise ValueError("Variação do ataque caro inconsistente.")
         for scenario in self.scenarios:
             if scenario.clients < 1 or scenario.clients > self.max_clients:
                 raise ValueError("Cenário com quantidade de clientes fora do limite.")
@@ -308,6 +488,12 @@ class Settings:
                 return condition
         return None
 
+    def attack_scenario(self, key: str) -> AttackScenario | None:
+        for attack in self.attack_scenarios:
+            if attack.key == key:
+                return attack
+        return None
+
     def comparison_estimated_seconds(
         self, scenario: Scenario, repetitions: int
     ) -> float:
@@ -324,6 +510,9 @@ class Settings:
             "endereco_local": f"{self.host}:{self.port}",
             "concorrencia_maxima": self.max_concurrent,
             "processamento_simulado_ms": self.processing_ms,
+            "processamento_jitter_ms": self.processing_jitter_ms,
+            "processamento_min_ms": self.processing_ms - self.processing_jitter_ms,
+            "processamento_max_ms": self.processing_ms + self.processing_jitter_ms,
             "limite_por_cliente_s": self.rate_limit_per_second,
             "rajada_por_cliente": self.rate_limit_burst,
             "janela_s": self.window_seconds,
@@ -336,7 +525,22 @@ class Settings:
             "repeticoes_permitidas": list(self.comparison_repetitions),
             "repeticoes_padrao": self.comparison_default_repetitions,
             "max_repeticoes": self.max_comparison_repetitions,
+            "multiplo_repeticoes": 4,
             "max_execucoes_comparacao": len(self.conditions)
             * self.max_comparison_repetitions,
             "condicoes_comparacao": len(self.conditions),
+            "defesa_conexao": {
+                "timeout_cabecalhos_s": self.slow_header_timeout_s,
+                "timeout_seguranca_s": self.slow_safety_timeout_s,
+                "max_por_cliente": self.slow_max_connections_per_client,
+                "max_conexoes_servico": self.slow_max_service_connections,
+                "max_conexoes_lentas": self.slow_max_total_connections,
+            },
+            "requisicao_cara_ms": self.expensive_processing_ms,
+            "requisicao_cara_jitter_ms": self.expensive_processing_jitter_ms,
+            "requisicao_cara_min_ms": self.expensive_processing_ms
+            - self.expensive_processing_jitter_ms,
+            "requisicao_cara_max_ms": self.expensive_processing_ms
+            + self.expensive_processing_jitter_ms,
+            "repeticoes_ataque": list(self.attack_repetitions),
         }

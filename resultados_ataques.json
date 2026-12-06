@@ -1,0 +1,4494 @@
+{
+  "gerado_em": "2026-12-06T19:08:53-03:00",
+  "descricao": "Resultados reais dos protocolos de ataque lento e requisição cara.",
+  "ataque_lento": {
+    "agregados": [
+      {
+        "chave": "sem_protecao-sem",
+        "condicao": {
+          "algoritmo": null,
+          "chave": "sem_protecao",
+          "cor": "neutro",
+          "descricao": "Referência sem limitador por cliente.",
+          "rotulo": "Sem proteção"
+        },
+        "defesa_conexao": false,
+        "execucoes": 2,
+        "metricas": {
+          "conexoes_lentas_ativas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_detectadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 24.0,
+            "media": 24.0,
+            "minimo": 24.0
+          },
+          "conexoes_lentas_expiradas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_rejeitadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "falhas_503": {
+            "amostras": 2,
+            "amplitude": 1.0,
+            "desvio_padrao": 0.71,
+            "maximo": 9.0,
+            "media": 8.5,
+            "minimo": 8.0
+          },
+          "falhas_caras": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "falhas_legitimas": {
+            "amostras": 2,
+            "amplitude": 1.0,
+            "desvio_padrao": 0.71,
+            "maximo": 9.0,
+            "media": 8.5,
+            "minimo": 8.0
+          },
+          "p95_legitimo_ms": {
+            "amostras": 2,
+            "amplitude": 0.1,
+            "desvio_padrao": 0.07,
+            "maximo": 180.6,
+            "media": 180.55,
+            "minimo": 180.5
+          },
+          "p95_virtual_ms": {
+            "amostras": 0,
+            "amplitude": null,
+            "desvio_padrao": null,
+            "maximo": null,
+            "media": null,
+            "minimo": null
+          },
+          "rejeitados_429": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "requisicoes_servico_bloqueadas": {
+            "amostras": 2,
+            "amplitude": 1.0,
+            "desvio_padrao": 0.71,
+            "maximo": 9.0,
+            "media": 8.5,
+            "minimo": 8.0
+          },
+          "sucessos_caros": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "sucessos_legitimos": {
+            "amostras": 2,
+            "amplitude": 1.0,
+            "desvio_padrao": 0.71,
+            "maximo": 2.0,
+            "media": 1.5,
+            "minimo": 1.0
+          },
+          "sucessos_total": {
+            "amostras": 2,
+            "amplitude": 1.0,
+            "desvio_padrao": 0.71,
+            "maximo": 2.0,
+            "media": 1.5,
+            "minimo": 1.0
+          },
+          "taxa_sucesso_legitimo": {
+            "amostras": 2,
+            "amplitude": 10.0,
+            "desvio_padrao": 7.07,
+            "maximo": 20.0,
+            "media": 15.0,
+            "minimo": 10.0
+          }
+        },
+        "rotulo": "Sem proteção · sem defesa"
+      },
+      {
+        "chave": "sem_protecao-defesa",
+        "condicao": {
+          "algoritmo": null,
+          "chave": "sem_protecao",
+          "cor": "neutro",
+          "descricao": "Referência sem limitador por cliente.",
+          "rotulo": "Sem proteção"
+        },
+        "defesa_conexao": true,
+        "execucoes": 2,
+        "metricas": {
+          "conexoes_lentas_ativas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_detectadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 32.0,
+            "media": 32.0,
+            "minimo": 32.0
+          },
+          "conexoes_lentas_expiradas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 12.0,
+            "media": 12.0,
+            "minimo": 12.0
+          },
+          "conexoes_lentas_rejeitadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 16.0,
+            "media": 16.0,
+            "minimo": 16.0
+          },
+          "falhas_503": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 2.0,
+            "media": 2.0,
+            "minimo": 2.0
+          },
+          "falhas_caras": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "falhas_legitimas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 2.0,
+            "media": 2.0,
+            "minimo": 2.0
+          },
+          "p95_legitimo_ms": {
+            "amostras": 2,
+            "amplitude": 0.1,
+            "desvio_padrao": 0.07,
+            "maximo": 180.6,
+            "media": 180.55,
+            "minimo": 180.5
+          },
+          "p95_virtual_ms": {
+            "amostras": 0,
+            "amplitude": null,
+            "desvio_padrao": null,
+            "maximo": null,
+            "media": null,
+            "minimo": null
+          },
+          "rejeitados_429": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "requisicoes_servico_bloqueadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 2.0,
+            "media": 2.0,
+            "minimo": 2.0
+          },
+          "sucessos_caros": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "sucessos_legitimos": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 9.0,
+            "media": 9.0,
+            "minimo": 9.0
+          },
+          "sucessos_total": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 9.0,
+            "media": 9.0,
+            "minimo": 9.0
+          },
+          "taxa_sucesso_legitimo": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 81.8,
+            "media": 81.8,
+            "minimo": 81.8
+          }
+        },
+        "rotulo": "Sem proteção · com defesa"
+      },
+      {
+        "chave": "token_bucket-sem",
+        "condicao": {
+          "algoritmo": "token_bucket",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "rotulo": "Balde de fichas"
+        },
+        "defesa_conexao": false,
+        "execucoes": 2,
+        "metricas": {
+          "conexoes_lentas_ativas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_detectadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 24.0,
+            "media": 24.0,
+            "minimo": 24.0
+          },
+          "conexoes_lentas_expiradas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_rejeitadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "falhas_503": {
+            "amostras": 2,
+            "amplitude": 1.0,
+            "desvio_padrao": 0.71,
+            "maximo": 8.0,
+            "media": 7.5,
+            "minimo": 7.0
+          },
+          "falhas_caras": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "falhas_legitimas": {
+            "amostras": 2,
+            "amplitude": 1.0,
+            "desvio_padrao": 0.71,
+            "maximo": 8.0,
+            "media": 7.5,
+            "minimo": 7.0
+          },
+          "p95_legitimo_ms": {
+            "amostras": 2,
+            "amplitude": 0.1,
+            "desvio_padrao": 0.07,
+            "maximo": 180.7,
+            "media": 180.65,
+            "minimo": 180.6
+          },
+          "p95_virtual_ms": {
+            "amostras": 0,
+            "amplitude": null,
+            "desvio_padrao": null,
+            "maximo": null,
+            "media": null,
+            "minimo": null
+          },
+          "rejeitados_429": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "requisicoes_servico_bloqueadas": {
+            "amostras": 2,
+            "amplitude": 1.0,
+            "desvio_padrao": 0.71,
+            "maximo": 8.0,
+            "media": 7.5,
+            "minimo": 7.0
+          },
+          "sucessos_caros": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "sucessos_legitimos": {
+            "amostras": 2,
+            "amplitude": 1.0,
+            "desvio_padrao": 0.71,
+            "maximo": 4.0,
+            "media": 3.5,
+            "minimo": 3.0
+          },
+          "sucessos_total": {
+            "amostras": 2,
+            "amplitude": 1.0,
+            "desvio_padrao": 0.71,
+            "maximo": 4.0,
+            "media": 3.5,
+            "minimo": 3.0
+          },
+          "taxa_sucesso_legitimo": {
+            "amostras": 2,
+            "amplitude": 9.1,
+            "desvio_padrao": 6.43,
+            "maximo": 36.4,
+            "media": 31.85,
+            "minimo": 27.3
+          }
+        },
+        "rotulo": "Balde de fichas · sem defesa"
+      },
+      {
+        "chave": "token_bucket-defesa",
+        "condicao": {
+          "algoritmo": "token_bucket",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "rotulo": "Balde de fichas"
+        },
+        "defesa_conexao": true,
+        "execucoes": 2,
+        "metricas": {
+          "conexoes_lentas_ativas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_detectadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 32.0,
+            "media": 32.0,
+            "minimo": 32.0
+          },
+          "conexoes_lentas_expiradas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 12.0,
+            "media": 12.0,
+            "minimo": 12.0
+          },
+          "conexoes_lentas_rejeitadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 16.0,
+            "media": 16.0,
+            "minimo": 16.0
+          },
+          "falhas_503": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 2.0,
+            "media": 2.0,
+            "minimo": 2.0
+          },
+          "falhas_caras": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "falhas_legitimas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 2.0,
+            "media": 2.0,
+            "minimo": 2.0
+          },
+          "p95_legitimo_ms": {
+            "amostras": 2,
+            "amplitude": 0.1,
+            "desvio_padrao": 0.07,
+            "maximo": 180.6,
+            "media": 180.55,
+            "minimo": 180.5
+          },
+          "p95_virtual_ms": {
+            "amostras": 0,
+            "amplitude": null,
+            "desvio_padrao": null,
+            "maximo": null,
+            "media": null,
+            "minimo": null
+          },
+          "rejeitados_429": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "requisicoes_servico_bloqueadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 2.0,
+            "media": 2.0,
+            "minimo": 2.0
+          },
+          "sucessos_caros": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "sucessos_legitimos": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 9.0,
+            "media": 9.0,
+            "minimo": 9.0
+          },
+          "sucessos_total": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 9.0,
+            "media": 9.0,
+            "minimo": 9.0
+          },
+          "taxa_sucesso_legitimo": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 81.8,
+            "media": 81.8,
+            "minimo": 81.8
+          }
+        },
+        "rotulo": "Balde de fichas · com defesa"
+      },
+      {
+        "chave": "fixed_window-sem",
+        "condicao": {
+          "algoritmo": "fixed_window",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "rotulo": "Janela fixa"
+        },
+        "defesa_conexao": false,
+        "execucoes": 2,
+        "metricas": {
+          "conexoes_lentas_ativas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_detectadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 24.0,
+            "media": 24.0,
+            "minimo": 24.0
+          },
+          "conexoes_lentas_expiradas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_rejeitadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "falhas_503": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 8.0,
+            "media": 8.0,
+            "minimo": 8.0
+          },
+          "falhas_caras": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "falhas_legitimas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 8.0,
+            "media": 8.0,
+            "minimo": 8.0
+          },
+          "p95_legitimo_ms": {
+            "amostras": 2,
+            "amplitude": 0.3,
+            "desvio_padrao": 0.21,
+            "maximo": 180.6,
+            "media": 180.45,
+            "minimo": 180.3
+          },
+          "p95_virtual_ms": {
+            "amostras": 0,
+            "amplitude": null,
+            "desvio_padrao": null,
+            "maximo": null,
+            "media": null,
+            "minimo": null
+          },
+          "rejeitados_429": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "requisicoes_servico_bloqueadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 8.0,
+            "media": 8.0,
+            "minimo": 8.0
+          },
+          "sucessos_caros": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "sucessos_legitimos": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 3.0,
+            "media": 3.0,
+            "minimo": 3.0
+          },
+          "sucessos_total": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 3.0,
+            "media": 3.0,
+            "minimo": 3.0
+          },
+          "taxa_sucesso_legitimo": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 27.3,
+            "media": 27.3,
+            "minimo": 27.3
+          }
+        },
+        "rotulo": "Janela fixa · sem defesa"
+      },
+      {
+        "chave": "fixed_window-defesa",
+        "condicao": {
+          "algoritmo": "fixed_window",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "rotulo": "Janela fixa"
+        },
+        "defesa_conexao": true,
+        "execucoes": 2,
+        "metricas": {
+          "conexoes_lentas_ativas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_detectadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 32.0,
+            "media": 32.0,
+            "minimo": 32.0
+          },
+          "conexoes_lentas_expiradas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 12.0,
+            "media": 12.0,
+            "minimo": 12.0
+          },
+          "conexoes_lentas_rejeitadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 16.0,
+            "media": 16.0,
+            "minimo": 16.0
+          },
+          "falhas_503": {
+            "amostras": 2,
+            "amplitude": 2.0,
+            "desvio_padrao": 1.41,
+            "maximo": 2.0,
+            "media": 1.0,
+            "minimo": 0.0
+          },
+          "falhas_caras": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "falhas_legitimas": {
+            "amostras": 2,
+            "amplitude": 2.0,
+            "desvio_padrao": 1.41,
+            "maximo": 2.0,
+            "media": 1.0,
+            "minimo": 0.0
+          },
+          "p95_legitimo_ms": {
+            "amostras": 2,
+            "amplitude": 0.3,
+            "desvio_padrao": 0.21,
+            "maximo": 180.9,
+            "media": 180.75,
+            "minimo": 180.6
+          },
+          "p95_virtual_ms": {
+            "amostras": 0,
+            "amplitude": null,
+            "desvio_padrao": null,
+            "maximo": null,
+            "media": null,
+            "minimo": null
+          },
+          "rejeitados_429": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "requisicoes_servico_bloqueadas": {
+            "amostras": 2,
+            "amplitude": 2.0,
+            "desvio_padrao": 1.41,
+            "maximo": 2.0,
+            "media": 1.0,
+            "minimo": 0.0
+          },
+          "sucessos_caros": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "sucessos_legitimos": {
+            "amostras": 2,
+            "amplitude": 2.0,
+            "desvio_padrao": 1.41,
+            "maximo": 11.0,
+            "media": 10.0,
+            "minimo": 9.0
+          },
+          "sucessos_total": {
+            "amostras": 2,
+            "amplitude": 2.0,
+            "desvio_padrao": 1.41,
+            "maximo": 11.0,
+            "media": 10.0,
+            "minimo": 9.0
+          },
+          "taxa_sucesso_legitimo": {
+            "amostras": 2,
+            "amplitude": 18.2,
+            "desvio_padrao": 12.87,
+            "maximo": 100.0,
+            "media": 90.9,
+            "minimo": 81.8
+          }
+        },
+        "rotulo": "Janela fixa · com defesa"
+      },
+      {
+        "chave": "sliding_window-sem",
+        "condicao": {
+          "algoritmo": "sliding_window",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "rotulo": "Janela deslizante"
+        },
+        "defesa_conexao": false,
+        "execucoes": 2,
+        "metricas": {
+          "conexoes_lentas_ativas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_detectadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 24.0,
+            "media": 24.0,
+            "minimo": 24.0
+          },
+          "conexoes_lentas_expiradas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_rejeitadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "falhas_503": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 8.0,
+            "media": 8.0,
+            "minimo": 8.0
+          },
+          "falhas_caras": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "falhas_legitimas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 8.0,
+            "media": 8.0,
+            "minimo": 8.0
+          },
+          "p95_legitimo_ms": {
+            "amostras": 2,
+            "amplitude": 0.2,
+            "desvio_padrao": 0.14,
+            "maximo": 180.6,
+            "media": 180.5,
+            "minimo": 180.4
+          },
+          "p95_virtual_ms": {
+            "amostras": 0,
+            "amplitude": null,
+            "desvio_padrao": null,
+            "maximo": null,
+            "media": null,
+            "minimo": null
+          },
+          "rejeitados_429": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "requisicoes_servico_bloqueadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 8.0,
+            "media": 8.0,
+            "minimo": 8.0
+          },
+          "sucessos_caros": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "sucessos_legitimos": {
+            "amostras": 2,
+            "amplitude": 1.0,
+            "desvio_padrao": 0.71,
+            "maximo": 3.0,
+            "media": 2.5,
+            "minimo": 2.0
+          },
+          "sucessos_total": {
+            "amostras": 2,
+            "amplitude": 1.0,
+            "desvio_padrao": 0.71,
+            "maximo": 3.0,
+            "media": 2.5,
+            "minimo": 2.0
+          },
+          "taxa_sucesso_legitimo": {
+            "amostras": 2,
+            "amplitude": 7.3,
+            "desvio_padrao": 5.16,
+            "maximo": 27.3,
+            "media": 23.65,
+            "minimo": 20.0
+          }
+        },
+        "rotulo": "Janela deslizante · sem defesa"
+      },
+      {
+        "chave": "sliding_window-defesa",
+        "condicao": {
+          "algoritmo": "sliding_window",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "rotulo": "Janela deslizante"
+        },
+        "defesa_conexao": true,
+        "execucoes": 2,
+        "metricas": {
+          "conexoes_lentas_ativas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_detectadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 32.0,
+            "media": 32.0,
+            "minimo": 32.0
+          },
+          "conexoes_lentas_expiradas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 12.0,
+            "media": 12.0,
+            "minimo": 12.0
+          },
+          "conexoes_lentas_rejeitadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 16.0,
+            "media": 16.0,
+            "minimo": 16.0
+          },
+          "falhas_503": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 2.0,
+            "media": 2.0,
+            "minimo": 2.0
+          },
+          "falhas_caras": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "falhas_legitimas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 2.0,
+            "media": 2.0,
+            "minimo": 2.0
+          },
+          "p95_legitimo_ms": {
+            "amostras": 2,
+            "amplitude": 0.1,
+            "desvio_padrao": 0.07,
+            "maximo": 180.6,
+            "media": 180.55,
+            "minimo": 180.5
+          },
+          "p95_virtual_ms": {
+            "amostras": 0,
+            "amplitude": null,
+            "desvio_padrao": null,
+            "maximo": null,
+            "media": null,
+            "minimo": null
+          },
+          "rejeitados_429": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "requisicoes_servico_bloqueadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 2.0,
+            "media": 2.0,
+            "minimo": 2.0
+          },
+          "sucessos_caros": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "sucessos_legitimos": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 9.0,
+            "media": 9.0,
+            "minimo": 9.0
+          },
+          "sucessos_total": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 9.0,
+            "media": 9.0,
+            "minimo": 9.0
+          },
+          "taxa_sucesso_legitimo": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 81.8,
+            "media": 81.8,
+            "minimo": 81.8
+          }
+        },
+        "rotulo": "Janela deslizante · com defesa"
+      }
+    ],
+    "ataque": {
+      "chave": "lento",
+      "clientes": 4,
+      "conexoes_por_cliente": 2,
+      "descricao": "Poucos clientes abrem conexões e enviam cabeçalhos parciais aos poucos, mantendo conexões ocupadas por alguns segundos.",
+      "duracao_s": 10,
+      "intervalo_cabecalhos_s": 0.5,
+      "processamento_ms": 0,
+      "retencao_s": 3.0,
+      "rotulo": "Ataque lento",
+      "taxa_por_cliente": 0,
+      "tipo": "lento",
+      "volume_planejado": 24
+    },
+    "concluidas": 16,
+    "erro": null,
+    "estado": "finalizado",
+    "estimativa_s": 167.5,
+    "execucao_atual": null,
+    "finalizado_em": "2026-12-06T19:06:59-03:00",
+    "iniciado_em": "2026-12-06T19:04:08-03:00",
+    "mensagem": "Protocolo de ataques de recurso concluído.",
+    "ordem_planejada": [
+      {
+        "condicao": {
+          "algoritmo": null,
+          "chave": "sem_protecao",
+          "cor": "neutro",
+          "descricao": "Referência sem limitador por cliente.",
+          "rotulo": "Sem proteção"
+        },
+        "defesa_conexao": true,
+        "repeticao": 1,
+        "sequencia": 1
+      },
+      {
+        "condicao": {
+          "algoritmo": null,
+          "chave": "sem_protecao",
+          "cor": "neutro",
+          "descricao": "Referência sem limitador por cliente.",
+          "rotulo": "Sem proteção"
+        },
+        "defesa_conexao": false,
+        "repeticao": 1,
+        "sequencia": 2
+      },
+      {
+        "condicao": {
+          "algoritmo": "token_bucket",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "rotulo": "Balde de fichas"
+        },
+        "defesa_conexao": false,
+        "repeticao": 1,
+        "sequencia": 3
+      },
+      {
+        "condicao": {
+          "algoritmo": "token_bucket",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "rotulo": "Balde de fichas"
+        },
+        "defesa_conexao": true,
+        "repeticao": 1,
+        "sequencia": 4
+      },
+      {
+        "condicao": {
+          "algoritmo": "fixed_window",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "rotulo": "Janela fixa"
+        },
+        "defesa_conexao": true,
+        "repeticao": 1,
+        "sequencia": 5
+      },
+      {
+        "condicao": {
+          "algoritmo": "fixed_window",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "rotulo": "Janela fixa"
+        },
+        "defesa_conexao": false,
+        "repeticao": 1,
+        "sequencia": 6
+      },
+      {
+        "condicao": {
+          "algoritmo": "sliding_window",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "rotulo": "Janela deslizante"
+        },
+        "defesa_conexao": false,
+        "repeticao": 1,
+        "sequencia": 7
+      },
+      {
+        "condicao": {
+          "algoritmo": "sliding_window",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "rotulo": "Janela deslizante"
+        },
+        "defesa_conexao": true,
+        "repeticao": 1,
+        "sequencia": 8
+      },
+      {
+        "condicao": {
+          "algoritmo": "token_bucket",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "rotulo": "Balde de fichas"
+        },
+        "defesa_conexao": false,
+        "repeticao": 2,
+        "sequencia": 9
+      },
+      {
+        "condicao": {
+          "algoritmo": "token_bucket",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "rotulo": "Balde de fichas"
+        },
+        "defesa_conexao": true,
+        "repeticao": 2,
+        "sequencia": 10
+      },
+      {
+        "condicao": {
+          "algoritmo": "fixed_window",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "rotulo": "Janela fixa"
+        },
+        "defesa_conexao": true,
+        "repeticao": 2,
+        "sequencia": 11
+      },
+      {
+        "condicao": {
+          "algoritmo": "fixed_window",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "rotulo": "Janela fixa"
+        },
+        "defesa_conexao": false,
+        "repeticao": 2,
+        "sequencia": 12
+      },
+      {
+        "condicao": {
+          "algoritmo": "sliding_window",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "rotulo": "Janela deslizante"
+        },
+        "defesa_conexao": false,
+        "repeticao": 2,
+        "sequencia": 13
+      },
+      {
+        "condicao": {
+          "algoritmo": "sliding_window",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "rotulo": "Janela deslizante"
+        },
+        "defesa_conexao": true,
+        "repeticao": 2,
+        "sequencia": 14
+      },
+      {
+        "condicao": {
+          "algoritmo": null,
+          "chave": "sem_protecao",
+          "cor": "neutro",
+          "descricao": "Referência sem limitador por cliente.",
+          "rotulo": "Sem proteção"
+        },
+        "defesa_conexao": true,
+        "repeticao": 2,
+        "sequencia": 15
+      },
+      {
+        "condicao": {
+          "algoritmo": null,
+          "chave": "sem_protecao",
+          "cor": "neutro",
+          "descricao": "Referência sem limitador por cliente.",
+          "rotulo": "Sem proteção"
+        },
+        "defesa_conexao": false,
+        "repeticao": 2,
+        "sequencia": 16
+      }
+    ],
+    "progresso": 100.0,
+    "protocolo": {
+      "ataque": {
+        "chave": "lento",
+        "clientes": 4,
+        "conexoes_por_cliente": 2,
+        "descricao": "Poucos clientes abrem conexões e enviam cabeçalhos parciais aos poucos, mantendo conexões ocupadas por alguns segundos.",
+        "duracao_s": 10,
+        "intervalo_cabecalhos_s": 0.5,
+        "processamento_ms": 0,
+        "retencao_s": 3.0,
+        "rotulo": "Ataque lento",
+        "taxa_por_cliente": 0,
+        "tipo": "lento",
+        "volume_planejado": 24
+      },
+      "condicoes": [
+        {
+          "algoritmo": null,
+          "chave": "sem_protecao",
+          "cor": "neutro",
+          "descricao": "Referência sem limitador por cliente.",
+          "rotulo": "Sem proteção"
+        },
+        {
+          "algoritmo": "token_bucket",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "rotulo": "Balde de fichas"
+        },
+        {
+          "algoritmo": "fixed_window",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "rotulo": "Janela fixa"
+        },
+        {
+          "algoritmo": "sliding_window",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "rotulo": "Janela deslizante"
+        }
+      ],
+      "defesa_conexao": {
+        "max_conexoes_servico": 6,
+        "max_por_cliente": 1,
+        "timeout_cabecalhos_s": 1.5,
+        "timeout_seguranca_s": 12.0
+      },
+      "descricao": "As quatro condições de limitação são executadas com o mesmo gerador de ataque. No ataque lento, cada condição é repetida com a defesa de conexão desligada e ligada.",
+      "intervalo_entre_execucoes_s": 0.5,
+      "janela_s": 1.0,
+      "limite_por_janela": 2,
+      "metrica_principal": "Sucesso da sonda legítima automática e bloqueios causados por conexões lentas.",
+      "repeticoes": 2,
+      "requisicao_cara_ms": 1200,
+      "taxa_nominal_req_s": 2.0,
+      "total_execucoes": 16
+    },
+    "repeticoes": 2,
+    "resultados_individuais": [
+      {
+        "algoritmo": null,
+        "ataque": {
+          "chave": "lento",
+          "clientes": 4,
+          "conexoes_por_cliente": 2,
+          "descricao": "Poucos clientes abrem conexões e enviam cabeçalhos parciais aos poucos, mantendo conexões ocupadas por alguns segundos.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.5,
+          "processamento_ms": 0,
+          "retencao_s": 3.0,
+          "rotulo": "Ataque lento",
+          "taxa_por_cliente": 0,
+          "tipo": "lento",
+          "volume_planejado": 24
+        },
+        "condicao": {
+          "algoritmo": null,
+          "chave": "sem_protecao",
+          "cor": "neutro",
+          "descricao": "Referência sem limitador por cliente.",
+          "rotulo": "Sem proteção"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 32,
+          "conexoes_lentas_expiradas": 12,
+          "conexoes_lentas_rejeitadas": 16,
+          "defesa_ativa": true,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": 1,
+          "requisicoes_servico_bloqueadas": 2,
+          "timeout_cabecalhos_s": 1.5,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": true,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:04:18-03:00",
+        "id_execucao": "398c9f9a",
+        "iniciado_em": "2026-12-06T19:04:08-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 2,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 2,
+          "latencia_media_ms": 180.4,
+          "latencia_p50_ms": 180.4,
+          "latencia_p95_ms": 180.6,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 9,
+          "taxa_falha": 18.2,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 81.8,
+          "total": 11
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": false,
+        "repeticao": 1,
+        "sequencia": 1,
+        "total": {
+          "falha_capacidade": 2,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 2,
+          "latencia_media_ms": 180.4,
+          "latencia_p50_ms": 180.4,
+          "latencia_p95_ms": 180.6,
+          "rejeitado": 0,
+          "sucesso": 9,
+          "taxa_falha": 18.2,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 81.8,
+          "total": 11
+        },
+        "virtual": {
+          "falha_capacidade": 0,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 0,
+          "latencia_media_ms": null,
+          "latencia_p50_ms": null,
+          "latencia_p95_ms": null,
+          "rejeitado": 0,
+          "sucesso": 0,
+          "taxa_falha": 0.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 0.0,
+          "total": 0
+        }
+      },
+      {
+        "algoritmo": null,
+        "ataque": {
+          "chave": "lento",
+          "clientes": 4,
+          "conexoes_por_cliente": 2,
+          "descricao": "Poucos clientes abrem conexões e enviam cabeçalhos parciais aos poucos, mantendo conexões ocupadas por alguns segundos.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.5,
+          "processamento_ms": 0,
+          "retencao_s": 3.0,
+          "rotulo": "Ataque lento",
+          "taxa_por_cliente": 0,
+          "tipo": "lento",
+          "volume_planejado": 24
+        },
+        "condicao": {
+          "algoritmo": null,
+          "chave": "sem_protecao",
+          "cor": "neutro",
+          "descricao": "Referência sem limitador por cliente.",
+          "rotulo": "Sem proteção"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 24,
+          "conexoes_lentas_expiradas": 0,
+          "conexoes_lentas_rejeitadas": 0,
+          "defesa_ativa": false,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": null,
+          "requisicoes_servico_bloqueadas": 8,
+          "timeout_cabecalhos_s": 12.0,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": false,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:04:29-03:00",
+        "id_execucao": "c09d1b8d",
+        "iniciado_em": "2026-12-06T19:04:19-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 8,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 8,
+          "latencia_media_ms": 180.4,
+          "latencia_p50_ms": 180.3,
+          "latencia_p95_ms": 180.5,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 2,
+          "taxa_falha": 80.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 20.0,
+          "total": 10
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": false,
+        "repeticao": 1,
+        "sequencia": 2,
+        "total": {
+          "falha_capacidade": 8,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 8,
+          "latencia_media_ms": 180.4,
+          "latencia_p50_ms": 180.3,
+          "latencia_p95_ms": 180.5,
+          "rejeitado": 0,
+          "sucesso": 2,
+          "taxa_falha": 80.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 20.0,
+          "total": 10
+        },
+        "virtual": {
+          "falha_capacidade": 0,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 0,
+          "latencia_media_ms": null,
+          "latencia_p50_ms": null,
+          "latencia_p95_ms": null,
+          "rejeitado": 0,
+          "sucesso": 0,
+          "taxa_falha": 0.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 0.0,
+          "total": 0
+        }
+      },
+      {
+        "algoritmo": {
+          "aplicabilidade": "APIs e serviços que precisam de limite contínuo com rajadas curtas.",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "limitacao": "Permite uma pequena rajada inicial e depende de um relógio monotônico para repor as fichas.",
+          "rotulo": "Balde de fichas",
+          "rotulo_curto": "Balde de fichas",
+          "vantagem": "Suaviza a taxa ao longo do tempo e tem memória O(1) por cliente."
+        },
+        "ataque": {
+          "chave": "lento",
+          "clientes": 4,
+          "conexoes_por_cliente": 2,
+          "descricao": "Poucos clientes abrem conexões e enviam cabeçalhos parciais aos poucos, mantendo conexões ocupadas por alguns segundos.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.5,
+          "processamento_ms": 0,
+          "retencao_s": 3.0,
+          "rotulo": "Ataque lento",
+          "taxa_por_cliente": 0,
+          "tipo": "lento",
+          "volume_planejado": 24
+        },
+        "condicao": {
+          "algoritmo": "token_bucket",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "rotulo": "Balde de fichas"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 24,
+          "conexoes_lentas_expiradas": 0,
+          "conexoes_lentas_rejeitadas": 0,
+          "defesa_ativa": false,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": null,
+          "requisicoes_servico_bloqueadas": 7,
+          "timeout_cabecalhos_s": 12.0,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": false,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:04:39-03:00",
+        "id_execucao": "a17a08bf",
+        "iniciado_em": "2026-12-06T19:04:29-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 7,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 7,
+          "latencia_media_ms": 180.4,
+          "latencia_p50_ms": 180.4,
+          "latencia_p95_ms": 180.7,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 4,
+          "taxa_falha": 63.6,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 36.4,
+          "total": 11
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": true,
+        "repeticao": 1,
+        "sequencia": 3,
+        "total": {
+          "falha_capacidade": 7,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 7,
+          "latencia_media_ms": 180.4,
+          "latencia_p50_ms": 180.4,
+          "latencia_p95_ms": 180.7,
+          "rejeitado": 0,
+          "sucesso": 4,
+          "taxa_falha": 63.6,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 36.4,
+          "total": 11
+        },
+        "virtual": {
+          "falha_capacidade": 0,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 0,
+          "latencia_media_ms": null,
+          "latencia_p50_ms": null,
+          "latencia_p95_ms": null,
+          "rejeitado": 0,
+          "sucesso": 0,
+          "taxa_falha": 0.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 0.0,
+          "total": 0
+        }
+      },
+      {
+        "algoritmo": {
+          "aplicabilidade": "APIs e serviços que precisam de limite contínuo com rajadas curtas.",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "limitacao": "Permite uma pequena rajada inicial e depende de um relógio monotônico para repor as fichas.",
+          "rotulo": "Balde de fichas",
+          "rotulo_curto": "Balde de fichas",
+          "vantagem": "Suaviza a taxa ao longo do tempo e tem memória O(1) por cliente."
+        },
+        "ataque": {
+          "chave": "lento",
+          "clientes": 4,
+          "conexoes_por_cliente": 2,
+          "descricao": "Poucos clientes abrem conexões e enviam cabeçalhos parciais aos poucos, mantendo conexões ocupadas por alguns segundos.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.5,
+          "processamento_ms": 0,
+          "retencao_s": 3.0,
+          "rotulo": "Ataque lento",
+          "taxa_por_cliente": 0,
+          "tipo": "lento",
+          "volume_planejado": 24
+        },
+        "condicao": {
+          "algoritmo": "token_bucket",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "rotulo": "Balde de fichas"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 32,
+          "conexoes_lentas_expiradas": 12,
+          "conexoes_lentas_rejeitadas": 16,
+          "defesa_ativa": true,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": 1,
+          "requisicoes_servico_bloqueadas": 2,
+          "timeout_cabecalhos_s": 1.5,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": true,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:04:50-03:00",
+        "id_execucao": "4296ec92",
+        "iniciado_em": "2026-12-06T19:04:40-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 2,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 2,
+          "latencia_media_ms": 180.3,
+          "latencia_p50_ms": 180.3,
+          "latencia_p95_ms": 180.6,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 9,
+          "taxa_falha": 18.2,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 81.8,
+          "total": 11
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": true,
+        "repeticao": 1,
+        "sequencia": 4,
+        "total": {
+          "falha_capacidade": 2,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 2,
+          "latencia_media_ms": 180.3,
+          "latencia_p50_ms": 180.3,
+          "latencia_p95_ms": 180.6,
+          "rejeitado": 0,
+          "sucesso": 9,
+          "taxa_falha": 18.2,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 81.8,
+          "total": 11
+        },
+        "virtual": {
+          "falha_capacidade": 0,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 0,
+          "latencia_media_ms": null,
+          "latencia_p50_ms": null,
+          "latencia_p95_ms": null,
+          "rejeitado": 0,
+          "sucesso": 0,
+          "taxa_falha": 0.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 0.0,
+          "total": 0
+        }
+      },
+      {
+        "algoritmo": {
+          "aplicabilidade": "Proteções simples e cotas administrativas de baixo custo.",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "limitacao": "Pode aceitar rajadas na fronteira entre duas janelas, quando o contador zera.",
+          "rotulo": "Janela fixa",
+          "rotulo_curto": "Janela fixa",
+          "vantagem": "Implementação simples, previsível e com estado O(1) por cliente."
+        },
+        "ataque": {
+          "chave": "lento",
+          "clientes": 4,
+          "conexoes_por_cliente": 2,
+          "descricao": "Poucos clientes abrem conexões e enviam cabeçalhos parciais aos poucos, mantendo conexões ocupadas por alguns segundos.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.5,
+          "processamento_ms": 0,
+          "retencao_s": 3.0,
+          "rotulo": "Ataque lento",
+          "taxa_por_cliente": 0,
+          "tipo": "lento",
+          "volume_planejado": 24
+        },
+        "condicao": {
+          "algoritmo": "fixed_window",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "rotulo": "Janela fixa"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 32,
+          "conexoes_lentas_expiradas": 12,
+          "conexoes_lentas_rejeitadas": 16,
+          "defesa_ativa": true,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": 1,
+          "requisicoes_servico_bloqueadas": 0,
+          "timeout_cabecalhos_s": 1.5,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": true,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:05:01-03:00",
+        "id_execucao": "9ff5e318",
+        "iniciado_em": "2026-12-06T19:04:51-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 0,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 0,
+          "latencia_media_ms": 180.4,
+          "latencia_p50_ms": 180.5,
+          "latencia_p95_ms": 180.9,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 11,
+          "taxa_falha": 0.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 100.0,
+          "total": 11
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": true,
+        "repeticao": 1,
+        "sequencia": 5,
+        "total": {
+          "falha_capacidade": 0,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 0,
+          "latencia_media_ms": 180.4,
+          "latencia_p50_ms": 180.5,
+          "latencia_p95_ms": 180.9,
+          "rejeitado": 0,
+          "sucesso": 11,
+          "taxa_falha": 0.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 100.0,
+          "total": 11
+        },
+        "virtual": {
+          "falha_capacidade": 0,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 0,
+          "latencia_media_ms": null,
+          "latencia_p50_ms": null,
+          "latencia_p95_ms": null,
+          "rejeitado": 0,
+          "sucesso": 0,
+          "taxa_falha": 0.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 0.0,
+          "total": 0
+        }
+      },
+      {
+        "algoritmo": {
+          "aplicabilidade": "Proteções simples e cotas administrativas de baixo custo.",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "limitacao": "Pode aceitar rajadas na fronteira entre duas janelas, quando o contador zera.",
+          "rotulo": "Janela fixa",
+          "rotulo_curto": "Janela fixa",
+          "vantagem": "Implementação simples, previsível e com estado O(1) por cliente."
+        },
+        "ataque": {
+          "chave": "lento",
+          "clientes": 4,
+          "conexoes_por_cliente": 2,
+          "descricao": "Poucos clientes abrem conexões e enviam cabeçalhos parciais aos poucos, mantendo conexões ocupadas por alguns segundos.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.5,
+          "processamento_ms": 0,
+          "retencao_s": 3.0,
+          "rotulo": "Ataque lento",
+          "taxa_por_cliente": 0,
+          "tipo": "lento",
+          "volume_planejado": 24
+        },
+        "condicao": {
+          "algoritmo": "fixed_window",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "rotulo": "Janela fixa"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 24,
+          "conexoes_lentas_expiradas": 0,
+          "conexoes_lentas_rejeitadas": 0,
+          "defesa_ativa": false,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": null,
+          "requisicoes_servico_bloqueadas": 8,
+          "timeout_cabecalhos_s": 12.0,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": false,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:05:11-03:00",
+        "id_execucao": "85a79733",
+        "iniciado_em": "2026-12-06T19:05:01-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 8,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 8,
+          "latencia_media_ms": 180.2,
+          "latencia_p50_ms": 180.2,
+          "latencia_p95_ms": 180.3,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 3,
+          "taxa_falha": 72.7,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 27.3,
+          "total": 11
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": true,
+        "repeticao": 1,
+        "sequencia": 6,
+        "total": {
+          "falha_capacidade": 8,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 8,
+          "latencia_media_ms": 180.2,
+          "latencia_p50_ms": 180.2,
+          "latencia_p95_ms": 180.3,
+          "rejeitado": 0,
+          "sucesso": 3,
+          "taxa_falha": 72.7,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 27.3,
+          "total": 11
+        },
+        "virtual": {
+          "falha_capacidade": 0,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 0,
+          "latencia_media_ms": null,
+          "latencia_p50_ms": null,
+          "latencia_p95_ms": null,
+          "rejeitado": 0,
+          "sucesso": 0,
+          "taxa_falha": 0.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 0.0,
+          "total": 0
+        }
+      },
+      {
+        "algoritmo": {
+          "aplicabilidade": "APIs sensíveis a rajadas e cenários em que a precisão temporal importa mais que o custo de memória.",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "limitacao": "Precisa armazenar os instantes recentes por cliente; o custo de memória cresce com o limite da janela.",
+          "rotulo": "Janela deslizante",
+          "rotulo_curto": "Janela deslizante",
+          "vantagem": "Evita a rajada de fronteira da janela fixa e mantém a taxa observada mais próxima do limite em qualquer instante."
+        },
+        "ataque": {
+          "chave": "lento",
+          "clientes": 4,
+          "conexoes_por_cliente": 2,
+          "descricao": "Poucos clientes abrem conexões e enviam cabeçalhos parciais aos poucos, mantendo conexões ocupadas por alguns segundos.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.5,
+          "processamento_ms": 0,
+          "retencao_s": 3.0,
+          "rotulo": "Ataque lento",
+          "taxa_por_cliente": 0,
+          "tipo": "lento",
+          "volume_planejado": 24
+        },
+        "condicao": {
+          "algoritmo": "sliding_window",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "rotulo": "Janela deslizante"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 24,
+          "conexoes_lentas_expiradas": 0,
+          "conexoes_lentas_rejeitadas": 0,
+          "defesa_ativa": false,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": null,
+          "requisicoes_servico_bloqueadas": 8,
+          "timeout_cabecalhos_s": 12.0,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": false,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:05:22-03:00",
+        "id_execucao": "fc140f3d",
+        "iniciado_em": "2026-12-06T19:05:12-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 8,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 8,
+          "latencia_media_ms": 180.2,
+          "latencia_p50_ms": 180.1,
+          "latencia_p95_ms": 180.4,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 3,
+          "taxa_falha": 72.7,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 27.3,
+          "total": 11
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": true,
+        "repeticao": 1,
+        "sequencia": 7,
+        "total": {
+          "falha_capacidade": 8,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 8,
+          "latencia_media_ms": 180.2,
+          "latencia_p50_ms": 180.1,
+          "latencia_p95_ms": 180.4,
+          "rejeitado": 0,
+          "sucesso": 3,
+          "taxa_falha": 72.7,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 27.3,
+          "total": 11
+        },
+        "virtual": {
+          "falha_capacidade": 0,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 0,
+          "latencia_media_ms": null,
+          "latencia_p50_ms": null,
+          "latencia_p95_ms": null,
+          "rejeitado": 0,
+          "sucesso": 0,
+          "taxa_falha": 0.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 0.0,
+          "total": 0
+        }
+      },
+      {
+        "algoritmo": {
+          "aplicabilidade": "APIs sensíveis a rajadas e cenários em que a precisão temporal importa mais que o custo de memória.",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "limitacao": "Precisa armazenar os instantes recentes por cliente; o custo de memória cresce com o limite da janela.",
+          "rotulo": "Janela deslizante",
+          "rotulo_curto": "Janela deslizante",
+          "vantagem": "Evita a rajada de fronteira da janela fixa e mantém a taxa observada mais próxima do limite em qualquer instante."
+        },
+        "ataque": {
+          "chave": "lento",
+          "clientes": 4,
+          "conexoes_por_cliente": 2,
+          "descricao": "Poucos clientes abrem conexões e enviam cabeçalhos parciais aos poucos, mantendo conexões ocupadas por alguns segundos.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.5,
+          "processamento_ms": 0,
+          "retencao_s": 3.0,
+          "rotulo": "Ataque lento",
+          "taxa_por_cliente": 0,
+          "tipo": "lento",
+          "volume_planejado": 24
+        },
+        "condicao": {
+          "algoritmo": "sliding_window",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "rotulo": "Janela deslizante"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 32,
+          "conexoes_lentas_expiradas": 12,
+          "conexoes_lentas_rejeitadas": 16,
+          "defesa_ativa": true,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": 1,
+          "requisicoes_servico_bloqueadas": 2,
+          "timeout_cabecalhos_s": 1.5,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": true,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:05:33-03:00",
+        "id_execucao": "2d6d805a",
+        "iniciado_em": "2026-12-06T19:05:23-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 2,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 2,
+          "latencia_media_ms": 180.4,
+          "latencia_p50_ms": 180.5,
+          "latencia_p95_ms": 180.5,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 9,
+          "taxa_falha": 18.2,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 81.8,
+          "total": 11
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": true,
+        "repeticao": 1,
+        "sequencia": 8,
+        "total": {
+          "falha_capacidade": 2,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 2,
+          "latencia_media_ms": 180.4,
+          "latencia_p50_ms": 180.5,
+          "latencia_p95_ms": 180.5,
+          "rejeitado": 0,
+          "sucesso": 9,
+          "taxa_falha": 18.2,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 81.8,
+          "total": 11
+        },
+        "virtual": {
+          "falha_capacidade": 0,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 0,
+          "latencia_media_ms": null,
+          "latencia_p50_ms": null,
+          "latencia_p95_ms": null,
+          "rejeitado": 0,
+          "sucesso": 0,
+          "taxa_falha": 0.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 0.0,
+          "total": 0
+        }
+      },
+      {
+        "algoritmo": {
+          "aplicabilidade": "APIs e serviços que precisam de limite contínuo com rajadas curtas.",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "limitacao": "Permite uma pequena rajada inicial e depende de um relógio monotônico para repor as fichas.",
+          "rotulo": "Balde de fichas",
+          "rotulo_curto": "Balde de fichas",
+          "vantagem": "Suaviza a taxa ao longo do tempo e tem memória O(1) por cliente."
+        },
+        "ataque": {
+          "chave": "lento",
+          "clientes": 4,
+          "conexoes_por_cliente": 2,
+          "descricao": "Poucos clientes abrem conexões e enviam cabeçalhos parciais aos poucos, mantendo conexões ocupadas por alguns segundos.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.5,
+          "processamento_ms": 0,
+          "retencao_s": 3.0,
+          "rotulo": "Ataque lento",
+          "taxa_por_cliente": 0,
+          "tipo": "lento",
+          "volume_planejado": 24
+        },
+        "condicao": {
+          "algoritmo": "token_bucket",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "rotulo": "Balde de fichas"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 24,
+          "conexoes_lentas_expiradas": 0,
+          "conexoes_lentas_rejeitadas": 0,
+          "defesa_ativa": false,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": null,
+          "requisicoes_servico_bloqueadas": 8,
+          "timeout_cabecalhos_s": 12.0,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": false,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:05:44-03:00",
+        "id_execucao": "cee3bdd5",
+        "iniciado_em": "2026-12-06T19:05:33-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 8,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 8,
+          "latencia_media_ms": 180.4,
+          "latencia_p50_ms": 180.3,
+          "latencia_p95_ms": 180.6,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 3,
+          "taxa_falha": 72.7,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 27.3,
+          "total": 11
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": true,
+        "repeticao": 2,
+        "sequencia": 9,
+        "total": {
+          "falha_capacidade": 8,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 8,
+          "latencia_media_ms": 180.4,
+          "latencia_p50_ms": 180.3,
+          "latencia_p95_ms": 180.6,
+          "rejeitado": 0,
+          "sucesso": 3,
+          "taxa_falha": 72.7,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 27.3,
+          "total": 11
+        },
+        "virtual": {
+          "falha_capacidade": 0,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 0,
+          "latencia_media_ms": null,
+          "latencia_p50_ms": null,
+          "latencia_p95_ms": null,
+          "rejeitado": 0,
+          "sucesso": 0,
+          "taxa_falha": 0.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 0.0,
+          "total": 0
+        }
+      },
+      {
+        "algoritmo": {
+          "aplicabilidade": "APIs e serviços que precisam de limite contínuo com rajadas curtas.",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "limitacao": "Permite uma pequena rajada inicial e depende de um relógio monotônico para repor as fichas.",
+          "rotulo": "Balde de fichas",
+          "rotulo_curto": "Balde de fichas",
+          "vantagem": "Suaviza a taxa ao longo do tempo e tem memória O(1) por cliente."
+        },
+        "ataque": {
+          "chave": "lento",
+          "clientes": 4,
+          "conexoes_por_cliente": 2,
+          "descricao": "Poucos clientes abrem conexões e enviam cabeçalhos parciais aos poucos, mantendo conexões ocupadas por alguns segundos.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.5,
+          "processamento_ms": 0,
+          "retencao_s": 3.0,
+          "rotulo": "Ataque lento",
+          "taxa_por_cliente": 0,
+          "tipo": "lento",
+          "volume_planejado": 24
+        },
+        "condicao": {
+          "algoritmo": "token_bucket",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "rotulo": "Balde de fichas"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 32,
+          "conexoes_lentas_expiradas": 12,
+          "conexoes_lentas_rejeitadas": 16,
+          "defesa_ativa": true,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": 1,
+          "requisicoes_servico_bloqueadas": 2,
+          "timeout_cabecalhos_s": 1.5,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": true,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:05:54-03:00",
+        "id_execucao": "2c19e58d",
+        "iniciado_em": "2026-12-06T19:05:44-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 2,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 2,
+          "latencia_media_ms": 180.3,
+          "latencia_p50_ms": 180.4,
+          "latencia_p95_ms": 180.5,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 9,
+          "taxa_falha": 18.2,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 81.8,
+          "total": 11
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": true,
+        "repeticao": 2,
+        "sequencia": 10,
+        "total": {
+          "falha_capacidade": 2,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 2,
+          "latencia_media_ms": 180.3,
+          "latencia_p50_ms": 180.4,
+          "latencia_p95_ms": 180.5,
+          "rejeitado": 0,
+          "sucesso": 9,
+          "taxa_falha": 18.2,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 81.8,
+          "total": 11
+        },
+        "virtual": {
+          "falha_capacidade": 0,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 0,
+          "latencia_media_ms": null,
+          "latencia_p50_ms": null,
+          "latencia_p95_ms": null,
+          "rejeitado": 0,
+          "sucesso": 0,
+          "taxa_falha": 0.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 0.0,
+          "total": 0
+        }
+      },
+      {
+        "algoritmo": {
+          "aplicabilidade": "Proteções simples e cotas administrativas de baixo custo.",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "limitacao": "Pode aceitar rajadas na fronteira entre duas janelas, quando o contador zera.",
+          "rotulo": "Janela fixa",
+          "rotulo_curto": "Janela fixa",
+          "vantagem": "Implementação simples, previsível e com estado O(1) por cliente."
+        },
+        "ataque": {
+          "chave": "lento",
+          "clientes": 4,
+          "conexoes_por_cliente": 2,
+          "descricao": "Poucos clientes abrem conexões e enviam cabeçalhos parciais aos poucos, mantendo conexões ocupadas por alguns segundos.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.5,
+          "processamento_ms": 0,
+          "retencao_s": 3.0,
+          "rotulo": "Ataque lento",
+          "taxa_por_cliente": 0,
+          "tipo": "lento",
+          "volume_planejado": 24
+        },
+        "condicao": {
+          "algoritmo": "fixed_window",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "rotulo": "Janela fixa"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 32,
+          "conexoes_lentas_expiradas": 12,
+          "conexoes_lentas_rejeitadas": 16,
+          "defesa_ativa": true,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": 1,
+          "requisicoes_servico_bloqueadas": 2,
+          "timeout_cabecalhos_s": 1.5,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": true,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:06:05-03:00",
+        "id_execucao": "1d34e38d",
+        "iniciado_em": "2026-12-06T19:05:55-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 2,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 2,
+          "latencia_media_ms": 180.4,
+          "latencia_p50_ms": 180.5,
+          "latencia_p95_ms": 180.6,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 9,
+          "taxa_falha": 18.2,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 81.8,
+          "total": 11
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": true,
+        "repeticao": 2,
+        "sequencia": 11,
+        "total": {
+          "falha_capacidade": 2,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 2,
+          "latencia_media_ms": 180.4,
+          "latencia_p50_ms": 180.5,
+          "latencia_p95_ms": 180.6,
+          "rejeitado": 0,
+          "sucesso": 9,
+          "taxa_falha": 18.2,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 81.8,
+          "total": 11
+        },
+        "virtual": {
+          "falha_capacidade": 0,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 0,
+          "latencia_media_ms": null,
+          "latencia_p50_ms": null,
+          "latencia_p95_ms": null,
+          "rejeitado": 0,
+          "sucesso": 0,
+          "taxa_falha": 0.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 0.0,
+          "total": 0
+        }
+      },
+      {
+        "algoritmo": {
+          "aplicabilidade": "Proteções simples e cotas administrativas de baixo custo.",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "limitacao": "Pode aceitar rajadas na fronteira entre duas janelas, quando o contador zera.",
+          "rotulo": "Janela fixa",
+          "rotulo_curto": "Janela fixa",
+          "vantagem": "Implementação simples, previsível e com estado O(1) por cliente."
+        },
+        "ataque": {
+          "chave": "lento",
+          "clientes": 4,
+          "conexoes_por_cliente": 2,
+          "descricao": "Poucos clientes abrem conexões e enviam cabeçalhos parciais aos poucos, mantendo conexões ocupadas por alguns segundos.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.5,
+          "processamento_ms": 0,
+          "retencao_s": 3.0,
+          "rotulo": "Ataque lento",
+          "taxa_por_cliente": 0,
+          "tipo": "lento",
+          "volume_planejado": 24
+        },
+        "condicao": {
+          "algoritmo": "fixed_window",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "rotulo": "Janela fixa"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 24,
+          "conexoes_lentas_expiradas": 0,
+          "conexoes_lentas_rejeitadas": 0,
+          "defesa_ativa": false,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": null,
+          "requisicoes_servico_bloqueadas": 8,
+          "timeout_cabecalhos_s": 12.0,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": false,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:06:16-03:00",
+        "id_execucao": "9f85eab4",
+        "iniciado_em": "2026-12-06T19:06:06-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 8,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 8,
+          "latencia_media_ms": 180.5,
+          "latencia_p50_ms": 180.4,
+          "latencia_p95_ms": 180.6,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 3,
+          "taxa_falha": 72.7,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 27.3,
+          "total": 11
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": true,
+        "repeticao": 2,
+        "sequencia": 12,
+        "total": {
+          "falha_capacidade": 8,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 8,
+          "latencia_media_ms": 180.5,
+          "latencia_p50_ms": 180.4,
+          "latencia_p95_ms": 180.6,
+          "rejeitado": 0,
+          "sucesso": 3,
+          "taxa_falha": 72.7,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 27.3,
+          "total": 11
+        },
+        "virtual": {
+          "falha_capacidade": 0,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 0,
+          "latencia_media_ms": null,
+          "latencia_p50_ms": null,
+          "latencia_p95_ms": null,
+          "rejeitado": 0,
+          "sucesso": 0,
+          "taxa_falha": 0.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 0.0,
+          "total": 0
+        }
+      },
+      {
+        "algoritmo": {
+          "aplicabilidade": "APIs sensíveis a rajadas e cenários em que a precisão temporal importa mais que o custo de memória.",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "limitacao": "Precisa armazenar os instantes recentes por cliente; o custo de memória cresce com o limite da janela.",
+          "rotulo": "Janela deslizante",
+          "rotulo_curto": "Janela deslizante",
+          "vantagem": "Evita a rajada de fronteira da janela fixa e mantém a taxa observada mais próxima do limite em qualquer instante."
+        },
+        "ataque": {
+          "chave": "lento",
+          "clientes": 4,
+          "conexoes_por_cliente": 2,
+          "descricao": "Poucos clientes abrem conexões e enviam cabeçalhos parciais aos poucos, mantendo conexões ocupadas por alguns segundos.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.5,
+          "processamento_ms": 0,
+          "retencao_s": 3.0,
+          "rotulo": "Ataque lento",
+          "taxa_por_cliente": 0,
+          "tipo": "lento",
+          "volume_planejado": 24
+        },
+        "condicao": {
+          "algoritmo": "sliding_window",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "rotulo": "Janela deslizante"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 24,
+          "conexoes_lentas_expiradas": 0,
+          "conexoes_lentas_rejeitadas": 0,
+          "defesa_ativa": false,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": null,
+          "requisicoes_servico_bloqueadas": 8,
+          "timeout_cabecalhos_s": 12.0,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": false,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:06:26-03:00",
+        "id_execucao": "48ce29c1",
+        "iniciado_em": "2026-12-06T19:06:16-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 8,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 8,
+          "latencia_media_ms": 180.4,
+          "latencia_p50_ms": 180.2,
+          "latencia_p95_ms": 180.6,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 2,
+          "taxa_falha": 80.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 20.0,
+          "total": 10
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": true,
+        "repeticao": 2,
+        "sequencia": 13,
+        "total": {
+          "falha_capacidade": 8,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 8,
+          "latencia_media_ms": 180.4,
+          "latencia_p50_ms": 180.2,
+          "latencia_p95_ms": 180.6,
+          "rejeitado": 0,
+          "sucesso": 2,
+          "taxa_falha": 80.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 20.0,
+          "total": 10
+        },
+        "virtual": {
+          "falha_capacidade": 0,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 0,
+          "latencia_media_ms": null,
+          "latencia_p50_ms": null,
+          "latencia_p95_ms": null,
+          "rejeitado": 0,
+          "sucesso": 0,
+          "taxa_falha": 0.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 0.0,
+          "total": 0
+        }
+      },
+      {
+        "algoritmo": {
+          "aplicabilidade": "APIs sensíveis a rajadas e cenários em que a precisão temporal importa mais que o custo de memória.",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "limitacao": "Precisa armazenar os instantes recentes por cliente; o custo de memória cresce com o limite da janela.",
+          "rotulo": "Janela deslizante",
+          "rotulo_curto": "Janela deslizante",
+          "vantagem": "Evita a rajada de fronteira da janela fixa e mantém a taxa observada mais próxima do limite em qualquer instante."
+        },
+        "ataque": {
+          "chave": "lento",
+          "clientes": 4,
+          "conexoes_por_cliente": 2,
+          "descricao": "Poucos clientes abrem conexões e enviam cabeçalhos parciais aos poucos, mantendo conexões ocupadas por alguns segundos.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.5,
+          "processamento_ms": 0,
+          "retencao_s": 3.0,
+          "rotulo": "Ataque lento",
+          "taxa_por_cliente": 0,
+          "tipo": "lento",
+          "volume_planejado": 24
+        },
+        "condicao": {
+          "algoritmo": "sliding_window",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "rotulo": "Janela deslizante"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 32,
+          "conexoes_lentas_expiradas": 12,
+          "conexoes_lentas_rejeitadas": 16,
+          "defesa_ativa": true,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": 1,
+          "requisicoes_servico_bloqueadas": 2,
+          "timeout_cabecalhos_s": 1.5,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": true,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:06:37-03:00",
+        "id_execucao": "103d05b1",
+        "iniciado_em": "2026-12-06T19:06:27-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 2,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 2,
+          "latencia_media_ms": 180.3,
+          "latencia_p50_ms": 180.3,
+          "latencia_p95_ms": 180.6,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 9,
+          "taxa_falha": 18.2,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 81.8,
+          "total": 11
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": true,
+        "repeticao": 2,
+        "sequencia": 14,
+        "total": {
+          "falha_capacidade": 2,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 2,
+          "latencia_media_ms": 180.3,
+          "latencia_p50_ms": 180.3,
+          "latencia_p95_ms": 180.6,
+          "rejeitado": 0,
+          "sucesso": 9,
+          "taxa_falha": 18.2,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 81.8,
+          "total": 11
+        },
+        "virtual": {
+          "falha_capacidade": 0,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 0,
+          "latencia_media_ms": null,
+          "latencia_p50_ms": null,
+          "latencia_p95_ms": null,
+          "rejeitado": 0,
+          "sucesso": 0,
+          "taxa_falha": 0.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 0.0,
+          "total": 0
+        }
+      },
+      {
+        "algoritmo": null,
+        "ataque": {
+          "chave": "lento",
+          "clientes": 4,
+          "conexoes_por_cliente": 2,
+          "descricao": "Poucos clientes abrem conexões e enviam cabeçalhos parciais aos poucos, mantendo conexões ocupadas por alguns segundos.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.5,
+          "processamento_ms": 0,
+          "retencao_s": 3.0,
+          "rotulo": "Ataque lento",
+          "taxa_por_cliente": 0,
+          "tipo": "lento",
+          "volume_planejado": 24
+        },
+        "condicao": {
+          "algoritmo": null,
+          "chave": "sem_protecao",
+          "cor": "neutro",
+          "descricao": "Referência sem limitador por cliente.",
+          "rotulo": "Sem proteção"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 32,
+          "conexoes_lentas_expiradas": 12,
+          "conexoes_lentas_rejeitadas": 16,
+          "defesa_ativa": true,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": 1,
+          "requisicoes_servico_bloqueadas": 2,
+          "timeout_cabecalhos_s": 1.5,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": true,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:06:48-03:00",
+        "id_execucao": "c540aac8",
+        "iniciado_em": "2026-12-06T19:06:37-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 2,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 2,
+          "latencia_media_ms": 180.3,
+          "latencia_p50_ms": 180.3,
+          "latencia_p95_ms": 180.5,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 9,
+          "taxa_falha": 18.2,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 81.8,
+          "total": 11
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": false,
+        "repeticao": 2,
+        "sequencia": 15,
+        "total": {
+          "falha_capacidade": 2,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 2,
+          "latencia_media_ms": 180.3,
+          "latencia_p50_ms": 180.3,
+          "latencia_p95_ms": 180.5,
+          "rejeitado": 0,
+          "sucesso": 9,
+          "taxa_falha": 18.2,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 81.8,
+          "total": 11
+        },
+        "virtual": {
+          "falha_capacidade": 0,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 0,
+          "latencia_media_ms": null,
+          "latencia_p50_ms": null,
+          "latencia_p95_ms": null,
+          "rejeitado": 0,
+          "sucesso": 0,
+          "taxa_falha": 0.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 0.0,
+          "total": 0
+        }
+      },
+      {
+        "algoritmo": null,
+        "ataque": {
+          "chave": "lento",
+          "clientes": 4,
+          "conexoes_por_cliente": 2,
+          "descricao": "Poucos clientes abrem conexões e enviam cabeçalhos parciais aos poucos, mantendo conexões ocupadas por alguns segundos.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.5,
+          "processamento_ms": 0,
+          "retencao_s": 3.0,
+          "rotulo": "Ataque lento",
+          "taxa_por_cliente": 0,
+          "tipo": "lento",
+          "volume_planejado": 24
+        },
+        "condicao": {
+          "algoritmo": null,
+          "chave": "sem_protecao",
+          "cor": "neutro",
+          "descricao": "Referência sem limitador por cliente.",
+          "rotulo": "Sem proteção"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 24,
+          "conexoes_lentas_expiradas": 0,
+          "conexoes_lentas_rejeitadas": 0,
+          "defesa_ativa": false,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": null,
+          "requisicoes_servico_bloqueadas": 9,
+          "timeout_cabecalhos_s": 12.0,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": false,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:06:58-03:00",
+        "id_execucao": "d4283805",
+        "iniciado_em": "2026-12-06T19:06:48-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 9,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 9,
+          "latencia_media_ms": 180.6,
+          "latencia_p50_ms": 180.6,
+          "latencia_p95_ms": 180.6,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 1,
+          "taxa_falha": 90.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 10.0,
+          "total": 10
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": false,
+        "repeticao": 2,
+        "sequencia": 16,
+        "total": {
+          "falha_capacidade": 9,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 9,
+          "latencia_media_ms": 180.6,
+          "latencia_p50_ms": 180.6,
+          "latencia_p95_ms": 180.6,
+          "rejeitado": 0,
+          "sucesso": 1,
+          "taxa_falha": 90.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 10.0,
+          "total": 10
+        },
+        "virtual": {
+          "falha_capacidade": 0,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 0,
+          "latencia_media_ms": null,
+          "latencia_p50_ms": null,
+          "latencia_p95_ms": null,
+          "rejeitado": 0,
+          "sucesso": 0,
+          "taxa_falha": 0.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 0.0,
+          "total": 0
+        }
+      }
+    ],
+    "total_execucoes": 16
+  },
+  "requisicao_cara": {
+    "agregados": [
+      {
+        "chave": "sem_protecao-sem",
+        "condicao": {
+          "algoritmo": null,
+          "chave": "sem_protecao",
+          "cor": "neutro",
+          "descricao": "Referência sem limitador por cliente.",
+          "rotulo": "Sem proteção"
+        },
+        "defesa_conexao": null,
+        "execucoes": 2,
+        "metricas": {
+          "conexoes_lentas_ativas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_detectadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_expiradas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_rejeitadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "falhas_503": {
+            "amostras": 2,
+            "amplitude": 1.0,
+            "desvio_padrao": 0.71,
+            "maximo": 30.0,
+            "media": 29.5,
+            "minimo": 29.0
+          },
+          "falhas_caras": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 20.0,
+            "media": 20.0,
+            "minimo": 20.0
+          },
+          "falhas_legitimas": {
+            "amostras": 2,
+            "amplitude": 1.0,
+            "desvio_padrao": 0.71,
+            "maximo": 10.0,
+            "media": 9.5,
+            "minimo": 9.0
+          },
+          "p95_legitimo_ms": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 180.2,
+            "media": 180.2,
+            "minimo": 180.2
+          },
+          "p95_virtual_ms": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 1200.6,
+            "media": 1200.6,
+            "minimo": 1200.6
+          },
+          "rejeitados_429": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "requisicoes_servico_bloqueadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "sucessos_caros": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 36.0,
+            "media": 36.0,
+            "minimo": 36.0
+          },
+          "sucessos_legitimos": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 1.0,
+            "media": 1.0,
+            "minimo": 1.0
+          },
+          "sucessos_total": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 37.0,
+            "media": 37.0,
+            "minimo": 37.0
+          },
+          "taxa_sucesso_legitimo": {
+            "amostras": 2,
+            "amplitude": 0.9,
+            "desvio_padrao": 0.64,
+            "maximo": 10.0,
+            "media": 9.55,
+            "minimo": 9.1
+          }
+        },
+        "rotulo": "Sem proteção"
+      },
+      {
+        "chave": "token_bucket-sem",
+        "condicao": {
+          "algoritmo": "token_bucket",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "rotulo": "Balde de fichas"
+        },
+        "defesa_conexao": null,
+        "execucoes": 2,
+        "metricas": {
+          "conexoes_lentas_ativas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_detectadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_expiradas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_rejeitadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "falhas_503": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 29.0,
+            "media": 29.0,
+            "minimo": 29.0
+          },
+          "falhas_caras": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 20.0,
+            "media": 20.0,
+            "minimo": 20.0
+          },
+          "falhas_legitimas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 9.0,
+            "media": 9.0,
+            "minimo": 9.0
+          },
+          "p95_legitimo_ms": {
+            "amostras": 2,
+            "amplitude": 0.3,
+            "desvio_padrao": 0.21,
+            "maximo": 180.5,
+            "media": 180.35,
+            "minimo": 180.2
+          },
+          "p95_virtual_ms": {
+            "amostras": 2,
+            "amplitude": 0.3,
+            "desvio_padrao": 0.21,
+            "maximo": 1200.9,
+            "media": 1200.75,
+            "minimo": 1200.6
+          },
+          "rejeitados_429": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "requisicoes_servico_bloqueadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "sucessos_caros": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 36.0,
+            "media": 36.0,
+            "minimo": 36.0
+          },
+          "sucessos_legitimos": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 1.0,
+            "media": 1.0,
+            "minimo": 1.0
+          },
+          "sucessos_total": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 37.0,
+            "media": 37.0,
+            "minimo": 37.0
+          },
+          "taxa_sucesso_legitimo": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 10.0,
+            "media": 10.0,
+            "minimo": 10.0
+          }
+        },
+        "rotulo": "Balde de fichas"
+      },
+      {
+        "chave": "fixed_window-sem",
+        "condicao": {
+          "algoritmo": "fixed_window",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "rotulo": "Janela fixa"
+        },
+        "defesa_conexao": null,
+        "execucoes": 2,
+        "metricas": {
+          "conexoes_lentas_ativas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_detectadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_expiradas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_rejeitadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "falhas_503": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 30.0,
+            "media": 30.0,
+            "minimo": 30.0
+          },
+          "falhas_caras": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 20.0,
+            "media": 20.0,
+            "minimo": 20.0
+          },
+          "falhas_legitimas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 10.0,
+            "media": 10.0,
+            "minimo": 10.0
+          },
+          "p95_legitimo_ms": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 180.1,
+            "media": 180.1,
+            "minimo": 180.1
+          },
+          "p95_virtual_ms": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 1200.6,
+            "media": 1200.6,
+            "minimo": 1200.6
+          },
+          "rejeitados_429": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "requisicoes_servico_bloqueadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "sucessos_caros": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 36.0,
+            "media": 36.0,
+            "minimo": 36.0
+          },
+          "sucessos_legitimos": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 1.0,
+            "media": 1.0,
+            "minimo": 1.0
+          },
+          "sucessos_total": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 37.0,
+            "media": 37.0,
+            "minimo": 37.0
+          },
+          "taxa_sucesso_legitimo": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 9.1,
+            "media": 9.1,
+            "minimo": 9.1
+          }
+        },
+        "rotulo": "Janela fixa"
+      },
+      {
+        "chave": "sliding_window-sem",
+        "condicao": {
+          "algoritmo": "sliding_window",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "rotulo": "Janela deslizante"
+        },
+        "defesa_conexao": null,
+        "execucoes": 2,
+        "metricas": {
+          "conexoes_lentas_ativas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_detectadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_expiradas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "conexoes_lentas_rejeitadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "falhas_503": {
+            "amostras": 2,
+            "amplitude": 1.0,
+            "desvio_padrao": 0.71,
+            "maximo": 30.0,
+            "media": 29.5,
+            "minimo": 29.0
+          },
+          "falhas_caras": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 20.0,
+            "media": 20.0,
+            "minimo": 20.0
+          },
+          "falhas_legitimas": {
+            "amostras": 2,
+            "amplitude": 1.0,
+            "desvio_padrao": 0.71,
+            "maximo": 10.0,
+            "media": 9.5,
+            "minimo": 9.0
+          },
+          "p95_legitimo_ms": {
+            "amostras": 2,
+            "amplitude": 0.5,
+            "desvio_padrao": 0.35,
+            "maximo": 180.6,
+            "media": 180.35,
+            "minimo": 180.1
+          },
+          "p95_virtual_ms": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 1200.6,
+            "media": 1200.6,
+            "minimo": 1200.6
+          },
+          "rejeitados_429": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "requisicoes_servico_bloqueadas": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 0.0,
+            "media": 0.0,
+            "minimo": 0.0
+          },
+          "sucessos_caros": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 36.0,
+            "media": 36.0,
+            "minimo": 36.0
+          },
+          "sucessos_legitimos": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 1.0,
+            "media": 1.0,
+            "minimo": 1.0
+          },
+          "sucessos_total": {
+            "amostras": 2,
+            "amplitude": 0.0,
+            "desvio_padrao": 0.0,
+            "maximo": 37.0,
+            "media": 37.0,
+            "minimo": 37.0
+          },
+          "taxa_sucesso_legitimo": {
+            "amostras": 2,
+            "amplitude": 0.9,
+            "desvio_padrao": 0.64,
+            "maximo": 10.0,
+            "media": 9.55,
+            "minimo": 9.1
+          }
+        },
+        "rotulo": "Janela deslizante"
+      }
+    ],
+    "ataque": {
+      "chave": "caro",
+      "clientes": 6,
+      "conexoes_por_cliente": 0,
+      "descricao": "Poucos clientes enviam requisições em taxa baixa, mas cada requisição ocupa uma vaga de processamento por 1,2 segundo.",
+      "duracao_s": 10,
+      "intervalo_cabecalhos_s": 0.0,
+      "processamento_ms": 1200,
+      "retencao_s": 0.0,
+      "rotulo": "Requisição cara",
+      "taxa_por_cliente": 1,
+      "tipo": "caro",
+      "volume_planejado": 60
+    },
+    "concluidas": 8,
+    "erro": null,
+    "estado": "finalizado",
+    "estimativa_s": 83.5,
+    "execucao_atual": null,
+    "finalizado_em": "2026-12-06T19:08:51-03:00",
+    "iniciado_em": "2026-12-06T19:07:18-03:00",
+    "mensagem": "Protocolo de ataques de recurso concluído.",
+    "ordem_planejada": [
+      {
+        "condicao": {
+          "algoritmo": null,
+          "chave": "sem_protecao",
+          "cor": "neutro",
+          "descricao": "Referência sem limitador por cliente.",
+          "rotulo": "Sem proteção"
+        },
+        "defesa_conexao": null,
+        "repeticao": 1,
+        "sequencia": 1
+      },
+      {
+        "condicao": {
+          "algoritmo": "token_bucket",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "rotulo": "Balde de fichas"
+        },
+        "defesa_conexao": null,
+        "repeticao": 1,
+        "sequencia": 2
+      },
+      {
+        "condicao": {
+          "algoritmo": "fixed_window",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "rotulo": "Janela fixa"
+        },
+        "defesa_conexao": null,
+        "repeticao": 1,
+        "sequencia": 3
+      },
+      {
+        "condicao": {
+          "algoritmo": "sliding_window",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "rotulo": "Janela deslizante"
+        },
+        "defesa_conexao": null,
+        "repeticao": 1,
+        "sequencia": 4
+      },
+      {
+        "condicao": {
+          "algoritmo": "token_bucket",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "rotulo": "Balde de fichas"
+        },
+        "defesa_conexao": null,
+        "repeticao": 2,
+        "sequencia": 5
+      },
+      {
+        "condicao": {
+          "algoritmo": "fixed_window",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "rotulo": "Janela fixa"
+        },
+        "defesa_conexao": null,
+        "repeticao": 2,
+        "sequencia": 6
+      },
+      {
+        "condicao": {
+          "algoritmo": "sliding_window",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "rotulo": "Janela deslizante"
+        },
+        "defesa_conexao": null,
+        "repeticao": 2,
+        "sequencia": 7
+      },
+      {
+        "condicao": {
+          "algoritmo": null,
+          "chave": "sem_protecao",
+          "cor": "neutro",
+          "descricao": "Referência sem limitador por cliente.",
+          "rotulo": "Sem proteção"
+        },
+        "defesa_conexao": null,
+        "repeticao": 2,
+        "sequencia": 8
+      }
+    ],
+    "progresso": 100.0,
+    "protocolo": {
+      "ataque": {
+        "chave": "caro",
+        "clientes": 6,
+        "conexoes_por_cliente": 0,
+        "descricao": "Poucos clientes enviam requisições em taxa baixa, mas cada requisição ocupa uma vaga de processamento por 1,2 segundo.",
+        "duracao_s": 10,
+        "intervalo_cabecalhos_s": 0.0,
+        "processamento_ms": 1200,
+        "retencao_s": 0.0,
+        "rotulo": "Requisição cara",
+        "taxa_por_cliente": 1,
+        "tipo": "caro",
+        "volume_planejado": 60
+      },
+      "condicoes": [
+        {
+          "algoritmo": null,
+          "chave": "sem_protecao",
+          "cor": "neutro",
+          "descricao": "Referência sem limitador por cliente.",
+          "rotulo": "Sem proteção"
+        },
+        {
+          "algoritmo": "token_bucket",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "rotulo": "Balde de fichas"
+        },
+        {
+          "algoritmo": "fixed_window",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "rotulo": "Janela fixa"
+        },
+        {
+          "algoritmo": "sliding_window",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "rotulo": "Janela deslizante"
+        }
+      ],
+      "defesa_conexao": {
+        "max_conexoes_servico": 6,
+        "max_por_cliente": 1,
+        "timeout_cabecalhos_s": 1.5,
+        "timeout_seguranca_s": 12.0
+      },
+      "descricao": "As quatro condições de limitação são executadas com o mesmo gerador de ataque. No ataque lento, cada condição é repetida com a defesa de conexão desligada e ligada.",
+      "intervalo_entre_execucoes_s": 0.5,
+      "janela_s": 1.0,
+      "limite_por_janela": 2,
+      "metrica_principal": "Sucesso da sonda legítima automática e bloqueios causados por conexões lentas.",
+      "repeticoes": 2,
+      "requisicao_cara_ms": 1200,
+      "taxa_nominal_req_s": 2.0,
+      "total_execucoes": 8
+    },
+    "repeticoes": 2,
+    "resultados_individuais": [
+      {
+        "algoritmo": null,
+        "ataque": {
+          "chave": "caro",
+          "clientes": 6,
+          "conexoes_por_cliente": 0,
+          "descricao": "Poucos clientes enviam requisições em taxa baixa, mas cada requisição ocupa uma vaga de processamento por 1,2 segundo.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.0,
+          "processamento_ms": 1200,
+          "retencao_s": 0.0,
+          "rotulo": "Requisição cara",
+          "taxa_por_cliente": 1,
+          "tipo": "caro",
+          "volume_planejado": 60
+        },
+        "condicao": {
+          "algoritmo": null,
+          "chave": "sem_protecao",
+          "cor": "neutro",
+          "descricao": "Referência sem limitador por cliente.",
+          "rotulo": "Sem proteção"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 0,
+          "conexoes_lentas_expiradas": 0,
+          "conexoes_lentas_rejeitadas": 0,
+          "defesa_ativa": true,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": 1,
+          "requisicoes_servico_bloqueadas": 0,
+          "timeout_cabecalhos_s": 1.5,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": null,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:07:29-03:00",
+        "id_execucao": "4f5d13ca",
+        "iniciado_em": "2026-12-06T19:07:18-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 9,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 9,
+          "latencia_media_ms": 180.2,
+          "latencia_p50_ms": 180.2,
+          "latencia_p95_ms": 180.2,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 1,
+          "taxa_falha": 90.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 10.0,
+          "total": 10
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": false,
+        "repeticao": 1,
+        "sequencia": 1,
+        "total": {
+          "falha_capacidade": 29,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 29,
+          "latencia_media_ms": 1172.8,
+          "latencia_p50_ms": 1200.3,
+          "latencia_p95_ms": 1200.6,
+          "rejeitado": 0,
+          "sucesso": 37,
+          "taxa_falha": 43.9,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 56.1,
+          "total": 66
+        },
+        "virtual": {
+          "falha_capacidade": 20,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 20,
+          "latencia_media_ms": 1200.3,
+          "latencia_p50_ms": 1200.3,
+          "latencia_p95_ms": 1200.6,
+          "rejeitado": 0,
+          "sucesso": 36,
+          "taxa_falha": 35.7,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 64.3,
+          "total": 56
+        }
+      },
+      {
+        "algoritmo": {
+          "aplicabilidade": "APIs e serviços que precisam de limite contínuo com rajadas curtas.",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "limitacao": "Permite uma pequena rajada inicial e depende de um relógio monotônico para repor as fichas.",
+          "rotulo": "Balde de fichas",
+          "rotulo_curto": "Balde de fichas",
+          "vantagem": "Suaviza a taxa ao longo do tempo e tem memória O(1) por cliente."
+        },
+        "ataque": {
+          "chave": "caro",
+          "clientes": 6,
+          "conexoes_por_cliente": 0,
+          "descricao": "Poucos clientes enviam requisições em taxa baixa, mas cada requisição ocupa uma vaga de processamento por 1,2 segundo.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.0,
+          "processamento_ms": 1200,
+          "retencao_s": 0.0,
+          "rotulo": "Requisição cara",
+          "taxa_por_cliente": 1,
+          "tipo": "caro",
+          "volume_planejado": 60
+        },
+        "condicao": {
+          "algoritmo": "token_bucket",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "rotulo": "Balde de fichas"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 0,
+          "conexoes_lentas_expiradas": 0,
+          "conexoes_lentas_rejeitadas": 0,
+          "defesa_ativa": true,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": 1,
+          "requisicoes_servico_bloqueadas": 0,
+          "timeout_cabecalhos_s": 1.5,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": null,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:07:41-03:00",
+        "id_execucao": "79175680",
+        "iniciado_em": "2026-12-06T19:07:30-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 9,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 9,
+          "latencia_media_ms": 180.2,
+          "latencia_p50_ms": 180.2,
+          "latencia_p95_ms": 180.2,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 1,
+          "taxa_falha": 90.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 10.0,
+          "total": 10
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": true,
+        "repeticao": 1,
+        "sequencia": 2,
+        "total": {
+          "falha_capacidade": 29,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 29,
+          "latencia_media_ms": 1172.8,
+          "latencia_p50_ms": 1200.4,
+          "latencia_p95_ms": 1200.9,
+          "rejeitado": 0,
+          "sucesso": 37,
+          "taxa_falha": 43.9,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 56.1,
+          "total": 66
+        },
+        "virtual": {
+          "falha_capacidade": 20,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 20,
+          "latencia_media_ms": 1200.4,
+          "latencia_p50_ms": 1200.4,
+          "latencia_p95_ms": 1200.9,
+          "rejeitado": 0,
+          "sucesso": 36,
+          "taxa_falha": 35.7,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 64.3,
+          "total": 56
+        }
+      },
+      {
+        "algoritmo": {
+          "aplicabilidade": "Proteções simples e cotas administrativas de baixo custo.",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "limitacao": "Pode aceitar rajadas na fronteira entre duas janelas, quando o contador zera.",
+          "rotulo": "Janela fixa",
+          "rotulo_curto": "Janela fixa",
+          "vantagem": "Implementação simples, previsível e com estado O(1) por cliente."
+        },
+        "ataque": {
+          "chave": "caro",
+          "clientes": 6,
+          "conexoes_por_cliente": 0,
+          "descricao": "Poucos clientes enviam requisições em taxa baixa, mas cada requisição ocupa uma vaga de processamento por 1,2 segundo.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.0,
+          "processamento_ms": 1200,
+          "retencao_s": 0.0,
+          "rotulo": "Requisição cara",
+          "taxa_por_cliente": 1,
+          "tipo": "caro",
+          "volume_planejado": 60
+        },
+        "condicao": {
+          "algoritmo": "fixed_window",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "rotulo": "Janela fixa"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 0,
+          "conexoes_lentas_expiradas": 0,
+          "conexoes_lentas_rejeitadas": 0,
+          "defesa_ativa": true,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": 1,
+          "requisicoes_servico_bloqueadas": 0,
+          "timeout_cabecalhos_s": 1.5,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": null,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:07:53-03:00",
+        "id_execucao": "802721a0",
+        "iniciado_em": "2026-12-06T19:07:42-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 10,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 10,
+          "latencia_media_ms": 180.1,
+          "latencia_p50_ms": 180.1,
+          "latencia_p95_ms": 180.1,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 1,
+          "taxa_falha": 90.9,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 9.1,
+          "total": 11
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": true,
+        "repeticao": 1,
+        "sequencia": 3,
+        "total": {
+          "falha_capacidade": 30,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 30,
+          "latencia_media_ms": 1172.8,
+          "latencia_p50_ms": 1200.4,
+          "latencia_p95_ms": 1200.6,
+          "rejeitado": 0,
+          "sucesso": 37,
+          "taxa_falha": 44.8,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 55.2,
+          "total": 67
+        },
+        "virtual": {
+          "falha_capacidade": 20,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 20,
+          "latencia_media_ms": 1200.4,
+          "latencia_p50_ms": 1200.4,
+          "latencia_p95_ms": 1200.6,
+          "rejeitado": 0,
+          "sucesso": 36,
+          "taxa_falha": 35.7,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 64.3,
+          "total": 56
+        }
+      },
+      {
+        "algoritmo": {
+          "aplicabilidade": "APIs sensíveis a rajadas e cenários em que a precisão temporal importa mais que o custo de memória.",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "limitacao": "Precisa armazenar os instantes recentes por cliente; o custo de memória cresce com o limite da janela.",
+          "rotulo": "Janela deslizante",
+          "rotulo_curto": "Janela deslizante",
+          "vantagem": "Evita a rajada de fronteira da janela fixa e mantém a taxa observada mais próxima do limite em qualquer instante."
+        },
+        "ataque": {
+          "chave": "caro",
+          "clientes": 6,
+          "conexoes_por_cliente": 0,
+          "descricao": "Poucos clientes enviam requisições em taxa baixa, mas cada requisição ocupa uma vaga de processamento por 1,2 segundo.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.0,
+          "processamento_ms": 1200,
+          "retencao_s": 0.0,
+          "rotulo": "Requisição cara",
+          "taxa_por_cliente": 1,
+          "tipo": "caro",
+          "volume_planejado": 60
+        },
+        "condicao": {
+          "algoritmo": "sliding_window",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "rotulo": "Janela deslizante"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 0,
+          "conexoes_lentas_expiradas": 0,
+          "conexoes_lentas_rejeitadas": 0,
+          "defesa_ativa": true,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": 1,
+          "requisicoes_servico_bloqueadas": 0,
+          "timeout_cabecalhos_s": 1.5,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": null,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:08:04-03:00",
+        "id_execucao": "7b502e58",
+        "iniciado_em": "2026-12-06T19:07:53-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 10,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 10,
+          "latencia_media_ms": 180.6,
+          "latencia_p50_ms": 180.6,
+          "latencia_p95_ms": 180.6,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 1,
+          "taxa_falha": 90.9,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 9.1,
+          "total": 11
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": true,
+        "repeticao": 1,
+        "sequencia": 4,
+        "total": {
+          "falha_capacidade": 30,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 30,
+          "latencia_media_ms": 1172.8,
+          "latencia_p50_ms": 1200.3,
+          "latencia_p95_ms": 1200.6,
+          "rejeitado": 0,
+          "sucesso": 37,
+          "taxa_falha": 44.8,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 55.2,
+          "total": 67
+        },
+        "virtual": {
+          "falha_capacidade": 20,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 20,
+          "latencia_media_ms": 1200.3,
+          "latencia_p50_ms": 1200.3,
+          "latencia_p95_ms": 1200.6,
+          "rejeitado": 0,
+          "sucesso": 36,
+          "taxa_falha": 35.7,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 64.3,
+          "total": 56
+        }
+      },
+      {
+        "algoritmo": {
+          "aplicabilidade": "APIs e serviços que precisam de limite contínuo com rajadas curtas.",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "limitacao": "Permite uma pequena rajada inicial e depende de um relógio monotônico para repor as fichas.",
+          "rotulo": "Balde de fichas",
+          "rotulo_curto": "Balde de fichas",
+          "vantagem": "Suaviza a taxa ao longo do tempo e tem memória O(1) por cliente."
+        },
+        "ataque": {
+          "chave": "caro",
+          "clientes": 6,
+          "conexoes_por_cliente": 0,
+          "descricao": "Poucos clientes enviam requisições em taxa baixa, mas cada requisição ocupa uma vaga de processamento por 1,2 segundo.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.0,
+          "processamento_ms": 1200,
+          "retencao_s": 0.0,
+          "rotulo": "Requisição cara",
+          "taxa_por_cliente": 1,
+          "tipo": "caro",
+          "volume_planejado": 60
+        },
+        "condicao": {
+          "algoritmo": "token_bucket",
+          "chave": "token_bucket",
+          "cor": "teal",
+          "descricao": "Mantém um saldo de fichas por cliente. A taxa nominal é de 2 req/s e a capacidade permite até 2 requisições imediatas.",
+          "rotulo": "Balde de fichas"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 0,
+          "conexoes_lentas_expiradas": 0,
+          "conexoes_lentas_rejeitadas": 0,
+          "defesa_ativa": true,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": 1,
+          "requisicoes_servico_bloqueadas": 0,
+          "timeout_cabecalhos_s": 1.5,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": null,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:08:16-03:00",
+        "id_execucao": "137a696d",
+        "iniciado_em": "2026-12-06T19:08:05-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 9,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 9,
+          "latencia_media_ms": 180.5,
+          "latencia_p50_ms": 180.5,
+          "latencia_p95_ms": 180.5,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 1,
+          "taxa_falha": 90.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 10.0,
+          "total": 10
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": true,
+        "repeticao": 2,
+        "sequencia": 5,
+        "total": {
+          "falha_capacidade": 29,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 29,
+          "latencia_media_ms": 1172.8,
+          "latencia_p50_ms": 1200.4,
+          "latencia_p95_ms": 1200.6,
+          "rejeitado": 0,
+          "sucesso": 37,
+          "taxa_falha": 43.9,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 56.1,
+          "total": 66
+        },
+        "virtual": {
+          "falha_capacidade": 20,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 20,
+          "latencia_media_ms": 1200.3,
+          "latencia_p50_ms": 1200.4,
+          "latencia_p95_ms": 1200.6,
+          "rejeitado": 0,
+          "sucesso": 36,
+          "taxa_falha": 35.7,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 64.3,
+          "total": 56
+        }
+      },
+      {
+        "algoritmo": {
+          "aplicabilidade": "Proteções simples e cotas administrativas de baixo custo.",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "limitacao": "Pode aceitar rajadas na fronteira entre duas janelas, quando o contador zera.",
+          "rotulo": "Janela fixa",
+          "rotulo_curto": "Janela fixa",
+          "vantagem": "Implementação simples, previsível e com estado O(1) por cliente."
+        },
+        "ataque": {
+          "chave": "caro",
+          "clientes": 6,
+          "conexoes_por_cliente": 0,
+          "descricao": "Poucos clientes enviam requisições em taxa baixa, mas cada requisição ocupa uma vaga de processamento por 1,2 segundo.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.0,
+          "processamento_ms": 1200,
+          "retencao_s": 0.0,
+          "rotulo": "Requisição cara",
+          "taxa_por_cliente": 1,
+          "tipo": "caro",
+          "volume_planejado": 60
+        },
+        "condicao": {
+          "algoritmo": "fixed_window",
+          "chave": "fixed_window",
+          "cor": "ambar",
+          "descricao": "Conta requisições em janelas fixas de 1 s. O limite é de 2 requisições por janela e o contador reinicia na janela seguinte.",
+          "rotulo": "Janela fixa"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 0,
+          "conexoes_lentas_expiradas": 0,
+          "conexoes_lentas_rejeitadas": 0,
+          "defesa_ativa": true,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": 1,
+          "requisicoes_servico_bloqueadas": 0,
+          "timeout_cabecalhos_s": 1.5,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": null,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:08:27-03:00",
+        "id_execucao": "adf906f2",
+        "iniciado_em": "2026-12-06T19:08:16-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 10,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 10,
+          "latencia_media_ms": 180.1,
+          "latencia_p50_ms": 180.1,
+          "latencia_p95_ms": 180.1,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 1,
+          "taxa_falha": 90.9,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 9.1,
+          "total": 11
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": true,
+        "repeticao": 2,
+        "sequencia": 6,
+        "total": {
+          "falha_capacidade": 30,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 30,
+          "latencia_media_ms": 1172.8,
+          "latencia_p50_ms": 1200.4,
+          "latencia_p95_ms": 1200.6,
+          "rejeitado": 0,
+          "sucesso": 37,
+          "taxa_falha": 44.8,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 55.2,
+          "total": 67
+        },
+        "virtual": {
+          "falha_capacidade": 20,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 20,
+          "latencia_media_ms": 1200.4,
+          "latencia_p50_ms": 1200.4,
+          "latencia_p95_ms": 1200.6,
+          "rejeitado": 0,
+          "sucesso": 36,
+          "taxa_falha": 35.7,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 64.3,
+          "total": 56
+        }
+      },
+      {
+        "algoritmo": {
+          "aplicabilidade": "APIs sensíveis a rajadas e cenários em que a precisão temporal importa mais que o custo de memória.",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "limitacao": "Precisa armazenar os instantes recentes por cliente; o custo de memória cresce com o limite da janela.",
+          "rotulo": "Janela deslizante",
+          "rotulo_curto": "Janela deslizante",
+          "vantagem": "Evita a rajada de fronteira da janela fixa e mantém a taxa observada mais próxima do limite em qualquer instante."
+        },
+        "ataque": {
+          "chave": "caro",
+          "clientes": 6,
+          "conexoes_por_cliente": 0,
+          "descricao": "Poucos clientes enviam requisições em taxa baixa, mas cada requisição ocupa uma vaga de processamento por 1,2 segundo.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.0,
+          "processamento_ms": 1200,
+          "retencao_s": 0.0,
+          "rotulo": "Requisição cara",
+          "taxa_por_cliente": 1,
+          "tipo": "caro",
+          "volume_planejado": 60
+        },
+        "condicao": {
+          "algoritmo": "sliding_window",
+          "chave": "sliding_window",
+          "cor": "azul",
+          "descricao": "Registra os instantes das requisições aceitas e limita a 2 requisições em qualquer janela móvel de 1 s.",
+          "rotulo": "Janela deslizante"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 0,
+          "conexoes_lentas_expiradas": 0,
+          "conexoes_lentas_rejeitadas": 0,
+          "defesa_ativa": true,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": 1,
+          "requisicoes_servico_bloqueadas": 0,
+          "timeout_cabecalhos_s": 1.5,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": null,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:08:39-03:00",
+        "id_execucao": "78b49fde",
+        "iniciado_em": "2026-12-06T19:08:28-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 9,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 9,
+          "latencia_media_ms": 180.1,
+          "latencia_p50_ms": 180.1,
+          "latencia_p95_ms": 180.1,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 1,
+          "taxa_falha": 90.0,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 10.0,
+          "total": 10
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": true,
+        "repeticao": 2,
+        "sequencia": 7,
+        "total": {
+          "falha_capacidade": 29,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 29,
+          "latencia_media_ms": 1172.8,
+          "latencia_p50_ms": 1200.3,
+          "latencia_p95_ms": 1200.6,
+          "rejeitado": 0,
+          "sucesso": 37,
+          "taxa_falha": 43.9,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 56.1,
+          "total": 66
+        },
+        "virtual": {
+          "falha_capacidade": 20,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 20,
+          "latencia_media_ms": 1200.4,
+          "latencia_p50_ms": 1200.3,
+          "latencia_p95_ms": 1200.6,
+          "rejeitado": 0,
+          "sucesso": 36,
+          "taxa_falha": 35.7,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 64.3,
+          "total": 56
+        }
+      },
+      {
+        "algoritmo": null,
+        "ataque": {
+          "chave": "caro",
+          "clientes": 6,
+          "conexoes_por_cliente": 0,
+          "descricao": "Poucos clientes enviam requisições em taxa baixa, mas cada requisição ocupa uma vaga de processamento por 1,2 segundo.",
+          "duracao_s": 10,
+          "intervalo_cabecalhos_s": 0.0,
+          "processamento_ms": 1200,
+          "retencao_s": 0.0,
+          "rotulo": "Requisição cara",
+          "taxa_por_cliente": 1,
+          "tipo": "caro",
+          "volume_planejado": 60
+        },
+        "condicao": {
+          "algoritmo": null,
+          "chave": "sem_protecao",
+          "cor": "neutro",
+          "descricao": "Referência sem limitador por cliente.",
+          "rotulo": "Sem proteção"
+        },
+        "conexoes": {
+          "clientes_lentos": 0,
+          "conexoes_lentas_ativas": 0,
+          "conexoes_lentas_detectadas": 0,
+          "conexoes_lentas_expiradas": 0,
+          "conexoes_lentas_rejeitadas": 0,
+          "defesa_ativa": true,
+          "limite_conexoes_servico": 6,
+          "limite_por_cliente": 1,
+          "requisicoes_servico_bloqueadas": 0,
+          "timeout_cabecalhos_s": 1.5,
+          "timeout_defesa_s": 1.5,
+          "timeout_seguranca_s": 12.0
+        },
+        "defesa_conexao": null,
+        "duracao_medida_s": 10.0,
+        "finalizado_em": "2026-12-06T19:08:51-03:00",
+        "id_execucao": "501811bf",
+        "iniciado_em": "2026-12-06T19:08:40-03:00",
+        "legitimo": {
+          "cliente": "sonda-legitima",
+          "falha_capacidade": 10,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 10,
+          "latencia_media_ms": 180.2,
+          "latencia_p50_ms": 180.2,
+          "latencia_p95_ms": 180.2,
+          "papel": "legitimo",
+          "papel_rotulo": "Legítimo",
+          "rejeitado": 0,
+          "sucesso": 1,
+          "taxa_falha": 90.9,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 9.1,
+          "total": 11
+        },
+        "modo": "ataque",
+        "motivo_encerramento": "duracao",
+        "protecao_ativa": false,
+        "repeticao": 2,
+        "sequencia": 8,
+        "total": {
+          "falha_capacidade": 30,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 30,
+          "latencia_media_ms": 1172.8,
+          "latencia_p50_ms": 1200.3,
+          "latencia_p95_ms": 1200.6,
+          "rejeitado": 0,
+          "sucesso": 37,
+          "taxa_falha": 44.8,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 55.2,
+          "total": 67
+        },
+        "virtual": {
+          "falha_capacidade": 20,
+          "falha_transporte": 0,
+          "falhas_disponibilidade": 20,
+          "latencia_media_ms": 1200.4,
+          "latencia_p50_ms": 1200.3,
+          "latencia_p95_ms": 1200.6,
+          "rejeitado": 0,
+          "sucesso": 36,
+          "taxa_falha": 35.7,
+          "taxa_rejeicao": 0.0,
+          "taxa_sucesso": 64.3,
+          "total": 56
+        }
+      }
+    ],
+    "total_execucoes": 8
+  }
+}
